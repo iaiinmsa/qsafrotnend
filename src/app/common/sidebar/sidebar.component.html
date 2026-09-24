@@ -165,6 +165,16 @@
                                 </a>
                             </li>
 
+                            <li class="sidemenu-item">
+                                <a routerLink="/OPL/rpttodassolicitudes" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="sidemenu-link"
+                                *ngIf="hasRole('sdsreporte')"> 
+                                <i class="material-symbols-outlined"> <!-- Ícono agregado -->
+                                    table_chart
+                                </i>
+                                     Reporte SDS
+                                </a>
+                            </li>
+
                              <li class="sidemenu-item">
                                 <a routerLink="/OPERACIONES/externalhistoryitem" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="sidemenu-link"
                                 *ngIf="hasRole('CombustibleControl')"> 
@@ -360,6 +370,8 @@
                         </ul>
                     </mat-expansion-panel>
 
+
+
                            <mat-expansion-panel (opened)="panelOpenState = true" (closed)="panelOpenState = true">
                         <mat-expansion-panel-header>
                             <mat-panel-title>
@@ -415,6 +427,65 @@
                     </mat-expansion-panel>
 
 
+                         <mat-expansion-panel (opened)="panelOpenState = true" (closed)="panelOpenState = true"  *ngIf="hasRole('aprpresupuesto')">
+                        <mat-expansion-panel-header>
+                            <mat-panel-title>
+                                <i class="material-symbols-outlined">
+                                    receipt
+                                    </i>
+                             
+                                <span class="title">
+                                    APR
+                                </span>
+                            </mat-panel-title>
+                        </mat-expansion-panel-header>
+                        <ul class="sidebar-sub-menu">
+                            <li class="sidemenu-item">
+                                <a routerLink="/gth/costosindirectos" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="sidemenu-link"
+                                *ngIf="hasRole('aprcostosindirectos')"> 
+                                <i class="material-symbols-outlined"> <!-- Ícono agregado -->
+                                    receipt
+                                </i>
+                                    Costos Indirectos
+                                </a>
+                            </li>
+                         
+                                <li class="sidemenu-item">
+                                <a routerLink="/gth/tmpartaccount" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="sidemenu-link"
+                                *ngIf="hasRole('aprcostosindirectos')"> 
+                                <i class="material-symbols-outlined"> <!-- Ícono agregado -->
+                                    receipt
+                                </i>
+                                    Articulos y Cuentas
+                                </a>
+                            </li>
+
+                               <li class="sidemenu-item">
+                                <a routerLink="/gth/tmpitembudget" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="sidemenu-link"
+                                *ngIf="hasRole('aprcostosindirectos')"> 
+                                <i class="material-symbols-outlined"> <!-- Ícono agregado -->
+                                    receipt
+                                </i>
+                                    Cotizacion
+                                </a>
+                            </li>
+
+                                <li class="sidemenu-item">
+                                <a routerLink="/gth/exonerate" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="sidemenu-link"
+                                *ngIf="hasRole('aprcostosindirectos')"> 
+                                <i class="material-symbols-outlined"> <!-- Ícono agregado -->
+                                    receipt
+                                </i>
+                                    Exoneración
+                                </a>
+                            </li>
+
+                        
+                        </ul>
+                    </mat-expansion-panel>
+
+
+
 
  <!--  
                     <mat-expansion-panel (opened)="panelOpenState = true" (closed)="panelOpenState = true">
@@ -453,6 +524,8 @@
                     </mat-expansion-panel>
 -->
      
+
+
               
               <!--  
 

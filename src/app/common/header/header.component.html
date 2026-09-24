@@ -162,82 +162,69 @@
                 </mat-menu>
             </li>
              -->
-            <!--             <li>
-                <button mat-icon-button [matMenuTriggerFor]="notificationsMenu" class="notifications-menu-btn p-0">
-                    <i class="material-symbols-outlined">
-                        notifications
-                    </i>
-                    <span class="daxa-badge">
-                        3
-                    </span>
-                </button>
-                <mat-menu class="notifications-menu-dropdown" #notificationsMenu="matMenu" xPosition="before">
-                    <div
-                        [class.dark-menu]="themeService.isDark() || themeService.isHeaderDark()"
-                    >
-                        <div class="title d-flex align-items-center justify-content-between">
-                            <span class="fw-medium">
-                                Notifications
-                                <span class="text-body fw-normal">(03)</span>
-                            </span>
-                            <a routerLink="/notifications" class="link-btn text-daxa">
-                                Clear All
-                            </a>
+                    <li>
+    <button mat-icon-button [matMenuTriggerFor]="notificationsMenu" class="notifications-menu-btn p-0">
+        <i class="material-symbols-outlined">
+            notifications
+        </i>
+        <span class="daxa-badge" *ngIf="(unreadCount$ | async) as count">
+            {{ count > 9 ? '9+' : count }}
+        </span>
+    </button>
+
+    <mat-menu class="notifications-menu-dropdown" #notificationsMenu="matMenu" xPosition="before">
+        <div [class.dark-menu]="themeService.isDark() || themeService.isHeaderDark()"
+             (click)="$event.stopPropagation()">
+
+            <div class="title d-flex align-items-center justify-content-between">
+                <span class="fw-medium">
+                    Notifications
+                    <span class="text-body fw-normal">({{ (notifications$ | async)?.length || 0 }})</span>
+                </span>
+                <a class="link-btn text-daxa" (click)="clearAll()" style="cursor: pointer;">
+                    Clear All
+                </a>
+            </div>
+
+            <ul class="menu-body pl-0 mt-0 list-unstyled">
+                <ng-container *ngIf="(notifications$ | async) as list">
+
+                    <li *ngFor="let notif of list.slice(0, 5)" class="position-relative">
+                        <div class="icon rounded-circle position-absolute text-center transition">
+                            <i class="material-symbols-outlined">
+                                {{ iconFor(notif.module) }}
+                            </i>
                         </div>
-                        <ul class="menu-body pl-0 mt-0 list-unstyled">
-                            <li class="position-relative">
-                                <div class="icon rounded-circle position-absolute text-center transition">
-                                    <i class="material-symbols-outlined">
-                                        sms
-                                    </i>
-                                </div>
-                                <span class="sub-title d-block">
-                                    You have requested to <strong class="fw-medium">withdrawal</strong>
-                                </span>
-                                <span class="time d-block text-body">
-                                    2 hrs ago
-                                </span>
-                                <a routerLink="/notifications" class="d-block link-btn position-absolute"></a>
-                                <span class="unread d-inline-block rounded-circle bg-daxa position-absolute"></span>
-                            </li>
-                            <li class="position-relative">
-                                <div class="icon rounded-circle position-absolute text-center transition">
-                                    <i class="material-symbols-outlined">
-                                        person
-                                    </i>
-                                </div>
-                                <span class="sub-title d-block">
-                                    <strong class="fw-medium">A new user</strong> added in Daxa
-                                </span>
-                                <span class="time d-block text-body">
-                                    3 hrs ago
-                                </span>
-                                <a routerLink="/notifications" class="d-block link-btn position-absolute"></a>
-                                <span class="unread d-inline-block rounded-circle bg-daxa position-absolute"></span>
-                            </li>
-                            <li class="position-relative">
-                                <div class="icon rounded-circle position-absolute text-center transition">
-                                    <i class="material-symbols-outlined">
-                                        mark_email_unread
-                                    </i>
-                                </div>
-                                <span class="sub-title d-block">
-                                    You have requested to <strong class="fw-medium">withdrawal</strong>
-                                </span>
-                                <span class="time d-block text-body">
-                                    1 day ago
-                                </span>
-                                <a routerLink="/notifications" class="d-block link-btn position-absolute"></a>
-                            </li>
-                        </ul>
-                        <div class="menu-footer text-center">
-                            <a routerLink="/notifications" class="link-btn text-daxa d-inline-block fw-medium">
-                                See All Notifications
-                            </a>
-                        </div>
-                    </div>
-                </mat-menu>
-            </li>
+                        <span class="sub-title d-block">
+                            {{ notif.message }}
+                        </span>
+                        <span class="time d-block text-body">
+                            {{ timeAgo(notif.date) }}
+                        </span>
+                        <a class="d-block link-btn position-absolute" 
+                           (click)="openNotification(notif)" style="cursor: pointer;"></a>
+                        <span *ngIf="!notif.reading" 
+                              class="unread d-inline-block rounded-circle bg-daxa position-absolute"></span>
+                    </li>
+
+                    <li *ngIf="list.length === 0" class="position-relative text-center py-3">
+                        <span class="sub-title d-block text-body">
+                            No tienes notificaciones
+                        </span>
+                    </li>
+
+                </ng-container>
+            </ul>
+
+            <div class="menu-footer text-center" *ngIf="(notifications$ | async)?.length">
+                <a routerLink="/notifications" class="link-btn text-daxa d-inline-block fw-medium">
+                    See All Notifications
+                </a>
+            </div>
+        </div>
+    </mat-menu>
+</li>
+            <!-- 
             -->
 
 

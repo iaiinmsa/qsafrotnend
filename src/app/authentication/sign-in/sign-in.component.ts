@@ -13,6 +13,7 @@ import { MatIconModule } from '@angular/material/icon'; // <-- IMPORTA MatIconMo
 import { environment } from '../../../environments/environment';
 import { LoginResponse } from '../../models/auth.interfaces';
 import { StorageService } from '../storage.service';
+import { IdleTimeoutService } from '../idle-timeout.service';
 
 
 
@@ -36,6 +37,7 @@ export class SignInComponent {
         public themeService: CustomizerSettingsService,
         private http: HttpClient ,// Inyecta HttpClient
         private storageService: StorageService ,
+        private idleTimeoutService: IdleTimeoutService ,
         @Inject(PLATFORM_ID) private platformId: Object // Opcional para este componente si onSubmit es solo cliente
   
     ) {
@@ -104,6 +106,8 @@ export class SignInComponent {
               } else {
                 this.storageService.removeItem('userRoles'); // Usar StorageService
               }
+
+              this.idleTimeoutService.iniciar(); 
               this.router.navigate(['/welcome']); // O tu ruta de bienvenida/dashboard
             } else {
               this.loginError = response.message || 'Credenciales incorrectas.';

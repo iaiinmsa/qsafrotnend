@@ -1,0 +1,46 @@
+/* Agrega esto en tu archivo de estilos CSS/SCSS */
+.objective-detail-container {
+  overflow: hidden;
+}
+
+/* Opcional: Para asegurar que el botón no se vea raro al animar */
+.detail-td {
+  padding: 0 !important;
+}
+
+
+.counters-panel {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+
+.counter-card {
+background-color: var(--mat-card-background-color, #fff);
+  color: var(--mat-card-color, #333);
+  border-radius: 10px;
+  padding: 14px;
+  text-align: center;
+}
+
+.counter-value {
+  display: block;
+  font-size: 22px;
+  font-weight: 600;
+  color: #378add;
+}
+
+.counter-label {
+  font-size: 12px;
+  color: #9a9a96;
+  text-transform: uppercase;
+}
+
+
+.tarjeta-estadistica {
+    /* Elimina esto: background-color: #ffffff; */
+    
+    /* Usa las variables de tu tema */
+    background-color: var(--color-fondo-panel); 
+    color: var(--color-texto-principal);
+}

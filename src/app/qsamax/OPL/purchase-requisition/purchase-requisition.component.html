@@ -1,5 +1,5 @@
 <div class="breadcrumb-card mb-25 d-md-flex align-items-center justify-content-between">
-  <h5 class="mb-0">Solicitud de pedido</h5>
+  <h5 class="mb-0">Solicitud de suministros</h5>
   <ol class="breadcrumb list-unstyled mt-0 mb-0 pl-0">
     <li class="breadcrumb-item position-relative">
       <a routerLink="/" class="d-inline-block position-relative">
@@ -7,7 +7,7 @@
       </a>
     </li>
     <li class="breadcrumb-item position-relative">OPL</li>
-    <li class="breadcrumb-item position-relative">Solicitud de pedido</li>
+    <li class="breadcrumb-item position-relative">Solicitud de suministro</li>
   </ol>
 </div>
 
@@ -23,12 +23,45 @@
   </mat-slide-toggle>
 </div>
 
+
+
   <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start" class="mb-3" (selectedTabChange)="onTabChange($event)">
-    <mat-tab label="Uso Específico" *ngIf="tienePermisoUsoEspecifico"></mat-tab>
-    <mat-tab label="Revisión (Jefe)" *ngIf="tienePermisoJefe"></mat-tab>
-    <mat-tab label="Por Autorizar" *ngIf="tienePermisoAutorizar"></mat-tab>
-    <mat-tab label="Por Aprobar" *ngIf="tienePermisoAprobar"></mat-tab>
+    <mat-tab label="Revisión (Uso)" *ngIf="tieneRol('Soliuso')"></mat-tab>
+    <mat-tab label="Revisión (Jefe)" *ngIf="tieneRol('SoliJefe')"></mat-tab>
+    <mat-tab label="Revisión (OPL)" *ngIf="tieneRol('Soliauto')"></mat-tab>
+    <mat-tab label="Por Aprobar" *ngIf="tieneRol('Soliapro')"></mat-tab>
+    <mat-tab label="Mis Solicitudes" *ngIf="tieneRol('missolicitudes')"></mat-tab>
+    <mat-tab label="Jefe Compras" *ngIf="tieneRol('Solijefecompras')"></mat-tab>
   </mat-tab-group>
+</div>
+
+<!-- ✅ Panel de control, solo visible en la vista del jefe de compras -->
+<div class="counters-panel mb-3" *ngIf="vistaActual === 'pendientes_finalizar'" >
+  <div class="counter-card">
+    <span class="counter-value">{{ contadores['emitido'] || 0 }}</span>
+    <span class="counter-label">Emitidas</span>
+  </div>
+  <div class="counter-card">
+    <span class="counter-value">{{ contadores['solicitadototal'] || 0 }}</span>
+    <span class="counter-label">Solicitada</span>
+  </div>
+  <div class="counter-card">
+    <span class="counter-value">{{ contadores['revisadoUsototal'] || 0 }}</span>
+    <span class="counter-label">Por Revisar USO</span>
+  </div>
+  <div class="counter-card">
+    <span class="counter-value">{{ contadores['revisadoOpltotal'] || 0 }}</span>
+    <span class="counter-label">Por Revisar OPL</span>
+  </div>
+  <div class="counter-card">
+    <span class="counter-value">{{ contadores['aceptado'] || 0 }}</span>
+    <span class="counter-label">Crear OC</span>
+  </div>
+  <div class="counter-card">
+    <span class="counter-value">{{ contadores['detenidas'] || 0 }}</span>
+    <span class="counter-label">Detenidas</span>
+  </div>
+
 </div>
 
 
@@ -41,7 +74,19 @@
 
 <mat-card class="daxa-card mb-25 border-radius bg-white border-none d-block">
   <mat-card-header>
-    <mat-card-title>
+
+
+    
+    <mat-card-title  >
+
+       <ng-container *ngIf="vistaActual === 'mis_solicitudes'">
+           <button mat-flat-button color="primary" (click)="CrearSOlicitud()">
+            <mat-icon>add</mat-icon> Nueva Solicitud
+        </button>
+
+       </ng-container>
+    
+
         <button mat-stroked-button color="primary" (click)="cargarDatos()">
             <mat-icon>refresh</mat-icon> Actualizar
         </button>
@@ -83,14 +128,22 @@
         <!-- Fecha Columna -->
         <ng-container matColumnDef="fecha">
           <th mat-header-cell *matHeaderCellDef>Fecha</th>
-          <td mat-cell *matCellDef="let row">{{ row.fecha | date:'dd/MM/yyyy HH:mm' }}</td>
+          <td mat-cell *matCellDef="let row">{{ row.fecha | date:'dd/MM/yyyy' }}</td>
         </ng-container>
+
 
         <!-- Comentario Columna -->
         <ng-container matColumnDef="comentario">
           <th mat-header-cell *matHeaderCellDef>Comentario</th>
           <td mat-cell *matCellDef="let row">{{ row.comentario }}</td>
         </ng-container>
+
+
+              <ng-container matColumnDef="usoEspecifico">
+          <th mat-header-cell *matHeaderCellDef>Uso Específico</th>
+          <td mat-cell *matCellDef="let row">{{ row.usoEspecifico }}</td>
+        </ng-container>
+        
 
         <!-- Acciones -->
         <ng-container matColumnDef="acciones">
@@ -100,15 +153,47 @@
               <mat-icon>{{ selectedRequest === row ? 'expand_less' : 'expand_more' }}</mat-icon>
             </button>
 
-            <!-- Botón Aprobar -->
-            <button mat-icon-button color="primary" (click)="confirmarAccion(row, 'aprobar'); $event.stopPropagation()" matTooltip="Aprobar Solicitud">
-              <mat-icon>check_circle</mat-icon>
-            </button>
+            <ng-container *ngIf="vistaActual !== 'mis_solicitudes'">
 
-            <!-- Botón Detener / Comentar -->
-            <button mat-icon-button color="warn" (click)="confirmarAccion(row, 'detener'); $event.stopPropagation()" matTooltip="Detener / Agregar Comentario">
-              <mat-icon>block</mat-icon>
-            </button>
+            
+              <!-- Botón Aprobar -->
+              <button mat-icon-button color="primary" (click)="confirmarAccion(row, 'aprobar'); $event.stopPropagation()" matTooltip="Aprobar Solicitud">
+                <mat-icon>check_circle</mat-icon>
+              </button>
+
+              <!-- Botón Detener / Comentar -->
+              <button mat-icon-button color="warn" (click)="confirmarAccion(row, 'detener'); $event.stopPropagation()" matTooltip="Detener / Agregar Comentario">
+                <mat-icon>block</mat-icon>
+              </button>
+            </ng-container>
+
+
+            <ng-container *ngIf="vistaActual === 'mis_solicitudes'">
+
+
+
+                <button mat-icon-button color="primary" 
+                        (click)="confirmarAccion(row, 'editar'); $event.stopPropagation()" 
+                        matTooltip="Editar Solicitud de Suministros"
+                        *ngIf="row.estadoId === 0">
+                  <mat-icon>edit</mat-icon>
+                </button>
+
+            
+              <button mat-icon-button color="warn" (click)="confirmarAccion(row, 'detener'); $event.stopPropagation()" matTooltip="Eliminar Solicitud"
+              *ngIf="row.estadoId === 0" >
+                <mat-icon>delete</mat-icon>
+              </button>
+
+              <button mat-icon-button 
+          (click)="verSolicitud(row); $event.stopPropagation()" 
+          matTooltip="Ver detalle de la solicitud"
+          *ngIf="!puedeEditar(row)">
+    <mat-icon>visibility</mat-icon>
+  </button>
+
+
+            </ng-container>
           </td>
         </ng-container>
 
@@ -141,6 +226,12 @@
                     <th mat-header-cell *matHeaderCellDef>Unidad</th>
                     <td mat-cell *matCellDef="let d">{{ d.unidad }}</td>
                   </ng-container>
+
+                  <ng-container matColumnDef="etiquetas">
+                    <th mat-header-cell *matHeaderCellDef>Etiquetas</th>
+                    <td mat-cell *matCellDef="let d">{{ d.etiquetas }}</td>
+                  </ng-container>
+
 
                   <tr mat-header-row *matHeaderRowDef="displayedColumnsDetail"></tr>
                   <tr mat-row *matRowDef="let row; columns: displayedColumnsDetail;"></tr>

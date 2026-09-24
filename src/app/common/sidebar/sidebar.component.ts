@@ -7,6 +7,7 @@ import { CommonModule, isPlatformBrowser, NgClass } from '@angular/common';
 import { CustomizerSettingsService } from '../../customizer-settings/customizer-settings.service';
 import { StorageService } from '../../authentication/storage.service';
 import { Subscription } from 'rxjs';
+import { IdleTimeoutService } from '../../authentication/idle-timeout.service';
 
 @Component({
     selector: 'app-sidebar',
@@ -30,6 +31,7 @@ export class SidebarComponent {
     constructor(
         private toggleService: ToggleService,
         public themeService: CustomizerSettingsService,
+        private idleTimeoutService: IdleTimeoutService,
         private storageService: StorageService, // Inyecta StorageService
  
      
@@ -67,6 +69,7 @@ export class SidebarComponent {
            // Método para borrar currentUserEmail de localStorage
            clearUserEmailFromStorage(): void {
             console.log('Eliminando datos de sesión del usuario vía StorageService...');
+            this.idleTimeoutService.detener(); 
             this.storageService.clearUserSession(); // Usar StorageService
             this.userRoles = []; // Resetea localmente
          

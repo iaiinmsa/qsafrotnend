@@ -16,6 +16,7 @@ import { MatTabChangeEvent, MatTabsModule } from '@angular/material/tabs';
 import { ConfirmDialogComponent } from './dialogs/confirm-dialog.component';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { FormsModule } from '@angular/forms';
+import { VistaConfig } from '../../../models/DepartmentManagerResponse';
 
 
 @Component({
@@ -34,7 +35,7 @@ import { FormsModule } from '@angular/forms';
   styleUrls: ['./purchase-requisition.component.scss'],
   animations: [
     trigger('detailExpand', [
-      state('collapsed', style({ height: '0px', minHeight: '0' , overflow: 'hidden' })),
+      state('collapsed', style({ height: '0px', minHeight: '0' /*, overflow: 'hidden' */})),
       state('expanded', style({ height: '*' })),
       transition('expanded <=> collapsed', animate('225ms cubic-bezier(0.4,0.0,0.2,1)'))
     ])
@@ -42,8 +43,8 @@ import { FormsModule } from '@angular/forms';
 })
 export class PurchaseRequisitionComponent implements OnInit, AfterViewInit {
 
-  displayedColumns: string[] = ['numero', 'estado', 'usuario', 'fecha', 'comentario', 'acciones'];
-  displayedColumnsDetail: string[] = ['articulo', 'descripcion', 'cantidad', 'unidad'];
+  displayedColumns: string[] = ['numero', 'estado', 'usuario', 'fecha', 'comentario',  'usoEspecifico','acciones' ];
+  displayedColumnsDetail: string[] = ['articulo', 'descripcion', 'cantidad', 'unidad' ,  'etiquetas'];
 
   dataSource = new MatTableDataSource<requestHeader>();
   selectedRequest: requestHeader | null = null;
@@ -53,6 +54,7 @@ export class PurchaseRequisitionComponent implements OnInit, AfterViewInit {
   permisoConfirmado: boolean = false; // ✅ Nueva variable para controlar la UI
   rolesUsuario: string[] = []; // Inicialmente vacío
   verHistorial: boolean = false;
+  contadores: Record<string, number> = {};
 
 
 
@@ -60,31 +62,16 @@ export class PurchaseRequisitionComponent implements OnInit, AfterViewInit {
 @ViewChild(MatPaginator) paginator!: MatPaginator;
 
 
-  // ✅ Helper para buscar roles ignorando mayúsculas, minúsculas y espacios extra
-  private tieneRol(nombreRol: string): boolean {
-    return this.rolesUsuario.some(r => r.trim().toLowerCase() === nombreRol.toLowerCase());
-  }
-
-  get tienePermisoJefe(): boolean { 
-    return this.tieneRol('SoliJefe'); 
-  }
-
-  get tienePermisoAutorizar(): boolean { 
-    return this.tieneRol('Soliauto'); 
-  }
-
-  get tienePermisoAprobar(): boolean { 
-    return this.tieneRol('Soliapro'); 
-  }
+readonly VISTAS_CONFIG: VistaConfig[] = [
+    { id: 'uso_especifico',          labelTab: 'Revisión (Uso)',  rolRequerido: 'Soliuso',        estadoAprobar: 7, estadoRechazar: 10 },
+    { id: 'pendientes_revisar_jefe', labelTab: 'Revisión (Jefe)', rolRequerido: 'SoliJefe',       estadoAprobar: 6, estadoRechazar: 11 },
+    { id: 'pendientes_autorizar',    labelTab: 'Revisión (OPL)',   rolRequerido: 'Soliauto',       estadoAprobar: 8, estadoRechazar: 12 },
+    { id: 'pendientes_aprobar',      labelTab: 'Por Aprobar',     rolRequerido: 'Soliapro',       estadoAprobar: 9, estadoRechazar: 13 },
+     { id: 'pendientes_finalizar',      labelTab: 'Jefe Compras',     rolRequerido: 'Solijefecompras',       estadoAprobar: 5,  },
+    { id: 'mis_solicitudes',         labelTab: 'Mis Solicitudes', rolRequerido: 'missolicitudes'  } // Sin estados
+  ];
   
-  get tienePermisoUsoEspecifico(): boolean { 
-    return this.tieneRol('Soliuso'); 
-  }
 
-  // ✅ Nueva validación: ¿Tiene al menos uno de los roles de esta pantalla?
-  get tieneAccesoModulo(): boolean {
-    return this.tienePermisoUsoEspecifico || this.tienePermisoJefe || this.tienePermisoAutorizar || this.tienePermisoAprobar;
-  }
 
   constructor(
     private http: HttpClient,
@@ -92,58 +79,48 @@ export class PurchaseRequisitionComponent implements OnInit, AfterViewInit {
     private snackBar: MatSnackBar,
     private requisitionService: PurchaseRequisitionService,
     private storageService: StorageService,
+    private router: Router,
   ) {}
 
  
+  
+
 
   ngOnInit(): void {
     this.currentUserEmail = this.storageService.getEmail();
     this.rolesUsuario = this.storageService.getUserRoles() || [];
 
-    // ✅ Log detallado para ver qué está pasando realmente
-    console.log('--- Verificación de Permisos ---');
-    console.log('Email:', this.currentUserEmail);
-    console.log('Roles en arreglo:', JSON.stringify(this.rolesUsuario));
-    console.log('¿Tiene algún rol de este módulo?:', this.tieneAccesoModulo);
+     const vistaInicial = this.VISTAS_CONFIG.find(vista => this.tieneRol(vista.rolRequerido));
 
-    if (!this.currentUserEmail || !this.tieneAccesoModulo) {
+    if (!this.currentUserEmail || !vistaInicial /* !this.tieneAccesoModulo*/) {
       console.warn('Acceso denegado: El usuario no tiene los roles específicos de esta pantalla.');
       this.permisoConfirmado = false; // Bloqueamos la vista
       return; 
     }
 
     this.permisoConfirmado = true; // ✅ Acceso validado correctamente
+    this.vistaActual = vistaInicial.id;
 
-    // ✅ IMPORTANTE: Inicializar vistaActual según el primer permiso que encuentre
-    // Si no hacemos esto, siempre intentará cargar 'uso_especifico' por defecto
-    if (this.tienePermisoUsoEspecifico) this.vistaActual = 'uso_especifico';
-    else if (this.tienePermisoJefe) this.vistaActual = 'pendientes_revisar_jefe';
-    else if (this.tienePermisoAutorizar) this.vistaActual = 'pendientes_autorizar';
-    else if (this.tienePermisoAprobar) this.vistaActual = 'pendientes_aprobar';
 
     this.cargarDatos();
   }
 
  
+  
+tieneRol(nombreRol: string): boolean {
+    return this.rolesUsuario.some(r => r.trim().toLowerCase() === nombreRol.toLowerCase());
+  }
 
 
   onTabChange(event: MatTabChangeEvent): void {
-    switch (event.tab.textLabel) {
-      case 'Uso Específico':
-        this.vistaActual = 'uso_especifico';
-        break;
-      case 'Revisión (Jefe)':
-        this.vistaActual = 'pendientes_revisar_jefe';
-        break;
-      case 'Por Autorizar':
-        this.vistaActual = 'pendientes_autorizar';
-        break;
-      case 'Por Aprobar':
-        this.vistaActual = 'pendientes_aprobar';
-        break;
+
+    const vistaDestino = this.VISTAS_CONFIG.find(v => v.labelTab === event.tab.textLabel);
+    if (vistaDestino) {
+      this.vistaActual = vistaDestino.id;
+      this.cargarDatos(); 
     }
+   
     
-    this.cargarDatos(); 
   }
 
   ngAfterViewInit(): void {
@@ -159,6 +136,15 @@ const vistaActual =  this.vistaActual; // 'uso_especifico';
     const emailSesion = this.currentUserEmail ?? ''; 
     const empleadoID = 'RFG';
 
+
+ if (this.vistaActual === 'pendientes_finalizar') {
+   this.requisitionService.getContadoresPorEtapa().subscribe(c => this.contadores = c);
+   }
+  
+
+
+
+    console.log(`Cargando datos para vista: ${vistaActual}, email: ${emailSesion}`);
     // Hacemos la petición GET (Asegúrate de que la ruta coincida con tu backend, ej: apiUrl + '/bandeja')
     this.requisitionService.getBandejaTareas(vistaActual, emailSesion, empleadoID, this.verHistorial ).subscribe({
       next: (data) => {
@@ -180,6 +166,11 @@ const vistaActual =  this.vistaActual; // 'uso_especifico';
     });
   }
 
+
+  CrearSOlicitud(): void {
+    this.router.navigate(['/OPL/SolicitudDePedido/crear']);
+  }
+
   // Utilidad para el buscador general
   applyFilter(event: Event): void {
     const filterValue = (event.target as HTMLInputElement).value;
@@ -191,11 +182,19 @@ const vistaActual =  this.vistaActual; // 'uso_especifico';
     this.selectedRequest = this.selectedRequest === row ? null : row;
   }
 
+
+
   /**
    * Lógica para aprobar o detener una solicitud
    */
-  confirmarAccion(row: requestHeader, accion: 'aprobar' | 'detener'): void {
+  confirmarAccion(row: requestHeader, accion: 'aprobar' | 'detener' | 'editar'): void {
     const isAprobar = accion === 'aprobar';
+
+      if (accion === 'editar') {
+    this.router.navigate(['/OPL/SolicitudDePedido/editar', row.numero]);
+    return;
+  }
+
 
    // 1. Abrir el Modal Moderno (MatDialog)
     const dialogRef = this.dialog.open(ConfirmDialogComponent, {
@@ -220,27 +219,18 @@ const vistaActual =  this.vistaActual; // 'uso_especifico';
         return; 
       }
 
-      let nuevoEstado = 0;
+    //  let nuevoEstado = 0;
       let comentario = result.comentario || '';
 
-    if (isAprobar) {
-      // Mapeo de estados destino según la vista actual
-      switch(this.vistaActual) {
-          case 'uso_especifico': nuevoEstado = 7; break; 
-          case 'pendientes_revisar_jefe': nuevoEstado = 6; break; 
-          case 'pendientes_autorizar': nuevoEstado = 8; break; 
-          case 'pendientes_aprobar': nuevoEstado = 9; break; 
-        }
-      
-    } else {
-    
-      switch(this.vistaActual) {
-          case 'uso_especifico': nuevoEstado = 10; break;          // Backend guardará en RequestComment
-          case 'pendientes_revisar_jefe': nuevoEstado = 11; break; // Backend guardará en ReviewComment
-          case 'pendientes_autorizar': nuevoEstado = 12; break;    // Backend guardará en AuthComment
-          case 'pendientes_aprobar': nuevoEstado = 13; break;      // Backend guardará en ApprovalComment
-        }
-    }
+  
+      const configVista = this.VISTAS_CONFIG.find(v => v.id === this.vistaActual);
+      const nuevoEstado = isAprobar ? configVista?.estadoAprobar : configVista?.estadoRechazar;
+
+      if (!nuevoEstado) {
+        this.snackBar.open('Acción no permitida para esta vista', 'Cerrar', { duration: 3000 });
+        return;
+
+      }
 
     this.loading = true;
     this.requisitionService.cambiarEstado(row.numero.toString(), this.currentUserEmail || '', nuevoEstado, comentario).subscribe({
@@ -255,6 +245,15 @@ const vistaActual =  this.vistaActual; // 'uso_especifico';
       }
     });
   });
+}
+
+
+puedeEditar(row: requestHeader): boolean {
+  return row.estado === 'Emitido';
+}
+
+verSolicitud(row: requestHeader): void {
+  this.router.navigate(['/OPL/SolicitudDePedido/ver', row.numero]);
 }
 
 
@@ -274,7 +273,8 @@ const vistaActual =  this.vistaActual; // 'uso_especifico';
     XLSX.writeFile(workbook, 'bandeja-tareas.xlsx');
   }
 
-  
+
+
 
   
 }

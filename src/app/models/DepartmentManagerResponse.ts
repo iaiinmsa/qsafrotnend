@@ -21,3 +21,15 @@
    * Represents the overall response from the API endpoint, which is an array of manager objects.
    */
   export type DepartmentManagerResponse = ManagerInfo[];
+
+
+
+ export  interface VistaConfig {
+  id: string;
+  labelTab: string;
+  rolRequerido: string;
+  estadoAprobar?: number;
+  estadoRechazar?: number;
+}
+
+

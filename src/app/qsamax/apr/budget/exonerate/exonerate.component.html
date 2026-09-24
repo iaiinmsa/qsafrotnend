@@ -1,0 +1,131 @@
+<div class="breadcrumb-card mb-25 d-md-flex align-items-center justify-content-between">
+  <h5 class="mb-0">Exoneradas</h5>
+  <ol class="breadcrumb list-unstyled mt-0 mb-0 pl-0">
+    <li class="breadcrumb-item position-relative">
+      <a routerLink="/" class="d-inline-block position-relative">
+        <i class="ri-home-8-line"></i> APR
+      </a>
+    </li>
+    <li class="breadcrumb-item position-relative">Contabilidad</li>
+    <li class="breadcrumb-item position-relative">Exoneradas</li>
+  </ol>
+</div>
+
+<mat-card class="daxa-card mb-25 bg-white border-none d-block">
+ <mat-card-header class="d-block w-100 pb-2">
+  <div class="alert alert-light border mb-3 d-flex align-items-center gap-2 p-2 rounded" style="background-color: #f8f9fa;">
+      <mat-icon color="primary">info</mat-icon>
+      <div style="font-size: 13px; color: #495057;">
+        El archivo de Excel debe contener obligatoriamente las columnas <strong>etiqueta</strong>, <strong>fecha</strong>, <strong>codigo_cuenta</strong>, <strong>cuenta</strong>, <strong>monto</strong> y <strong>fechatext</strong> en la primera fila. 
+        Si no las tienes, puedes descargar nuestra plantilla de ejemplo.
+      </div>
+    </div>
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center w-100 mt-2 gap-3">
+      <div class="d-flex gap-3">
+        <button mat-flat-button color="primary" (click)="fileInput.click()">
+          <mat-icon>upload_file</mat-icon> Cargar Excel Masivo
+        </button>
+        <input type="file" #fileInput style="display: none" (change)="onFileSelected($event)" accept=".xlsx, .xls">
+
+        <button mat-stroked-button color="accent" (click)="downloadTemplate()" matTooltip="Descarga un Excel de ejemplo con el formato correcto">
+         <mat-icon>description</mat-icon> Descargar Plantilla
+        </button>
+
+        <button mat-stroked-button color="primary" (click)="exportToExcel()">
+          <mat-icon>file_download</mat-icon> Exportar a Excel
+        </button>
+      </div>
+
+      <mat-form-field appearance="outline" style="max-width: 350px; width: 80%; margin-bottom: -1.25em; border-radius: 8px; overflow: hidden;">
+        <mat-label>Buscar por Etiqueta o Cuenta...</mat-label>
+        <mat-icon matPrefix>search</mat-icon>
+        <input 
+          matInput 
+          (keyup)="applyFilter($event)" 
+          placeholder="Ej: EXO-2026"
+          #inputSearch
+        />
+        <button 
+          *ngIf="inputSearch.value" 
+          matSuffix 
+          mat-icon-button 
+          aria-label="Limpiar" 
+          (click)="inputSearch.value=''; applyFilter($event, true)">
+          <mat-icon>close</mat-icon>
+        </button>
+      </mat-form-field>
+    </div>
+  </mat-card-header>
+
+  <mat-card-content>
+    <div *ngIf="isLoading" class="alert alert-info">Cargando datos...</div>
+    
+    <div *ngIf="!isLoading" class="table-responsive">
+      <table mat-table [dataSource]="dataSource" class="mat-elevation-z2">
+
+        <!-- Columna Etiqueta -->
+        <ng-container matColumnDef="etiqueta">
+          <th mat-header-cell *matHeaderCellDef> Etiqueta </th>
+          <td mat-cell *matCellDef="let row">{{ row.etiqueta }}</td>
+        </ng-container>
+
+        <!-- Columna Fecha -->
+        <ng-container matColumnDef="fecha">
+          <th mat-header-cell *matHeaderCellDef> Fecha </th>
+          <td mat-cell *matCellDef="let row">{{ row.fecha }}</td>
+        </ng-container>
+
+        <!-- Columna Código de Cuenta -->
+        <ng-container matColumnDef="codigo_cuenta">
+          <th mat-header-cell *matHeaderCellDef> Cód. Cuenta </th>
+          <td mat-cell *matCellDef="let row">{{ row.codigo_cuenta }}</td>
+        </ng-container>
+
+        <!-- Columna Cuenta -->
+        <ng-container matColumnDef="cuenta">
+          <th mat-header-cell *matHeaderCellDef> Cuenta </th>
+          <td mat-cell *matCellDef="let row">{{ row.cuenta }}</td>
+        </ng-container>
+
+        <!-- Columna Monto -->
+        <ng-container matColumnDef="monto">
+          <th mat-header-cell *matHeaderCellDef> Monto </th>
+          <td mat-cell *matCellDef="let row">{{ row.monto | number:'1.2-2' }}</td>
+        </ng-container>
+
+        <!-- Columna Fecha Text -->
+        <ng-container matColumnDef="fechatext">
+          <th mat-header-cell *matHeaderCellDef> Fecha Text </th>
+          <td mat-cell *matCellDef="let row">{{ row.fechatext }}</td>
+        </ng-container>
+
+        <!-- Acciones -->
+        <ng-container matColumnDef="acciones">
+          <th mat-header-cell *matHeaderCellDef> Acciones </th>
+          <td mat-cell *matCellDef="let row">
+            <button mat-icon-button color="warn" (click)="deleteRow(row)" matTooltip="Eliminar Registro">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+        
+        <tr class="mat-row" *matNoDataRow>
+          <td class="mat-cell text-center py-3" [attr.colspan]="displayedColumns.length">
+            No se encontraron resultados.
+          </td>
+        </tr>
+      </table>
+
+      <mat-paginator
+        [pageSizeOptions]="[5, 10, 20, 50]"
+        [pageSize]="10"
+        showFirstLastButtons 
+        aria-label="Seleccionar página">
+      </mat-paginator>
+    </div>
+  </mat-card-content>
+</mat-card>

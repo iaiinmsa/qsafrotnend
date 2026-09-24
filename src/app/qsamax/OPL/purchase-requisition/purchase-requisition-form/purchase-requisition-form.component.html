@@ -1,0 +1,237 @@
+<div class="breadcrumb-card mb-25 d-md-flex align-items-center justify-content-between">
+  <h5 class="mb-0">{{ tituloPagina  }}</h5>
+  <ol class="breadcrumb list-unstyled mt-0 mb-0 pl-0">
+    <li class="breadcrumb-item">
+      <a routerLink="/OPL/SolicitudDePedido">
+        <i class="ri-home-8-line"></i> Solicitudes
+      </a>
+    </li>
+    <li class="breadcrumb-item">{{ textoBreadcrumb }}</li>
+  </ol>
+</div>
+
+<!-- ✅ Loading mientras carga datos existentes -->
+
+<!--
+<div *ngIf="cargando" class="text-center py-5">
+  <mat-spinner diameter="40" style="margin: 0 auto;"></mat-spinner>
+  <p class="mt-2 text-muted">Cargando solicitud...</p>
+</div>
+-->
+
+<form [formGroup]="solicitudForm" (ngSubmit)="guardarSolicitud()" *ngIf="!cargando">
+
+
+<ng-container *ngIf="numeroSolicitud">
+  <mat-card class="daxa-card mb-25 border-radius bg-white border-none d-block">
+
+
+
+    <mat-card-content class="pt-3">
+      <!--
+      <p class="section-label">Estado de la solicitud</p>
+
+      <div class="timeline-progress">
+        <div class="timeline-step" [class.completado]="!!requestedBy">
+          <div class="step-circle">
+            <mat-icon>{{ requestedBy ? 'check' : 'schedule' }}</mat-icon>
+          </div>
+          <p class="step-label">Solicitado</p>
+          <p class="step-user">{{ requestedBy || 'Pendiente' }}</p>
+        </div>
+
+        <div class="step-connector" [class.completado]="!!requestedBy"></div>
+
+        <div class="timeline-step" [class.completado]="!!reviewedBy">
+          <div class="step-circle">
+            <mat-icon>{{ reviewedBy ? 'check' : 'schedule' }}</mat-icon>
+          </div>
+          <p class="step-label">Revisado</p>
+          <p class="step-user">{{ reviewedBy || 'Pendiente' }}</p>
+        </div>
+
+        <div class="step-connector" [class.completado]="!!reviewedBy"></div>
+
+        <div class="timeline-step" [class.completado]="!!authorizedBy">
+          <div class="step-circle">
+            <mat-icon>{{ authorizedBy ? 'check' : 'schedule' }}</mat-icon>
+          </div>
+          <p class="step-label">Autorizado</p>
+          <p class="step-user">{{ authorizedBy || 'Pendiente' }}</p>
+        </div>
+
+        <div class="step-connector"></div>
+
+        <div class="timeline-step">
+          <div class="step-circle">
+            <mat-icon>schedule</mat-icon>
+          </div>
+          <p class="step-label">Aprobado</p>
+          <p class="step-user">Pendiente</p>
+        </div>
+      </div>-->
+
+<!--
+      <div class="d-flex justify-content-end mt-2">
+        <span class="estado-badge" [ngClass]="'estado-' + (estadoActual || '').toLowerCase()">
+          {{ estadoActual }}
+        </span>
+      </div>
+      -->
+    </mat-card-content>
+
+  </mat-card>
+ 
+
+
+  <mat-card class="daxa-card mb-25 border-radius bg-white border-none d-block" 
+            *ngIf="requestComment || comentarioRevision || comentarioAutorizacion || comentarioAprobacion">
+    <mat-card-content class="pt-3">
+      <p class="section-label">Comentarios del flujo</p>
+
+      <div class="comments-flow">
+        <div class="comment-flow-card" [class.completado]="!!requestComment" *ngIf="requestComment !== undefined">
+          <span class="stage-label">Comentarios USO</span>
+          <p class="stage-comment" *ngIf="requestComment; else pendienteTpl">{{ requestComment }}</p>
+        </div>
+
+        <div class="comment-flow-card" [class.completado]="!!comentarioRevision">
+          <span class="stage-label">Comentario Jefe</span>
+          <p class="stage-comment" *ngIf="comentarioRevision; else pendienteTpl">{{ comentarioRevision }}</p>
+        </div>
+
+        <div class="comment-flow-card" [class.completado]="!!comentarioAutorizacion">
+          <span class="stage-label">Comentario OPL</span>
+          <p class="stage-comment" *ngIf="comentarioAutorizacion; else pendienteTpl">{{ comentarioAutorizacion }}</p>
+        </div>
+
+        <!-- 
+        <div class="comment-flow-card" [class.completado]="!!comentarioAprobacion">
+          <span class="stage-label">Comentario OPL</span>
+          <p class="stage-comment" *ngIf="comentarioAprobacion; else pendienteTpl">{{ comentarioAprobacion }}</p>
+        </div>
+         -->
+        
+      </div>
+
+      <ng-template #pendienteTpl>
+        <p class="stage-comment pendiente">Pendiente</p>
+      </ng-template>
+    </mat-card-content>
+  </mat-card>
+</ng-container>
+
+
+  <!-- DATOS GENERALES -->
+   <!-- 
+  <mat-card class="daxa-card mb-25 border-radius bg-white border-none d-block">
+    <mat-card-content class="pt-3">
+      <p class="section-label">Datos generales</p>
+      <div class="row">
+        <div class="col-md-6">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Comentario / Motivo</mat-label>
+            <input matInput formControlName="comentario" placeholder="Ej. Material para el proyecto X">
+            <mat-error *ngIf="solicitudForm.get('comentario')?.hasError('required')">
+              El comentario es obligatorio.
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-6">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Uso Específico</mat-label>
+            <input matInput formControlName="usoEspecifico" placeholder="Ej. Mantenimiento">
+            <mat-error *ngIf="solicitudForm.get('usoEspecifico')?.hasError('required')">
+              El uso específico es obligatorio.
+            </mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+ -->
+  <!-- DETALLE DE ARTÍCULOS (sin cambios respecto a lo que ya tenías) -->
+
+<!--
+  <mat-card class="daxa-card mb-25 border-radius bg-white border-none d-block">
+    <mat-card-content class="pt-3">
+      <div class="detail-header">
+        <div>
+          <p class="section-label mb-0">Detalle de artículos</p>
+          <p class="section-sub">{{ detalles.length }} artículo{{ detalles.length === 1 ? '' : 's' }} agregado{{ detalles.length === 1 ? '' : 's' }}</p>
+        </div>
+        <button type="button" mat-stroked-button color="primary" (click)="agregarFila()">
+          <mat-icon>add</mat-icon> Agregar fila
+        </button>
+      </div>
+
+      <div class="table-responsive">
+        <table class="detail-table" formArrayName="detalles">
+          <thead>
+            <tr>
+              <th style="width: 16%;">Código *</th>
+              <th style="width: 32%;">Descripción *</th>
+              <th style="width: 10%;" class="text-end">Cant. *</th>
+              <th style="width: 10%;">Unidad *</th>
+              <th style="width: 24%;">Etiquetas</th>
+              <th style="width: 8%;" class="text-center">Acción</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let fila of detalles.controls; let i = index" [formGroupName]="i">
+              <td>
+                <mat-form-field appearance="fill" subscriptSizing="dynamic" class="cell-input w-100">
+                  <input matInput formControlName="articulo" placeholder="Ej. ART-001">
+                </mat-form-field>
+              </td>
+              <td>
+                <mat-form-field appearance="fill" subscriptSizing="dynamic" class="cell-input w-100">
+                  <input matInput formControlName="descripcion" placeholder="Descripción">
+                </mat-form-field>
+              </td>
+              <td>
+                <mat-form-field appearance="fill" subscriptSizing="dynamic" class="cell-input cell-numeric w-100">
+                  <input matInput type="number" formControlName="cantidad">
+                </mat-form-field>
+              </td>
+              <td>
+                <mat-form-field appearance="fill" subscriptSizing="dynamic" class="cell-input w-100">
+                  <input matInput formControlName="unidad">
+                </mat-form-field>
+              </td>
+              <td>
+                <mat-form-field appearance="fill" subscriptSizing="dynamic" class="cell-input w-100">
+                  <input matInput formControlName="etiquetas" placeholder="Opcional">
+                </mat-form-field>
+              </td>
+              <td class="text-center">
+                <button type="button" mat-icon-button class="delete-btn" (click)="eliminarFila(i)" matTooltip="Eliminar fila">
+                  <mat-icon>delete_outline</mat-icon>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </mat-card-content>
+  </mat-card>
+ -->
+  
+
+  <div class="d-flex justify-content-end gap-2 mb-4">
+    <button type="button" mat-button (click)="cancelar()">
+      Cancelar
+    </button>
+
+
+     <!--
+    <button type="submit" mat-flat-button color="primary" [disabled]="guardando">
+      <mat-icon *ngIf="!guardando">save</mat-icon>
+      <mat-spinner *ngIf="guardando" diameter="18" class="me-2"></mat-spinner>
+      {{ guardando ? 'Guardando...' : (modoEdicion  ? 'Actualizar Solicitud' : 'Guardar Solicitud') }}
+    </button>
+    -->
+  </div>
+
+</form>

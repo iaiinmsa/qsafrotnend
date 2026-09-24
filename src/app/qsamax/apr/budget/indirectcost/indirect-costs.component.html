@@ -1,0 +1,114 @@
+<div class="breadcrumb-card mb-25 d-md-flex align-items-center justify-content-between">
+  <h5 class="mb-0">Costos Indirectos</h5>
+  <ol class="breadcrumb list-unstyled mt-0 mb-0 pl-0">
+    <li class="breadcrumb-item position-relative">
+      <a routerLink="/" class="d-inline-block position-relative">
+        <i class="ri-home-8-line"></i> APR
+      </a>
+    </li>
+    <li class="breadcrumb-item position-relative">Contabilidad</li>
+    <li class="breadcrumb-item position-relative">Costos Indirectos</li>
+  </ol>
+</div>
+
+<mat-card class="daxa-card mb-25 bg-white border-none d-block">
+<mat-card-header class="d-block w-100">
+    
+    <!-- Fila 1: Botones de Acción alineados a la derecha -->
+    <div class="d-flex justify-content-end gap-2 w-100 mb-3 pt-2">
+      <!-- NUEVO BOTÓN PARA ABRIR EL MODAL -->
+      <button mat-flat-button color="primary" (click)="openAddModal()">
+        <mat-icon>add</mat-icon> Nuevo Costo
+      </button>
+
+      <!-- BOTÓN ACTUAL DE EXCEL -->
+      <button mat-stroked-button color="primary" (click)="exportToExcel()">
+        <mat-icon>file_download</mat-icon> Exportar a Excel
+      </button>
+    </div>
+    
+    <!-- Fila 2: Filtros de Búsqueda -->
+    <mat-card-subtitle class="w-100">
+      <form [formGroup]="form" class="date-filter-container d-flex gap-3 align-items-center">
+        <!-- Rango de Fechas -->
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Desde</mat-label>
+          <input matInput [matDatepicker]="startPicker" formControlName="startDate" (dateChange)="applyFilter()">
+          <mat-datepicker-toggle matSuffix [for]="startPicker"></mat-datepicker-toggle>
+          <mat-datepicker #startPicker></mat-datepicker>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Hasta</mat-label>
+          <input matInput [matDatepicker]="endPicker" formControlName="endDate" (dateChange)="applyFilter()">
+          <mat-datepicker-toggle matSuffix [for]="endPicker"></mat-datepicker-toggle>
+          <mat-datepicker #endPicker></mat-datepicker>
+        </mat-form-field>
+
+        <!-- Botón Limpiar Filtros -->
+        <button mat-icon-button color="warn" (click)="form.reset(); applyFilter()" matTooltip="Limpiar filtros">
+          <mat-icon>clear</mat-icon>
+        </button>
+      </form>
+    </mat-card-subtitle>
+
+  </mat-card-header>
+
+  <mat-card-content>
+    <div *ngIf="isLoading" class="alert alert-info">Cargando datos...</div>
+    
+    <div *ngIf="!isLoading" class="table-responsive">
+      <table mat-table [dataSource]="dataSource" class="mat-elevation-z2">
+
+        <!-- Etiqueta -->
+        <ng-container matColumnDef="etiqueta">
+          <th mat-header-cell *matHeaderCellDef> Etiqueta </th>
+          <td mat-cell *matCellDef="let row"><strong>{{ row.etiqueta }}</strong></td>
+        </ng-container>
+
+        <!-- Fecha -->
+        <ng-container matColumnDef="fecha">
+          <th mat-header-cell *matHeaderCellDef> Fecha </th>
+          <td mat-cell *matCellDef="let row">{{ row.fecha | date:'dd/MM/yyyy' }}</td>
+        </ng-container>
+
+        <!-- Costos -->
+        <ng-container matColumnDef="costos">
+          <th mat-header-cell *matHeaderCellDef> Costo Total </th>
+          <td mat-cell *matCellDef="let row">{{ row.costos | currency:'Lps. ' }}</td>
+        </ng-container>
+
+        <!-- Fecha Text -->
+        <ng-container matColumnDef="fechatext">
+          <th mat-header-cell *matHeaderCellDef> Período (Texto) </th>
+          <td mat-cell *matCellDef="let row">{{ row.fechatext }}</td>
+        </ng-container>
+
+        <!-- Acciones -->
+        <ng-container matColumnDef="acciones">
+          <th mat-header-cell *matHeaderCellDef> Acciones </th>
+          <td mat-cell *matCellDef="let row">
+            <button mat-icon-button color="warn" (click)="deleteRow(row)" matTooltip="Eliminar Registro">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+        
+        <tr class="mat-row" *matNoDataRow>
+          <td class="mat-cell text-center py-3" colspan="5">No se encontraron resultados para los filtros aplicados.</td>
+        </tr>
+      </table>
+
+      <!-- Paginador -->
+      <mat-paginator
+        [pageSizeOptions]="[5, 10, 20, 50]"
+        [pageSize]="10"
+        showFirstLastButtons 
+        aria-label="Seleccionar página">
+      </mat-paginator>
+    </div>
+  </mat-card-content>
+</mat-card>

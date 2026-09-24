@@ -1,0 +1,45 @@
+<h2 mat-dialog-title class="text-primary mb-3">Agregar Nuevo Costo Indirecto</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" class="d-flex flex-column gap-3 pt-2">
+    
+    <!-- Buscador Predictivo de Etiquetas (Autocomplete) -->
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Buscar Etiqueta Operativa</mat-label>
+      <input type="text" matInput formControlName="etiqueta" [matAutocomplete]="auto" placeholder="Escriba para buscar...">
+      <mat-icon matPrefix>search</mat-icon>
+      
+      <mat-autocomplete #auto="matAutocomplete">
+        <mat-option *ngFor="let item of filteredEtiquetas | async" [value]="item.codigo">
+          {{ item.codigo }} {{ item.nombre ? '- ' + item.nombre : '' }}
+        </mat-option>
+      </mat-autocomplete>
+    </mat-form-field>
+
+    <!-- Fecha Exacta -->
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Fecha del Costo</mat-label>
+      <input matInput [matDatepicker]="picker1" formControlName="fecha">
+      <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+      <mat-datepicker #picker1></mat-datepicker>
+    </mat-form-field>
+
+ 
+
+    <!-- Costo con Decimales -->
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Costo Total</mat-label>
+      <input matInput type="number" step="0.01" min="0" formControlName="costo" placeholder="0.00">
+      <span matPrefix class="me-2">Lps. </span>
+    </mat-form-field>
+
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="pb-3 pe-3">
+  <button mat-button mat-dialog-close color="warn">Cancelar</button>
+  <button mat-flat-button color="primary" [disabled]="form.invalid || isSaving" (click)="guardar()">
+    <mat-icon>save</mat-icon>
+    {{ isSaving ? 'Guardando...' : 'Guardar Costo' }}
+  </button>
+</mat-dialog-actions>

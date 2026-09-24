@@ -26,7 +26,7 @@ import { MatInputModule } from '@angular/material/input';
       <button mat-button (click)="onCancel()">Cancelar</button>
       <!-- El botón se deshabilita si pide comentario y está vacío -->
       <button mat-raised-button 
-              color="{{ data.isDestructive ? 'warn' : 'primary' }}" 
+              [color]="data.isDestructive ? 'warn' : 'primary'" 
               [disabled]="data.requiresComment && !comentario.trim()" 
               (click)="onConfirm()">
         Confirmar

@@ -215,6 +215,8 @@ import { ExternalHistoryItemComponent } from './qsamax/warehouse/externalhistory
 import { PurchaseRequisitionComponent } from './qsamax/OPL/purchase-requisition/purchase-requisition.component';
 import { DashboardTiemposComponent } from './qsamax/OPL/purchase-requisition/reports/dashboardtiempos/dashboard-tiempos.component';
 import { DashboardGanttComponent } from './qsamax/OPL/purchase-requisition/reports/dashboard-gantt/dashboard-gantt.component';
+import { PurchaseRequisitionFormComponent } from './qsamax/OPL/purchase-requisition/purchase-requisition-form/purchase-requisition-form.component';
+import { unsavedChangesGuard } from './qsamax/OPL/purchase-requisition/purchase-requisition-form/purchase-requisition-form.guard';
 
 
 export const routes: Routes = [
@@ -237,6 +239,15 @@ export const routes: Routes = [
         // Carga diferida de las rutas de GTH
         loadChildren: () => import('./qsamax/routes/gth.routes').then(m => m.GTH_ROUTES)
     },
+
+
+     {
+        path: 'OPL',
+        component: EcommercePageComponent,
+        // Carga diferida de las rutas de OPL
+        loadChildren: () => import('./qsamax/routes/opl.routes').then(m => m.OPL_ROUTES)
+    },
+
 
     {
         path: 'QSA',
@@ -274,6 +285,17 @@ export const routes: Routes = [
              {path: 'SolicitudDePedido', component: PurchaseRequisitionComponent},
              {path: 'DashboardTiempos', component: DashboardTiemposComponent},
              {path: 'DashboardGantt', component: DashboardGanttComponent},
+             { path: 'SolicitudDePedido/crear', component: PurchaseRequisitionFormComponent , canDeactivate: [unsavedChangesGuard] },
+             {
+                path: 'SolicitudDePedido/editar/:numero', // 
+                component: PurchaseRequisitionFormComponent,
+                canDeactivate: [unsavedChangesGuard]
+             },
+              {
+                path: 'SolicitudDePedido/ver/:numero', // 
+                component: PurchaseRequisitionFormComponent,
+            
+             }
              
         ]
     },
