@@ -1,0 +1,785 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>daxa documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">daxa documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content injectable">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Injectables</li>
+  <li class="breadcrumb-item" >EficienciaHelperService</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/qsamax/OPL/purchase-requisition/reports/dashboardtiempos/eficiencia-helper.service.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" 
+                class="nav-link"
+                
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+
+
+        <section data-compodoc="block-metadata">
+            <h3>Metadata</h3>
+            <table class="table table-sm table-hover metadata">
+                <tbody>
+                    <tr>
+                        <td class="col-md-3">providedIn</td>
+                        <td class="col-md-9"><code>root</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+
+            </div>
+
+    <div class="tab-pane fade " id="api">
+            <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#buildChartData" >buildChartData</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#buildChartOptions" >buildChartOptions</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#buildExcelData" >buildExcelData</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#redondear" >redondear</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+
+</section>
+
+
+            <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="buildChartData"></a>
+                    <span class="name">
+                        <span ><b>buildChartData</b></span>
+                        <a href="#buildChartData"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>buildChartData(datos: <a href="../interfaces/SolicitudEficiencia.html" target="_self">SolicitudEficiencia[]</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="61"
+                                    class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/reports/dashboardtiempos/eficiencia-helper.service.ts:61</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Procesa el array de solicitudes en UNA SOLA pasada (O(n)) usando un Map,
+evitando los cuatro filter+reduce anidados anteriores (O(n * d)).</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>datos</td>
+                                            <td>
+                                                            <code><a href="../interfaces/SolicitudEficiencia.html" target="_self" >SolicitudEficiencia[]</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Array crudo recibido desde la API.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/ChartResult.html" target="_self" >ChartResult</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Objeto con series y categorías listo para ApexCharts.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="buildChartOptions"></a>
+                    <span class="name">
+                        <span ><b>buildChartOptions</b></span>
+                        <a href="#buildChartOptions"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>buildChartOptions(result: <a href="../interfaces/ChartResult.html" target="_self">ChartResult</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="117"
+                                    class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/reports/dashboardtiempos/eficiencia-helper.service.ts:117</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Construye las opciones completas de ApexCharts a partir del resultado
+del procesamiento. Separado de buildChartData para poder testearlo solo.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>result</td>
+                                            <td>
+                                                            <code><a href="../interfaces/ChartResult.html" target="_self" >ChartResult</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="buildExcelData"></a>
+                    <span class="name">
+                        <span ><b>buildExcelData</b></span>
+                        <a href="#buildExcelData"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>buildExcelData(datos: <a href="../interfaces/SolicitudEficiencia.html" target="_self">SolicitudEficiencia[]</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="156"
+                                    class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/reports/dashboardtiempos/eficiencia-helper.service.ts:156</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Mapea el array de solicitudes a filas planas listas para XLSX.
+Centralizar aquí evita duplicar la lógica si se exporta desde otro lugar.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>datos</td>
+                                            <td>
+                                                            <code><a href="../interfaces/SolicitudEficiencia.html" target="_self" >SolicitudEficiencia[]</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/FilaExcel.html" target="_self" >FilaExcel[]</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="redondear"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>redondear</b></span>
+                        <a href="#redondear"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>redondear(n: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="170"
+                                    class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/reports/dashboardtiempos/eficiencia-helper.service.ts:170</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Redondea a 1 decimal (evita flotantes como 2.3000000004)</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>n</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Injectable } from &#x27;@angular/core&#x27;;
+ 
+/**
+ * Interfaz que representa cada solicitud/requerimiento devuelto por la API.
+ */
+export interface SolicitudEficiencia {
+  ID_Documento: number;
+  Proceso: string;
+  Departamento?: string;
+  Solicitante?: string;
+  HORAS_REVISION_JEFE?: number;
+  Horas_Para_Revision?: number;
+  Horas_Para_Autorizacion?: number;
+  Horas_Para_Aprobacion?: number;
+  Tiempo_Total_Horas?: number;
+}
+ 
+/**
+ * Estructura interna para acumular sumas por departamento en una sola pasada.
+ */
+interface AcumuladoDepto {
+  sumaJefe: number;
+  sumaRevision: number;
+  sumaAutorizacion: number;
+  sumaAprobacion: number;
+  cantidad: number;
+}
+ 
+/**
+ * Resultado del procesamiento: opciones listas para ApexCharts.
+ */
+export interface ChartResult {
+  series: { name: string; data: number[] }[];
+  departamentos: string[];
+}
+ 
+/**
+ * Fila lista para exportar a Excel.
+ */
+export interface FilaExcel {
+  &#x27;No. Requisición&#x27;: number;
+  &#x27;Departamento&#x27;: string;
+  &#x27;Solicitante&#x27;: string;
+  &#x27;Horas Revisión Jefe&#x27;: number;
+  &#x27;Horas Revisión Uso&#x27;: number;
+  &#x27;Horas Autorización&#x27;: number;
+  &#x27;Horas Aprobación Final&#x27;: number;
+  &#x27;Total de Horas&#x27;: number;
+}
+ 
+@Injectable({ providedIn: &#x27;root&#x27; })
+export class EficienciaHelperService {
+ 
+  /**
+   * Procesa el array de solicitudes en UNA SOLA pasada (O(n)) usando un Map,
+   * evitando los cuatro filter+reduce anidados anteriores (O(n * d)).
+   *
+   * @param datos  Array crudo recibido desde la API.
+   * @returns      Objeto con series y categorías listo para ApexCharts.
+   */
+  buildChartData(datos: SolicitudEficiencia[]): ChartResult {
+    // 1. Acumular en una sola iteración
+    const mapa &#x3D; new Map&lt;string, AcumuladoDepto&gt;();
+ 
+    for (const d of datos) {
+      const depto &#x3D; d.Proceso ?? d.Departamento ?? &#x27;Sin departamento&#x27;;
+ 
+      if (!mapa.has(depto)) {
+        mapa.set(depto, {
+          sumaJefe: 0,
+          sumaRevision: 0,
+          sumaAutorizacion: 0,
+          sumaAprobacion: 0,
+          cantidad: 0,
+        });
+      }
+ 
+      const acc &#x3D; mapa.get(depto)!;
+      acc.sumaJefe         +&#x3D; d.HORAS_REVISION_JEFE     ?? 0;
+      acc.sumaRevision     +&#x3D; d.Horas_Para_Revision     ?? 0;
+      acc.sumaAutorizacion +&#x3D; d.Horas_Para_Autorizacion ?? 0;
+      acc.sumaAprobacion   +&#x3D; d.Horas_Para_Aprobacion   ?? 0;
+      acc.cantidad++;
+    }
+ 
+    // 2. Convertir el Map a arreglos paralelos para ApexCharts
+    const departamentos: string[] &#x3D; [];
+    const dataJefe:         number[] &#x3D; [];
+    const dataRevision:     number[] &#x3D; [];
+    const dataAutorizacion: number[] &#x3D; [];
+    const dataAprobacion:   number[] &#x3D; [];
+ 
+    for (const [depto, acc] of mapa) {
+      const n &#x3D; acc.cantidad || 1; // Evitar división por cero
+      departamentos.push(depto);
+      dataJefe.push(         this.redondear(acc.sumaJefe         / n));
+      dataRevision.push(     this.redondear(acc.sumaRevision     / n));
+      dataAutorizacion.push( this.redondear(acc.sumaAutorizacion / n));
+      dataAprobacion.push(   this.redondear(acc.sumaAprobacion   / n));
+    }
+ 
+    return {
+      departamentos,
+      series: [
+        { name: &#x27;1. Revisión Jefe&#x27;,             data: dataJefe },
+        { name: &#x27;2. Revisión Uso&#x27;,              data: dataRevision },
+        { name: &#x27;3. Autorización (Compras)&#x27;,    data: dataAutorizacion },
+        { name: &#x27;4. Aprobación Final&#x27;,          data: dataAprobacion },
+      ],
+    };
+  }
+ 
+  /**
+   * Construye las opciones completas de ApexCharts a partir del resultado
+   * del procesamiento. Separado de buildChartData para poder testearlo solo.
+   */
+  buildChartOptions(result: ChartResult): any {
+    return {
+      series: result.series,
+      chart: {
+        type: &#x27;bar&#x27;,
+        height: 400,
+        stacked: true,
+        toolbar: { show: true },
+        animations: {
+          enabled: true,
+          speed: 600,
+          easing: &#x27;easeinout&#x27;,
+        },
+      },
+      colors: [&#x27;#008FFB&#x27;, &#x27;#00E396&#x27;, &#x27;#FF4560&#x27;, &#x27;#FEB019&#x27;],
+      plotOptions: {
+        bar: { horizontal: false, borderRadius: 3 },
+      },
+      xaxis: {
+        categories: result.departamentos,
+        title: { text: &#x27;Departamentos&#x27; },
+      },
+      yaxis: {
+        title: { text: &#x27;Horas Promedio&#x27; },
+      },
+      tooltip: {
+        shared: true,
+        intersect: false,
+        y: { formatter: (val: number) &#x3D;&gt; &#x60;${val} h&#x60; },
+      },
+      legend: { position: &#x27;top&#x27; },
+      fill: { opacity: 1 },
+    };
+  }
+ 
+  /**
+   * Mapea el array de solicitudes a filas planas listas para XLSX.
+   * Centralizar aquí evita duplicar la lógica si se exporta desde otro lugar.
+   */
+  buildExcelData(datos: SolicitudEficiencia[]): FilaExcel[] {
+    return datos.map(req &#x3D;&gt; ({
+      &#x27;No. Requisición&#x27;:      req.ID_Documento,
+      &#x27;Departamento&#x27;:         req.Proceso ?? req.Departamento ?? &#x27;Sin departamento&#x27;,
+      &#x27;Solicitante&#x27;:          req.Solicitante ?? &#x27;Sin Nombre&#x27;,
+      &#x27;Horas Revisión Jefe&#x27;:  req.HORAS_REVISION_JEFE     ?? 0,
+      &#x27;Horas Revisión Uso&#x27;:   req.Horas_Para_Revision     ?? 0,
+      &#x27;Horas Autorización&#x27;:   req.Horas_Para_Autorizacion ?? 0,
+      &#x27;Horas Aprobación Final&#x27;: req.Horas_Para_Aprobacion ?? 0,
+      &#x27;Total de Horas&#x27;:       req.Tiempo_Total_Horas      ?? 0,
+    }));
+  }
+ 
+  /** Redondea a 1 decimal (evita flotantes como 2.3000000004) */
+  private redondear(n: number): number {
+    return Math.round(n * 10) / 10;
+  }
+}</code></pre>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'injectable';
+            var COMPODOC_CURRENT_PAGE_URL = 'EficienciaHelperService.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

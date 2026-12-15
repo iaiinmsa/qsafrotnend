@@ -1,0 +1,633 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>daxa documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">daxa documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  FaseGantt</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/qsamax/OPL/purchase-requisition/reports/dashboard-gantt/dashboard-gantt.component.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" 
+                class="nav-link"
+                
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Definición de cada fase del proceso</p>
+
+            </p>
+
+
+            </div>
+
+    <div class="tab-pane fade " id="api"><section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+            <tr>
+                <td class="col-md-3">
+                    <h6><b>Properties</b></h6>
+                </td>
+                <td class="col-md-9">
+                    <ul class="index-list">
+                        <li>
+                                <a href="#campo" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">campo</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#color" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">color</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#nombre" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">nombre</span>
+                                </a>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+
+
+    <section data-compodoc="block-properties">
+        <h3 id="inputs">Properties</h3>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="campo"></a>
+                                <span class="name "><b>campo</b>
+                                    <a href="#campo">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>campo:     <code>string | number | symbol</code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>    <code>string | number | symbol</code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="15" class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/reports/dashboard-gantt/dashboard-gantt.component.ts:15</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="color"></a>
+                                <span class="name "><b>color</b>
+                                    <a href="#color">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>color:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="16" class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/reports/dashboard-gantt/dashboard-gantt.component.ts:16</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="nombre"></a>
+                                <span class="name "><b>nombre</b>
+                                    <a href="#nombre">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>nombre:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="14" class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/reports/dashboard-gantt/dashboard-gantt.component.ts:14</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+    </section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, Inject, OnInit, PLATFORM_ID } from &#x27;@angular/core&#x27;;
+import { CommonModule, isPlatformBrowser } from &#x27;@angular/common&#x27;;
+import { FormsModule } from &#x27;@angular/forms&#x27;;
+import * as XLSX from &#x27;xlsx&#x27;;
+ 
+import { PurchaseRequisitionService } from &#x27;../../purchase-requisition.service&#x27;;
+import {
+  EficienciaHelperService,
+  SolicitudEficiencia,
+} from &#x27;../dashboardtiempos/eficiencia-helper.service&#x27;;
+ 
+/** Definición de cada fase del proceso */
+interface FaseGantt {
+  nombre: string;
+  campo: keyof SolicitudEficiencia;
+  color: string;
+}
+ 
+@Component({
+  selector: &#x27;app-dashboard-gantt&#x27;,
+  standalone: true,
+  imports: [CommonModule, FormsModule],
+  templateUrl: &#x27;./dashboard-gantt.component.html&#x27;,
+  styleUrls: [&#x27;./dashboard-gantt.component.scss&#x27;],
+})
+export class DashboardGanttComponent implements OnInit {
+ 
+  // ─── Configuración de fases (orden visual de izquierda a derecha) ─────────
+  readonly fases: FaseGantt[] &#x3D; [
+    { nombre: &#x27;Revisión Jefe&#x27;,       campo: &#x27;HORAS_REVISION_JEFE&#x27;,     color: &#x27;#008FFB&#x27; },
+    { nombre: &#x27;Revisión Uso&#x27;,        campo: &#x27;Horas_Para_Revision&#x27;,     color: &#x27;#00C49A&#x27; },
+    { nombre: &#x27;Autorización&#x27;,        campo: &#x27;Horas_Para_Autorizacion&#x27;, color: &#x27;#FF4560&#x27; },
+    { nombre: &#x27;Aprobación Final&#x27;,    campo: &#x27;Horas_Para_Aprobacion&#x27;,   color: &#x27;#FEB019&#x27; },
+  ];
+ 
+  // ─── Estado ───────────────────────────────────────────────────────────────
+  public cargando &#x3D; true;
+  public readonly isBrowser: boolean;
+ 
+  private _listaSolicitudes: SolicitudEficiencia[] &#x3D; [];
+  public listadoFiltrado:    SolicitudEficiencia[] &#x3D; [];
+ 
+  public departamentos:      string[] &#x3D; [];
+  public filtroDepartamento  &#x3D; &#x27;&#x27;;
+  public ordenamiento        &#x3D; &#x27;total_desc&#x27;;
+ 
+  /** Máximo de horas totales del dataset completo (para escalar las barras). */
+  private maxTotal &#x3D; 1;
+ 
+  constructor(
+    private purchaseRequisitionService: PurchaseRequisitionService,
+    private eficienciaHelper: EficienciaHelperService,
+    @Inject(PLATFORM_ID) platformId: Object,
+  ) {
+    this.isBrowser &#x3D; isPlatformBrowser(platformId);
+  }
+ 
+  // ─── Ciclo de vida ────────────────────────────────────────────────────────
+  ngOnInit(): void {
+    this.purchaseRequisitionService
+      .obtenerTiemposEficiencia()
+      .subscribe((datos: SolicitudEficiencia[]) &#x3D;&gt; {
+        this._listaSolicitudes &#x3D; datos;
+        this.maxTotal &#x3D; Math.max(...datos.map(d &#x3D;&gt; this.totalHoras(d)), 1);
+        this.departamentos &#x3D; [...new Set(datos.map(d &#x3D;&gt; d.Proceso ?? d.Departamento ?? &#x27;&#x27;))].sort();
+        this.aplicarFiltros();
+        this.cargando &#x3D; false;
+      });
+  }
+ 
+  // ─── Filtros y ordenamiento ───────────────────────────────────────────────
+  aplicarFiltros(): void {
+    let lista &#x3D; this.filtroDepartamento
+      ? this._listaSolicitudes.filter(d &#x3D;&gt;
+          (d.Proceso ?? d.Departamento) &#x3D;&#x3D;&#x3D; this.filtroDepartamento)
+      : [...this._listaSolicitudes];
+ 
+    switch (this.ordenamiento) {
+      case &#x27;total_desc&#x27;: lista.sort((a, b) &#x3D;&gt; this.totalHoras(b) - this.totalHoras(a)); break;
+      case &#x27;total_asc&#x27;:  lista.sort((a, b) &#x3D;&gt; this.totalHoras(a) - this.totalHoras(b)); break;
+      case &#x27;req&#x27;:        lista.sort((a, b) &#x3D;&gt; a.ID_Documento - b.ID_Documento);         break;
+    }
+ 
+    this.listadoFiltrado &#x3D; lista;
+  }
+ 
+  // ─── KPIs ─────────────────────────────────────────────────────────────────
+  /** Promedio de horas totales sobre el listado filtrado actual. */
+  get promedioTotal(): string {
+    const lista &#x3D; this.listadoFiltrado;
+    if (!lista.length) return &#x27;0&#x27;;
+    const suma &#x3D; lista.reduce((acc, r) &#x3D;&gt; acc + this.totalHoras(r), 0);
+    return (suma / lista.length).toFixed(1);
+  }
+ 
+  /** Cantidad de solicitudes que superan las 48 h. */
+  get solicitudesCriticas(): number {
+    return this.listadoFiltrado.filter(r &#x3D;&gt; this.totalHoras(r) &gt; 48).length;
+  }
+ 
+  /** Solicitud con más horas totales en el listado filtrado. */
+  get solicitudMasLenta(): SolicitudEficiencia | null {
+    if (!this.listadoFiltrado.length) return null;
+    return this.listadoFiltrado.reduce((a, b) &#x3D;&gt;
+      this.totalHoras(b) &gt; this.totalHoras(a) ? b : a
+    );
+  }
+ 
+  /**
+   * Fase que más acumula tiempo en el dataset completo.
+   * Cuenta cuántas solicitudes tienen esa fase como la más larga.
+   */
+  get cuelloPrincipal(): string {
+    if (!this._listaSolicitudes.length) return &#x27;—&#x27;;
+ 
+    const conteo: Record&lt;string, number&gt; &#x3D; {};
+ 
+    for (const req of this._listaSolicitudes) {
+      const valores &#x3D; this.fases.map(f &#x3D;&gt; ({ nombre: f.nombre, horas: (req[f.campo] as number) ?? 0 }));
+      const peor    &#x3D; valores.reduce((a, b) &#x3D;&gt; b.horas &gt; a.horas ? b : a);
+      conteo[peor.nombre] &#x3D; (conteo[peor.nombre] ?? 0) + 1;
+    }
+ 
+    return Object.entries(conteo).sort((a, b) &#x3D;&gt; b[1] - a[1])[0]?.[0] ?? &#x27;—&#x27;;
+  }
+ 
+  // ─── Helpers de la barra Gantt ────────────────────────────────────────────
+  /** Horas totales de una solicitud sumando todas las fases. */
+  totalHoras(req: SolicitudEficiencia | null): number {
+    if (!req) return 0;
+    return this.fases.reduce((acc, f) &#x3D;&gt; acc + ((req[f.campo] as number) ?? 0), 0);
+  }
+ 
+  /**
+   * Porcentaje de ancho que ocupa un segmento dentro de la barra,
+   * escalado contra el máximo del dataset completo para poder comparar filas.
+   */
+  porcentajeSeg(req: SolicitudEficiencia, campo: keyof SolicitudEficiencia): number {
+  return Math.round((this.horasFase(req, campo) / this.maxTotal) * 100 * 10) / 10;
+}
+
+  horasFase(req: SolicitudEficiencia, campo: keyof SolicitudEficiencia): number {
+  return Number(req[campo] ?? 0);
+}
+
+ 
+  /** Texto del tooltip al pasar el mouse por la barra completa. */
+  tooltipGantt(req: SolicitudEficiencia): string {
+    return this.fases
+      .map(f &#x3D;&gt; &#x60;${f.nombre}: ${(req[f.campo] as number) ?? 0} h&#x60;)
+      .join(&#x27; | &#x27;) + &#x60; | Total: ${this.totalHoras(req)} h&#x60;;
+  }
+ 
+  // ─── Semáforo ─────────────────────────────────────────────────────────────
+  badgeClass(horas: number): string {
+    if (horas &gt; 48) return &#x27;badge-red&#x27;;
+    if (horas &gt; 24) return &#x27;badge-yellow&#x27;;
+    return &#x27;badge-green&#x27;;
+  }
+ 
+  badgeTexto(horas: number): string {
+    if (horas &gt; 48) return &#x27;Crítico&#x27;;
+    if (horas &gt; 24) return &#x27;Lento&#x27;;
+    return &#x27;Normal&#x27;;
+  }
+ 
+  // ─── Exportación ─────────────────────────────────────────────────────────
+  exportarAExcel(): void {
+    const filas &#x3D; this.listadoFiltrado.map(req &#x3D;&gt; ({
+      &#x27;No. Requisición&#x27;:      req.ID_Documento,
+      &#x27;Departamento&#x27;:         req.Proceso ?? req.Departamento ?? &#x27;—&#x27;,
+      &#x27;Solicitante&#x27;:          req.Solicitante ?? &#x27;Sin Nombre&#x27;,
+      &#x27;Horas Revisión Jefe&#x27;:  req.HORAS_REVISION_JEFE     ?? 0,
+      &#x27;Horas Revisión Uso&#x27;:   req.Horas_Para_Revision     ?? 0,
+      &#x27;Horas Autorización&#x27;:   req.Horas_Para_Autorizacion ?? 0,
+      &#x27;Horas Aprobación Final&#x27;: req.Horas_Para_Aprobacion ?? 0,
+      &#x27;Total Horas&#x27;:          this.totalHoras(req),
+      &#x27;Estado&#x27;:               this.badgeTexto(this.totalHoras(req)),
+    }));
+ 
+    const ws &#x3D; XLSX.utils.json_to_sheet(filas);
+    const wb: XLSX.WorkBook &#x3D; { Sheets: { Gantt: ws }, SheetNames: [&#x27;Gantt&#x27;] };
+    XLSX.writeFile(wb, &#x27;Gantt_Tiempos_Compras.xlsx&#x27;);
+  }
+
+
+
+  rowClass(horas: number): string {
+  if (horas &gt; 48) return &#x27;row-critico&#x27;;
+  if (horas &gt; 24) return &#x27;row-lento&#x27;;
+  return &#x27;row-normal&#x27;;
+}
+ 
+/**
+ * Convierte &quot;Ritchie Funes&quot; → &quot;RF&quot; | &quot;Suyapa Fiallos&quot; → &quot;SF&quot;
+ * Evita que el avatar muestre solo la primera letra.
+ */
+getInitials(nombre: string | undefined): string {
+  if (!nombre) return &#x27;SN&#x27;;
+  return nombre
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map(p &#x3D;&gt; p.charAt(0).toUpperCase())
+    .join(&#x27;&#x27;);
+}
+
+
+}</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'FaseGantt.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

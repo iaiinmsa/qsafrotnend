@@ -1,0 +1,2815 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>daxa documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">daxa documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  PurchaseRequisitionComponent</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/qsamax/OPL/purchase-requisition/purchase-requisition.component.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+                    <code><a href="https://angular.dev/api/core/AfterViewInit" target="_blank" >AfterViewInit</a></code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-purchase-requisition</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+</div>
+                        <div>        <code><a href="../modules/MaterialModule.html" target="_self" >MaterialModule</a></code>
+</div>
+                        <div>    <code>MatTabsModule</code>
+</div>
+                        <div>    <code>MatSlideToggleModule</code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+</div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./purchase-requisition.component.scss</code></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./purchase-requisition.component.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No results matching.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../modules/MaterialModule.html" target="_self" >MaterialModule</a></code>
+                                </li>
+                                <li>
+                                        <code>MatTabsModule</code>
+                                </li>
+                                <li>
+                                        <code>MatSlideToggleModule</code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/core/AfterViewInit" target="_blank" >AfterViewInit</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#contadores" >contadores</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#currentUserEmail" >currentUserEmail</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#dataSource" >dataSource</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#dialog" >dialog</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#displayedColumns" >displayedColumns</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#displayedColumnsDetail" >displayedColumnsDetail</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#etapaActiva" >etapaActiva</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#ETAPAS_FILTRO" >ETAPAS_FILTRO</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#loading" >loading</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier"></span>
+                                <a href="#paginator" >paginator</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#permisoConfirmado" >permisoConfirmado</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#rolesUsuario" >rolesUsuario</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#selectedRequest" >selectedRequest</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#textoBusqueda" >textoBusqueda</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#verHistorial" >verHistorial</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#vistaActual" >vistaActual</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#VISTAS_CONFIG" >VISTAS_CONFIG</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#aplicarFiltros" >aplicarFiltros</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#applyFilter" >applyFilter</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#cargarDatos" >cargarDatos</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#claseEstado" >claseEstado</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#confirmarAccion" >confirmarAccion</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#CrearSOlicitud" >CrearSOlicitud</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#exportToExcel" >exportToExcel</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#filtrarPorEtapa" >filtrarPorEtapa</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#ngAfterViewInit" >ngAfterViewInit</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#onTabChange" >onTabChange</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#puedeEditar" >puedeEditar</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#tieneRol" >tieneRol</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#toggleDetail" >toggleDetail</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#verSolicitud" >verSolicitud</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(http: <a href="https://angular.dev/api/common/http/HttpClient" target="_blank">HttpClient</a>, dialog: MatDialog, snackBar: MatSnackBar, requisitionService: <a href="../injectables/PurchaseRequisitionService.html" target="_self">PurchaseRequisitionService</a>, storageService: <a href="../injectables/StorageService.html" target="_self">StorageService</a>, router: <a href="https://angular.dev/api/router/Router" target="_blank">Router</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="84" class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/purchase-requisition.component.ts:84</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>http</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.dev/api/common/http/HttpClient" target="_blank" >HttpClient</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>dialog</td>
+                                                  
+                                                        <td>
+                                                                    <code>MatDialog</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>snackBar</td>
+                                                  
+                                                        <td>
+                                                                    <code>MatSnackBar</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>requisitionService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/PurchaseRequisitionService.html" target="_self" >PurchaseRequisitionService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>storageService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/StorageService.html" target="_self" >StorageService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>router</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.dev/api/router/Router" target="_blank" >Router</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="aplicarFiltros"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>aplicarFiltros</b></span>
+                        <a href="#aplicarFiltros"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>aplicarFiltros()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="227"
+                                    class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/purchase-requisition.component.ts:227</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="applyFilter"></a>
+                    <span class="name">
+                        <span ><b>applyFilter</b></span>
+                        <a href="#applyFilter"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>applyFilter(event: <a href="https://angular.dev/api/router/Event" target="_blank">Event</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="216"
+                                    class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/purchase-requisition.component.ts:216</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="https://angular.dev/api/router/Event" target="_blank" >Event</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cargarDatos"></a>
+                    <span class="name">
+                        <span ><b>cargarDatos</b></span>
+                        <a href="#cargarDatos"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>cargarDatos()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="157"
+                                    class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/purchase-requisition.component.ts:157</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="claseEstado"></a>
+                    <span class="name">
+                        <span ><b>claseEstado</b></span>
+                        <a href="#claseEstado"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>claseEstado(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="323"
+                                    class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/purchase-requisition.component.ts:323</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="confirmarAccion"></a>
+                    <span class="name">
+                        <span ><b>confirmarAccion</b></span>
+                        <a href="#confirmarAccion"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>confirmarAccion(row: <a href="../interfaces/requestHeader.html" target="_self">requestHeader</a>, accion: "aprobar" | "detener" | "editar")</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="236"
+                                    class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/purchase-requisition.component.ts:236</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Lógica para aprobar o detener una solicitud</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>row</td>
+                                            <td>
+                                                            <code><a href="../interfaces/requestHeader.html" target="_self" >requestHeader</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>accion</td>
+                                            <td>
+                                                        <code>&quot;aprobar&quot; | &quot;detener&quot; | &quot;editar&quot;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="CrearSOlicitud"></a>
+                    <span class="name">
+                        <span ><b>CrearSOlicitud</b></span>
+                        <a href="#CrearSOlicitud"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>CrearSOlicitud()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="198"
+                                    class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/purchase-requisition.component.ts:198</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="exportToExcel"></a>
+                    <span class="name">
+                        <span ><b>exportToExcel</b></span>
+                        <a href="#exportToExcel"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>exportToExcel()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="307"
+                                    class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/purchase-requisition.component.ts:307</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="filtrarPorEtapa"></a>
+                    <span class="name">
+                        <span ><b>filtrarPorEtapa</b></span>
+                        <a href="#filtrarPorEtapa"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>filtrarPorEtapa(key: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="221"
+                                    class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/purchase-requisition.component.ts:221</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>key</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngAfterViewInit"></a>
+                    <span class="name">
+                        <span ><b>ngAfterViewInit</b></span>
+                        <a href="#ngAfterViewInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngAfterViewInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="152"
+                                    class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/purchase-requisition.component.ts:152</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="101"
+                                    class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/purchase-requisition.component.ts:101</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onTabChange"></a>
+                    <span class="name">
+                        <span ><b>onTabChange</b></span>
+                        <a href="#onTabChange"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onTabChange(event: MatTabChangeEvent)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="140"
+                                    class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/purchase-requisition.component.ts:140</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                        <code>MatTabChangeEvent</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="puedeEditar"></a>
+                    <span class="name">
+                        <span ><b>puedeEditar</b></span>
+                        <a href="#puedeEditar"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>puedeEditar(row: <a href="../interfaces/requestHeader.html" target="_self">requestHeader</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="297"
+                                    class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/purchase-requisition.component.ts:297</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>row</td>
+                                            <td>
+                                                            <code><a href="../interfaces/requestHeader.html" target="_self" >requestHeader</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="tieneRol"></a>
+                    <span class="name">
+                        <span ><b>tieneRol</b></span>
+                        <a href="#tieneRol"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>tieneRol(nombreRol: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="135"
+                                    class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/purchase-requisition.component.ts:135</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>nombreRol</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="toggleDetail"></a>
+                    <span class="name">
+                        <span ><b>toggleDetail</b></span>
+                        <a href="#toggleDetail"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>toggleDetail(row: <a href="../interfaces/requestHeader.html" target="_self">requestHeader</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="212"
+                                    class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/purchase-requisition.component.ts:212</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>row</td>
+                                            <td>
+                                                            <code><a href="../interfaces/requestHeader.html" target="_self" >requestHeader</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="verSolicitud"></a>
+                    <span class="name">
+                        <span ><b>verSolicitud</b></span>
+                        <a href="#verSolicitud"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>verSolicitud(row: <a href="../interfaces/requestHeader.html" target="_self">requestHeader</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="301"
+                                    class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/purchase-requisition.component.ts:301</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>row</td>
+                                            <td>
+                                                            <code><a href="../interfaces/requestHeader.html" target="_self" >requestHeader</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="contadores"></a>
+                    <span class="name">
+                        <span ><b>contadores</b></span>
+                        <a href="#contadores"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>Record&lt;string, number&gt;</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{}</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="57" class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/purchase-requisition.component.ts:57</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="currentUserEmail"></a>
+                    <span class="name">
+                        <span ><b>currentUserEmail</b></span>
+                        <a href="#currentUserEmail"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string | null</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="52" class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/purchase-requisition.component.ts:52</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="dataSource"></a>
+                    <span class="name">
+                        <span ><b>dataSource</b></span>
+                        <a href="#dataSource"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new MatTableDataSource&lt;requestHeader&gt;()</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="49" class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/purchase-requisition.component.ts:49</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="dialog"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>dialog</b></span>
+                        <a href="#dialog"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>MatDialog</code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="90" class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/purchase-requisition.component.ts:90</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="displayedColumns"></a>
+                    <span class="name">
+                        <span ><b>displayedColumns</b></span>
+                        <a href="#displayedColumns"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[&#x27;numero&#x27;, &#x27;estado&#x27;, &#x27;usuario&#x27;, &#x27;fecha&#x27;, &#x27;comentario&#x27;,  &#x27;usoEspecifico&#x27;,&#x27;acciones&#x27; ]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="46" class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/purchase-requisition.component.ts:46</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="displayedColumnsDetail"></a>
+                    <span class="name">
+                        <span ><b>displayedColumnsDetail</b></span>
+                        <a href="#displayedColumnsDetail"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[&#x27;articulo&#x27;, &#x27;descripcion&#x27;, &#x27;cantidad&#x27;, &#x27;unidad&#x27; ,  &#x27;etiquetas&#x27;]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="47" class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/purchase-requisition.component.ts:47</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="etapaActiva"></a>
+                    <span class="name">
+                        <span ><b>etapaActiva</b></span>
+                        <a href="#etapaActiva"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string | null</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="58" class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/purchase-requisition.component.ts:58</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ETAPAS_FILTRO"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>ETAPAS_FILTRO</b></span>
+                        <a href="#ETAPAS_FILTRO"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+  { key: &#x27;emitido&#x27;,          label: &#x27;Emitidas&#x27;,        estadoIds: [0],          color: &#x27;#546e7a&#x27; },
+  { key: &#x27;solicitadototal&#x27;,  label: &#x27;Solicitada&#x27;,      estadoIds: [6, 7, 8],    color: &#x27;#e65100&#x27; },
+  { key: &#x27;revisadoUsototal&#x27;, label: &#x27;Por Revisar USO&#x27;, estadoIds: [6, 8],       color: &#x27;#e65100&#x27; },
+  { key: &#x27;revisadoOpltotal&#x27;, label: &#x27;Por Revisar OPL&#x27;, estadoIds: [6, 7],       color: &#x27;#e65100&#x27; },
+  { key: &#x27;aceptado&#x27;,         label: &#x27;Crear OC&#x27;,        estadoIds: [1],          color: &#x27;#2e7d32&#x27; },
+  { key: &#x27;detenidas&#x27;,        label: &#x27;Detenidas&#x27;,       estadoIds: [10, 11, 12], color: &#x27;#c62828&#x27; },
+]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="67" class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/purchase-requisition.component.ts:67</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loading"></a>
+                    <span class="name">
+                        <span ><b>loading</b></span>
+                        <a href="#loading"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="51" class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/purchase-requisition.component.ts:51</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="paginator"></a>
+                    <span class="name">
+                            <span class="modifier"></span>
+                        <span ><b>paginator</b></span>
+                        <a href="#paginator"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>MatPaginator</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <b>Decorators : </b>
+                        <br />
+                        <code>
+                            @ViewChild(MatPaginator)<br />
+                        </code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="64" class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/purchase-requisition.component.ts:64</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="permisoConfirmado"></a>
+                    <span class="name">
+                        <span ><b>permisoConfirmado</b></span>
+                        <a href="#permisoConfirmado"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="54" class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/purchase-requisition.component.ts:54</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="rolesUsuario"></a>
+                    <span class="name">
+                        <span ><b>rolesUsuario</b></span>
+                        <a href="#rolesUsuario"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="55" class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/purchase-requisition.component.ts:55</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectedRequest"></a>
+                    <span class="name">
+                        <span ><b>selectedRequest</b></span>
+                        <a href="#selectedRequest"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/requestHeader.html" target="_self" >requestHeader | null</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="50" class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/purchase-requisition.component.ts:50</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="textoBusqueda"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>textoBusqueda</b></span>
+                        <a href="#textoBusqueda"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="59" class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/purchase-requisition.component.ts:59</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="verHistorial"></a>
+                    <span class="name">
+                        <span ><b>verHistorial</b></span>
+                        <a href="#verHistorial"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="56" class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/purchase-requisition.component.ts:56</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="vistaActual"></a>
+                    <span class="name">
+                        <span ><b>vistaActual</b></span>
+                        <a href="#vistaActual"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;uso_especifico&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="53" class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/purchase-requisition.component.ts:53</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="VISTAS_CONFIG"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>VISTAS_CONFIG</b></span>
+                        <a href="#VISTAS_CONFIG"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/VistaConfig.html" target="_self" >VistaConfig[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+    { id: &#x27;uso_especifico&#x27;,          labelTab: &#x27;Revisión (Uso)&#x27;,  rolRequerido: &#x27;Soliuso&#x27;,        estadoAprobar: 7, estadoRechazar: 10 },
+    { id: &#x27;pendientes_revisar_jefe&#x27;, labelTab: &#x27;Revisión (Jefe)&#x27;, rolRequerido: &#x27;SoliJefe&#x27;,       estadoAprobar: 6, estadoRechazar: 11 },
+    { id: &#x27;pendientes_autorizar&#x27;,    labelTab: &#x27;Revisión (OPL)&#x27;,   rolRequerido: &#x27;Soliauto&#x27;,       estadoAprobar: 8, estadoRechazar: 12 },
+    { id: &#x27;pendientes_aprobar&#x27;,      labelTab: &#x27;Por Aprobar&#x27;,     rolRequerido: &#x27;Soliapro&#x27;,       estadoAprobar: 9, estadoRechazar: 13 },
+     { id: &#x27;pendientes_finalizar&#x27;,      labelTab: &#x27;Jefe Compras&#x27;,     rolRequerido: &#x27;Solijefecompras&#x27;,       estadoAprobar: 5,  },
+    { id: &#x27;mis_solicitudes&#x27;,         labelTab: &#x27;Mis Solicitudes&#x27;, rolRequerido: &#x27;missolicitudes&#x27;  } // Sin estados
+  ]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="77" class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/purchase-requisition.component.ts:77</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { animate, state, style, transition, trigger } from &#x27;@angular/animations&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import { AfterViewInit, Component, OnInit  ,ViewChild  } from &#x27;@angular/core&#x27;;
+import { Router, RouterLink } from &#x27;@angular/router&#x27;;
+import { MaterialModule } from &#x27;../../shared/material.module&#x27;;
+import { requestHeader } from &#x27;./interfaces/requestHeader&#x27;;
+import { MatTableDataSource } from &#x27;@angular/material/table&#x27;;
+import { HttpClient, HttpParams } from &#x27;@angular/common/http&#x27;;
+import { MatDialog } from &#x27;@angular/material/dialog&#x27;;
+import { MatSnackBar } from &#x27;@angular/material/snack-bar&#x27;;
+import { MatPaginator } from &#x27;@angular/material/paginator&#x27;;
+import * as XLSX from &#x27;xlsx&#x27;;
+import { PurchaseRequisitionService } from &#x27;./purchase-requisition.service&#x27;;
+import { StorageService } from &#x27;../../../authentication/storage.service&#x27;;
+import { MatTabChangeEvent, MatTabsModule } from &#x27;@angular/material/tabs&#x27;;
+import { ConfirmDialogComponent } from &#x27;./dialogs/confirm-dialog.component&#x27;;
+import { MatSlideToggleModule } from &#x27;@angular/material/slide-toggle&#x27;;
+import { FormsModule } from &#x27;@angular/forms&#x27;;
+import { VistaConfig } from &#x27;../../../models/DepartmentManagerResponse&#x27;;
+
+
+@Component({
+  selector: &#x27;app-purchase-requisition&#x27;,
+  standalone: true,
+  imports: [
+    CommonModule,
+    RouterLink,
+    MaterialModule,
+    MatTabsModule,
+    MatSlideToggleModule,
+    FormsModule
+  ],
+  
+  templateUrl: &#x27;./purchase-requisition.component.html&#x27;,// Asegúrate de que el nombre coincida exactamente
+  styleUrls: [&#x27;./purchase-requisition.component.scss&#x27;],
+  animations: [
+    trigger(&#x27;detailExpand&#x27;, [
+      state(&#x27;collapsed&#x27;, style({ height: &#x27;0px&#x27;, minHeight: &#x27;0&#x27; /*, overflow: &#x27;hidden&#x27; */})),
+      state(&#x27;expanded&#x27;, style({ height: &#x27;*&#x27; })),
+      transition(&#x27;expanded &lt;&#x3D;&gt; collapsed&#x27;, animate(&#x27;225ms cubic-bezier(0.4,0.0,0.2,1)&#x27;))
+    ])
+  ]
+})
+export class PurchaseRequisitionComponent implements OnInit, AfterViewInit {
+
+  displayedColumns: string[] &#x3D; [&#x27;numero&#x27;, &#x27;estado&#x27;, &#x27;usuario&#x27;, &#x27;fecha&#x27;, &#x27;comentario&#x27;,  &#x27;usoEspecifico&#x27;,&#x27;acciones&#x27; ];
+  displayedColumnsDetail: string[] &#x3D; [&#x27;articulo&#x27;, &#x27;descripcion&#x27;, &#x27;cantidad&#x27;, &#x27;unidad&#x27; ,  &#x27;etiquetas&#x27;];
+
+  dataSource &#x3D; new MatTableDataSource&lt;requestHeader&gt;();
+  selectedRequest: requestHeader | null &#x3D; null;
+  loading &#x3D; false;
+  currentUserEmail: string | null &#x3D; null; 
+  vistaActual: string &#x3D; &#x27;uso_especifico&#x27;;
+  permisoConfirmado: boolean &#x3D; false; // ✅ Nueva variable para controlar la UI
+  rolesUsuario: string[] &#x3D; []; // Inicialmente vacío
+  verHistorial: boolean &#x3D; false;
+  contadores: Record&lt;string, number&gt; &#x3D; {};
+  etapaActiva: string | null &#x3D; null;
+private textoBusqueda &#x3D; &#x27;&#x27;;
+
+
+
+
+@ViewChild(MatPaginator) paginator!: MatPaginator;
+
+
+readonly ETAPAS_FILTRO &#x3D; [
+  { key: &#x27;emitido&#x27;,          label: &#x27;Emitidas&#x27;,        estadoIds: [0],          color: &#x27;#546e7a&#x27; },
+  { key: &#x27;solicitadototal&#x27;,  label: &#x27;Solicitada&#x27;,      estadoIds: [6, 7, 8],    color: &#x27;#e65100&#x27; },
+  { key: &#x27;revisadoUsototal&#x27;, label: &#x27;Por Revisar USO&#x27;, estadoIds: [6, 8],       color: &#x27;#e65100&#x27; },
+  { key: &#x27;revisadoOpltotal&#x27;, label: &#x27;Por Revisar OPL&#x27;, estadoIds: [6, 7],       color: &#x27;#e65100&#x27; },
+  { key: &#x27;aceptado&#x27;,         label: &#x27;Crear OC&#x27;,        estadoIds: [1],          color: &#x27;#2e7d32&#x27; },
+  { key: &#x27;detenidas&#x27;,        label: &#x27;Detenidas&#x27;,       estadoIds: [10, 11, 12], color: &#x27;#c62828&#x27; },
+];
+
+
+readonly VISTAS_CONFIG: VistaConfig[] &#x3D; [
+    { id: &#x27;uso_especifico&#x27;,          labelTab: &#x27;Revisión (Uso)&#x27;,  rolRequerido: &#x27;Soliuso&#x27;,        estadoAprobar: 7, estadoRechazar: 10 },
+    { id: &#x27;pendientes_revisar_jefe&#x27;, labelTab: &#x27;Revisión (Jefe)&#x27;, rolRequerido: &#x27;SoliJefe&#x27;,       estadoAprobar: 6, estadoRechazar: 11 },
+    { id: &#x27;pendientes_autorizar&#x27;,    labelTab: &#x27;Revisión (OPL)&#x27;,   rolRequerido: &#x27;Soliauto&#x27;,       estadoAprobar: 8, estadoRechazar: 12 },
+    { id: &#x27;pendientes_aprobar&#x27;,      labelTab: &#x27;Por Aprobar&#x27;,     rolRequerido: &#x27;Soliapro&#x27;,       estadoAprobar: 9, estadoRechazar: 13 },
+     { id: &#x27;pendientes_finalizar&#x27;,      labelTab: &#x27;Jefe Compras&#x27;,     rolRequerido: &#x27;Solijefecompras&#x27;,       estadoAprobar: 5,  },
+    { id: &#x27;mis_solicitudes&#x27;,         labelTab: &#x27;Mis Solicitudes&#x27;, rolRequerido: &#x27;missolicitudes&#x27;  } // Sin estados
+  ];
+  
+
+
+  constructor(
+    private http: HttpClient,
+    public dialog: MatDialog,
+    private snackBar: MatSnackBar,
+    private requisitionService: PurchaseRequisitionService,
+    private storageService: StorageService,
+    private router: Router,
+  ) {}
+
+ 
+  
+
+
+  ngOnInit(): void {
+    this.currentUserEmail &#x3D; this.storageService.getEmail();
+    this.rolesUsuario &#x3D; this.storageService.getUserRoles() || [];
+
+     const vistaInicial &#x3D; this.VISTAS_CONFIG.find(vista &#x3D;&gt; this.tieneRol(vista.rolRequerido));
+
+    if (!this.currentUserEmail || !vistaInicial /* !this.tieneAccesoModulo*/) {
+      console.warn(&#x27;Acceso denegado: El usuario no tiene los roles específicos de esta pantalla.&#x27;);
+      this.permisoConfirmado &#x3D; false; // Bloqueamos la vista
+      return; 
+    }
+
+    this.permisoConfirmado &#x3D; true; // ✅ Acceso validado correctamente
+    this.vistaActual &#x3D; vistaInicial.id;
+
+
+    this.dataSource.filterPredicate &#x3D; (row: requestHeader) &#x3D;&gt; {
+  const etapa &#x3D; this.ETAPAS_FILTRO.find(e &#x3D;&gt; e.key &#x3D;&#x3D;&#x3D; this.etapaActiva);
+  const coincideEtapa &#x3D; !etapa || etapa.estadoIds.includes(row.estadoId);
+
+  const coincideTexto &#x3D; !this.textoBusqueda ||
+    &#x60;${row.numero} ${row.comentario ?? &#x27;&#x27;} ${row.usuario ?? &#x27;&#x27;}&#x60;
+      .toLowerCase()
+      .includes(this.textoBusqueda);
+
+  return coincideEtapa &amp;&amp; coincideTexto;
+};
+
+
+    this.cargarDatos();
+  }
+
+ 
+  
+tieneRol(nombreRol: string): boolean {
+    return this.rolesUsuario.some(r &#x3D;&gt; r.trim().toLowerCase() &#x3D;&#x3D;&#x3D; nombreRol.toLowerCase());
+  }
+
+
+  onTabChange(event: MatTabChangeEvent): void {
+
+    const vistaDestino &#x3D; this.VISTAS_CONFIG.find(v &#x3D;&gt; v.labelTab &#x3D;&#x3D;&#x3D; event.tab.textLabel);
+    if (vistaDestino) {
+      this.vistaActual &#x3D; vistaDestino.id;
+      this.etapaActiva &#x3D; null;
+      this.cargarDatos(); 
+    }
+   
+    
+  }
+
+  ngAfterViewInit(): void {
+    this.dataSource.paginator &#x3D; this.paginator;
+  }
+
+  // 3. EL METODO ADAPTADO PARA CONSUMIR TU ENDPOINT
+  cargarDatos(): void {
+    this.loading &#x3D; true;
+    if (this.verHistorial) this.etapaActiva &#x3D; null;
+    
+
+    // Construimos los parámetros de la URL de forma segura
+const vistaActual &#x3D;  this.vistaActual; // &#x27;uso_especifico&#x27;;
+    const emailSesion &#x3D; this.currentUserEmail ?? &#x27;&#x27;; 
+    const empleadoID &#x3D; &#x27;RFG&#x27;;
+
+
+ if (this.vistaActual &#x3D;&#x3D;&#x3D; &#x27;pendientes_finalizar&#x27;) {
+   this.requisitionService.getContadoresPorEtapa().subscribe(c &#x3D;&gt; this.contadores &#x3D; c);
+   }
+  
+
+
+
+    console.log(&#x60;Cargando datos para vista: ${vistaActual}, email: ${emailSesion}&#x60;);
+    // Hacemos la petición GET (Asegúrate de que la ruta coincida con tu backend, ej: apiUrl + &#x27;/bandeja&#x27;)
+    this.requisitionService.getBandejaTareas(vistaActual, emailSesion, empleadoID, this.verHistorial ).subscribe({
+      next: (data) &#x3D;&gt; {
+        this.dataSource.data &#x3D; data;
+        console.log(&#x27;Datos recibidos:&#x27;, data);
+
+        // Asignar paginator con un pequeño delay
+        setTimeout(() &#x3D;&gt; {
+          this.dataSource.paginator &#x3D; this.paginator;
+        });
+
+        this.loading &#x3D; false;
+      },
+      error: (err) &#x3D;&gt; {
+        console.error(&#x27;Error al cargar la bandeja:&#x27;, err);
+        this.snackBar.open(&#x27;Error al cargar los datos&#x27;, &#x27;Cerrar&#x27;, { duration: 3000 });
+        this.loading &#x3D; false;
+      }
+    });
+  }
+
+
+  CrearSOlicitud(): void {
+    this.router.navigate([&#x27;/OPL/SolicitudDePedido/crear&#x27;]);
+  }
+
+  // Utilidad para el buscador general
+  /*applyFilter(event: Event): void {
+    const filterValue &#x3D; (event.target as HTMLInputElement).value;
+    this.dataSource.filter &#x3D; filterValue.trim().toLowerCase();
+  }
+*/
+
+
+  
+  // Expandir / Contraer fila
+  toggleDetail(row: requestHeader): void {
+    this.selectedRequest &#x3D; this.selectedRequest &#x3D;&#x3D;&#x3D; row ? null : row;
+  }
+
+applyFilter(event: Event): void {
+  this.textoBusqueda &#x3D; (event.target as HTMLInputElement).value.trim().toLowerCase();
+  this.aplicarFiltros();
+}
+
+filtrarPorEtapa(key: string): void {
+  // Segundo clic en la misma tarjeta &#x3D; quitar filtro
+  this.etapaActiva &#x3D; this.etapaActiva &#x3D;&#x3D;&#x3D; key ? null : key;
+  this.aplicarFiltros();
+}
+
+private aplicarFiltros(): void {
+  // Este string solo dispara el filtro; la lógica real está en filterPredicate
+  this.dataSource.filter &#x3D; &#x60;${this.etapaActiva}|${this.textoBusqueda}&#x60;;
+  this.paginator?.firstPage();
+}
+
+  /**
+   * Lógica para aprobar o detener una solicitud
+   */
+  confirmarAccion(row: requestHeader, accion: &#x27;aprobar&#x27; | &#x27;detener&#x27; | &#x27;editar&#x27;): void {
+    const isAprobar &#x3D; accion &#x3D;&#x3D;&#x3D; &#x27;aprobar&#x27;;
+
+      if (accion &#x3D;&#x3D;&#x3D; &#x27;editar&#x27;) {
+    this.router.navigate([&#x27;/OPL/SolicitudDePedido/editar&#x27;, row.numero]);
+    return;
+  }
+
+
+   // 1. Abrir el Modal Moderno (MatDialog)
+    const dialogRef &#x3D; this.dialog.open(ConfirmDialogComponent, {
+      width: &#x27;450px&#x27;,
+      disableClose: true, // Evita que se cierre al hacer clic afuera
+      data: {
+        title: isAprobar ? &#x27;Aprobar Solicitud&#x27; : &#x27;Detener/Rechazar Solicitud&#x27;,
+        message: isAprobar 
+          ? &#x60;¿Está seguro que desea APROBAR la solicitud #${row.numero}?&#x60;
+          : &#x60;¿Está seguro que desea DETENER o RECHAZAR la solicitud #${row.numero}?&#x60;,
+        requiresComment: !isAprobar, // Pide comentario obligatorio si es rechazo
+        isDestructive: !isAprobar    // Si es rechazo, el botón será rojo (warn)
+      }
+    });
+
+   
+    // 2. Esperar a que el usuario interactúe con el modal
+    dialogRef.afterClosed().subscribe(result &#x3D;&gt; {
+      
+      // Si result es undefined, significa que presionó &quot;Cancelar&quot;
+      if (!result || !result.confirmed) {
+        return; 
+      }
+
+    //  let nuevoEstado &#x3D; 0;
+      let comentario &#x3D; result.comentario || &#x27;&#x27;;
+
+  
+      const configVista &#x3D; this.VISTAS_CONFIG.find(v &#x3D;&gt; v.id &#x3D;&#x3D;&#x3D; this.vistaActual);
+      const nuevoEstado &#x3D; isAprobar ? configVista?.estadoAprobar : configVista?.estadoRechazar;
+
+      if (!nuevoEstado) {
+        this.snackBar.open(&#x27;Acción no permitida para esta vista&#x27;, &#x27;Cerrar&#x27;, { duration: 3000 });
+        return;
+
+      }
+
+    this.loading &#x3D; true;
+    this.requisitionService.cambiarEstado(row.numero.toString(), this.currentUserEmail || &#x27;&#x27;, nuevoEstado, comentario).subscribe({
+      next: () &#x3D;&gt; {
+        this.snackBar.open(&#x60;Solicitud ${accion &#x3D;&#x3D;&#x3D; &#x27;aprobar&#x27; ? &#x27;aprobada&#x27; : &#x27;detenida&#x27;} con éxito&#x60;, &#x27;Cerrar&#x27;, { duration: 3000 });
+        this.cargarDatos(); // Recargar la tabla para reflejar los cambios
+      },
+      error: (err) &#x3D;&gt; {
+        console.error(err);
+        this.snackBar.open(&#x27;Error al procesar el cambio de estado&#x27;, &#x27;Cerrar&#x27;, { duration: 3000 });
+        this.loading &#x3D; false;
+      }
+    });
+  });
+}
+
+
+puedeEditar(row: requestHeader): boolean {
+  return row.estado &#x3D;&#x3D;&#x3D; &#x27;Emitido&#x27;;
+}
+
+verSolicitud(row: requestHeader): void {
+  this.router.navigate([&#x27;/OPL/SolicitudDePedido/ver&#x27;, row.numero]);
+}
+
+
+  // Adaptación de la exportación a Excel
+  exportToExcel(): void {
+    const dataToExport &#x3D; this.dataSource.data.map(req &#x3D;&gt; ({
+      &#x27;# Solicitud&#x27;: req.numero,
+      &#x27;Estado&#x27;: req.estado,
+      &#x27;Solicitante&#x27;: req.usuario,
+      &#x27;Fecha&#x27;: new Date(req.fecha).toLocaleDateString(),
+      &#x27;Comentario&#x27;: req.comentario
+    }));
+
+    const worksheet &#x3D; XLSX.utils.json_to_sheet(dataToExport);
+    const workbook &#x3D; XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, &#x27;Bandeja&#x27;);
+    XLSX.writeFile(workbook, &#x27;bandeja-tareas.xlsx&#x27;);
+  }
+
+
+claseEstado(id: number): string {
+  if ([10, 11, 12, 13].includes(id)) return &#x27;badge-detenida&#x27;;
+  if (id &#x3D;&#x3D;&#x3D; 1) return &#x27;badge-aceptada&#x27;;
+  if ([6, 7, 8].includes(id)) return &#x27;badge-revision&#x27;;
+  if (id &#x3D;&#x3D;&#x3D; 9) return &#x27;badge-autorizada&#x27;;
+  return &#x27;badge-emitida&#x27;; // 0 y otros
+}
+
+
+  
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;breadcrumb-card mb-25 d-md-flex align-items-center justify-content-between&quot;&gt;
+  &lt;h5 class&#x3D;&quot;mb-0&quot;&gt;Solicitud de suministros&lt;/h5&gt;
+  &lt;ol class&#x3D;&quot;breadcrumb list-unstyled mt-0 mb-0 pl-0&quot;&gt;
+    &lt;li class&#x3D;&quot;breadcrumb-item position-relative&quot;&gt;
+      &lt;a routerLink&#x3D;&quot;/&quot; class&#x3D;&quot;d-inline-block position-relative&quot;&gt;
+        &lt;i class&#x3D;&quot;ri-home-8-line&quot;&gt;&lt;/i&gt; Compras
+      &lt;/a&gt;
+    &lt;/li&gt;
+    &lt;li class&#x3D;&quot;breadcrumb-item position-relative&quot;&gt;OPL&lt;/li&gt;
+    &lt;li class&#x3D;&quot;breadcrumb-item position-relative&quot;&gt;Solicitud de suministro&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/div&gt;
+
+&lt;!-- ✅ Usamos permisoConfirmado para evitar que el mensaje aparezca por error al cargar --&gt;
+&lt;div *ngIf&#x3D;&quot;permisoConfirmado&quot;&gt;
+
+  &lt;div style&#x3D;&quot;display: flex; justify-content: flex-end; margin-bottom: 15px; padding-right: 15px;&quot;&gt;
+  &lt;mat-slide-toggle 
+    color&#x3D;&quot;primary&quot; 
+    [(ngModel)]&#x3D;&quot;verHistorial&quot; 
+    (change)&#x3D;&quot;cargarDatos()&quot;&gt;
+    {{ verHistorial ? &#x27;Viendo Historial (Procesadas)&#x27; : &#x27;Viendo Pendientes&#x27; }}
+  &lt;/mat-slide-toggle&gt;
+&lt;/div&gt;
+
+
+
+  &lt;mat-tab-group mat-stretch-tabs&#x3D;&quot;false&quot; mat-align-tabs&#x3D;&quot;start&quot; class&#x3D;&quot;mb-3&quot; (selectedTabChange)&#x3D;&quot;onTabChange($event)&quot;&gt;
+    &lt;mat-tab label&#x3D;&quot;Revisión (Uso)&quot; *ngIf&#x3D;&quot;tieneRol(&#x27;Soliuso&#x27;)&quot;&gt;&lt;/mat-tab&gt;
+    &lt;mat-tab label&#x3D;&quot;Revisión (Jefe)&quot; *ngIf&#x3D;&quot;tieneRol(&#x27;SoliJefe&#x27;)&quot;&gt;&lt;/mat-tab&gt;
+    &lt;mat-tab label&#x3D;&quot;Revisión (OPL)&quot; *ngIf&#x3D;&quot;tieneRol(&#x27;Soliauto&#x27;)&quot;&gt;&lt;/mat-tab&gt;
+    &lt;mat-tab label&#x3D;&quot;Por Aprobar&quot; *ngIf&#x3D;&quot;tieneRol(&#x27;Soliapro&#x27;)&quot;&gt;&lt;/mat-tab&gt;
+    &lt;mat-tab label&#x3D;&quot;Mis Solicitudes&quot; *ngIf&#x3D;&quot;tieneRol(&#x27;missolicitudes&#x27;)&quot;&gt;&lt;/mat-tab&gt;
+    &lt;mat-tab label&#x3D;&quot;Jefe Compras&quot; *ngIf&#x3D;&quot;tieneRol(&#x27;Solijefecompras&#x27;)&quot;&gt;&lt;/mat-tab&gt;
+  &lt;/mat-tab-group&gt;
+&lt;/div&gt;
+
+&lt;!-- ✅ Panel de control, solo visible en la vista del jefe de compras --&gt;
+
+&lt;!-- 
+&lt;div class&#x3D;&quot;counters-panel mb-3&quot; *ngIf&#x3D;&quot;vistaActual &#x3D;&#x3D;&#x3D; &#x27;pendientes_finalizar&#x27;&quot; &gt;
+  &lt;div class&#x3D;&quot;counter-card&quot;&gt;
+    &lt;span class&#x3D;&quot;counter-value&quot;&gt;{{ contadores[&#x27;emitido&#x27;] || 0 }}&lt;/span&gt;
+    &lt;span class&#x3D;&quot;counter-label&quot;&gt;Emitidas&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class&#x3D;&quot;counter-card&quot;&gt;
+    &lt;span class&#x3D;&quot;counter-value&quot;&gt;{{ contadores[&#x27;solicitadototal&#x27;] || 0 }}&lt;/span&gt;
+    &lt;span class&#x3D;&quot;counter-label&quot;&gt;Solicitada&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class&#x3D;&quot;counter-card&quot;&gt;
+    &lt;span class&#x3D;&quot;counter-value&quot;&gt;{{ contadores[&#x27;revisadoUsototal&#x27;] || 0 }}&lt;/span&gt;
+    &lt;span class&#x3D;&quot;counter-label&quot;&gt;Por Revisar USO&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class&#x3D;&quot;counter-card&quot;&gt;
+    &lt;span class&#x3D;&quot;counter-value&quot;&gt;{{ contadores[&#x27;revisadoOpltotal&#x27;] || 0 }}&lt;/span&gt;
+    &lt;span class&#x3D;&quot;counter-label&quot;&gt;Por Revisar OPL&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class&#x3D;&quot;counter-card&quot;&gt;
+    &lt;span class&#x3D;&quot;counter-value&quot;&gt;{{ contadores[&#x27;aceptado&#x27;] || 0 }}&lt;/span&gt;
+    &lt;span class&#x3D;&quot;counter-label&quot;&gt;Crear OC&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class&#x3D;&quot;counter-card&quot;&gt;
+    &lt;span class&#x3D;&quot;counter-value&quot;&gt;{{ contadores[&#x27;detenidas&#x27;] || 0 }}&lt;/span&gt;
+    &lt;span class&#x3D;&quot;counter-label&quot;&gt;Detenidas&lt;/span&gt;
+  &lt;/div&gt;
+
+&lt;/div&gt;
+ --&gt;
+
+ &lt;div class&#x3D;&quot;counters-panel mb-3&quot; *ngIf&#x3D;&quot;vistaActual &#x3D;&#x3D;&#x3D; &#x27;pendientes_finalizar&#x27; &amp;&amp; !verHistorial&quot;&gt;
+  &lt;button type&#x3D;&quot;button&quot;
+          class&#x3D;&quot;counter-card&quot;
+          *ngFor&#x3D;&quot;let e of ETAPAS_FILTRO&quot;
+          [style.--etapa-color]&#x3D;&quot;e.color&quot;
+          [class.active]&#x3D;&quot;etapaActiva &#x3D;&#x3D;&#x3D; e.key&quot;
+          [attr.aria-pressed]&#x3D;&quot;etapaActiva &#x3D;&#x3D;&#x3D; e.key&quot;
+          [matTooltip]&#x3D;&quot;etapaActiva &#x3D;&#x3D;&#x3D; e.key ? &#x27;Quitar filtro&#x27; : &#x27;Filtrar por &#x27; + e.label&quot;
+          (click)&#x3D;&quot;filtrarPorEtapa(e.key)&quot;&gt;
+    &lt;span class&#x3D;&quot;counter-value&quot;&gt;{{ contadores[e.key] || 0 }}&lt;/span&gt;
+    &lt;span class&#x3D;&quot;counter-label&quot;&gt;{{ e.label }}&lt;/span&gt;
+  &lt;/button&gt;
+&lt;/div&gt;
+
+
+
+&lt;!-- ✅ Mensaje si no tiene ningún rol --&gt;
+&lt;div *ngIf&#x3D;&quot;!permisoConfirmado&quot; class&#x3D;&quot;p-4 text-center&quot;&gt;
+  &lt;mat-icon&gt;lock&lt;/mat-icon&gt;
+  &lt;p&gt;No tienes permisos para acceder a esta sección.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;mat-card class&#x3D;&quot;daxa-card mb-25 border-radius bg-white border-none d-block&quot;&gt;
+  &lt;mat-card-header&gt;
+
+
+    
+    &lt;mat-card-title  &gt;
+
+       &lt;ng-container *ngIf&#x3D;&quot;vistaActual &#x3D;&#x3D;&#x3D; &#x27;mis_solicitudes&#x27;&quot;&gt;
+           &lt;button mat-flat-button color&#x3D;&quot;primary&quot; (click)&#x3D;&quot;CrearSOlicitud()&quot;&gt;
+            &lt;mat-icon&gt;add&lt;/mat-icon&gt; Nueva Solicitud
+        &lt;/button&gt;
+
+       &lt;/ng-container&gt;
+    
+
+        &lt;button mat-stroked-button color&#x3D;&quot;primary&quot; (click)&#x3D;&quot;cargarDatos()&quot;&gt;
+            &lt;mat-icon&gt;refresh&lt;/mat-icon&gt; Actualizar
+        &lt;/button&gt;
+    &lt;/mat-card-title&gt;
+    &lt;mat-card-subtitle&gt;
+      &lt;form class&#x3D;&quot;search-box position-relative&quot;&gt;
+        &lt;mat-form-field class&#x3D;&quot;w-100&quot;&gt;
+          &lt;mat-icon matPrefix&gt;search&lt;/mat-icon&gt;
+          &lt;input matInput placeholder&#x3D;&quot;Buscar por número o comentario&quot; (keyup)&#x3D;&quot;applyFilter($event)&quot;&gt;
+        &lt;/mat-form-field&gt;
+      &lt;/form&gt;
+    &lt;/mat-card-subtitle&gt;
+  &lt;/mat-card-header&gt;
+
+  &lt;mat-card-content&gt;
+    &lt;div class&#x3D;&quot;table-responsive&quot;&gt;
+      &lt;table mat-table [dataSource]&#x3D;&quot;dataSource&quot; multiTemplateDataRows class&#x3D;&quot;objectives-table&quot;&gt;
+
+        &lt;!-- Número Columna --&gt;
+        &lt;ng-container matColumnDef&#x3D;&quot;numero&quot;&gt;
+          &lt;th mat-header-cell *matHeaderCellDef&gt;# Solicitud&lt;/th&gt;
+          &lt;td mat-cell *matCellDef&#x3D;&quot;let row&quot;&gt;&lt;strong&gt;{{ row.numero }}&lt;/strong&gt;&lt;/td&gt;
+        &lt;/ng-container&gt;
+
+        &lt;!-- Estado Columna --&gt;
+      &lt;ng-container matColumnDef&#x3D;&quot;estado&quot;&gt;
+  &lt;th mat-header-cell *matHeaderCellDef&gt;Estado&lt;/th&gt;
+  &lt;td mat-cell *matCellDef&#x3D;&quot;let row&quot;&gt;
+    &lt;span class&#x3D;&quot;estado-badge&quot; [ngClass]&#x3D;&quot;claseEstado(row.estadoId)&quot;&gt;{{ row.estado }}&lt;/span&gt;
+  &lt;/td&gt;
+&lt;/ng-container&gt;
+
+        &lt;!-- Usuario Columna --&gt;
+        &lt;ng-container matColumnDef&#x3D;&quot;usuario&quot;&gt;
+          &lt;th mat-header-cell *matHeaderCellDef&gt;Solicitante&lt;/th&gt;
+          &lt;td mat-cell *matCellDef&#x3D;&quot;let row&quot;&gt;{{ row.usuario }}&lt;/td&gt;
+        &lt;/ng-container&gt;
+
+        &lt;!-- Fecha Columna --&gt;
+        &lt;ng-container matColumnDef&#x3D;&quot;fecha&quot;&gt;
+          &lt;th mat-header-cell *matHeaderCellDef&gt;Fecha&lt;/th&gt;
+          &lt;td mat-cell *matCellDef&#x3D;&quot;let row&quot;&gt;{{ row.fecha | date:&#x27;dd/MM/yyyy&#x27; }}&lt;/td&gt;
+        &lt;/ng-container&gt;
+
+
+        &lt;!-- Comentario Columna --&gt;
+        &lt;ng-container matColumnDef&#x3D;&quot;comentario&quot;&gt;
+          &lt;th mat-header-cell *matHeaderCellDef&gt;Comentario&lt;/th&gt;
+          &lt;td mat-cell *matCellDef&#x3D;&quot;let row&quot;&gt;{{ row.comentario }}&lt;/td&gt;
+        &lt;/ng-container&gt;
+
+
+              &lt;ng-container matColumnDef&#x3D;&quot;usoEspecifico&quot;&gt;
+          &lt;th mat-header-cell *matHeaderCellDef&gt;Uso Específico&lt;/th&gt;
+          &lt;td mat-cell *matCellDef&#x3D;&quot;let row&quot;&gt;{{ row.usoEspecifico }}&lt;/td&gt;
+        &lt;/ng-container&gt;
+        
+
+        &lt;!-- Acciones --&gt;
+        &lt;ng-container matColumnDef&#x3D;&quot;acciones&quot;&gt;
+          &lt;th mat-header-cell *matHeaderCellDef&gt;Acciones&lt;/th&gt;
+          &lt;td mat-cell *matCellDef&#x3D;&quot;let row&quot;&gt;
+            &lt;button mat-icon-button (click)&#x3D;&quot;toggleDetail(row); $event.stopPropagation()&quot; matTooltip&#x3D;&quot;Ver detalles&quot;&gt;
+              &lt;mat-icon&gt;{{ selectedRequest &#x3D;&#x3D;&#x3D; row ? &#x27;expand_less&#x27; : &#x27;expand_more&#x27; }}&lt;/mat-icon&gt;
+            &lt;/button&gt;
+
+            &lt;ng-container *ngIf&#x3D;&quot;vistaActual !&#x3D;&#x3D; &#x27;mis_solicitudes&#x27;&quot;&gt;
+
+            
+              &lt;!-- Botón Aprobar --&gt;
+              &lt;button mat-icon-button color&#x3D;&quot;primary&quot; (click)&#x3D;&quot;confirmarAccion(row, &#x27;aprobar&#x27;); $event.stopPropagation()&quot; matTooltip&#x3D;&quot;Aprobar Solicitud&quot;&gt;
+                &lt;mat-icon&gt;check_circle&lt;/mat-icon&gt;
+              &lt;/button&gt;
+
+              &lt;!-- Botón Detener / Comentar --&gt;
+              &lt;button mat-icon-button color&#x3D;&quot;warn&quot; (click)&#x3D;&quot;confirmarAccion(row, &#x27;detener&#x27;); $event.stopPropagation()&quot; matTooltip&#x3D;&quot;Detener / Agregar Comentario&quot;&gt;
+                &lt;mat-icon&gt;block&lt;/mat-icon&gt;
+              &lt;/button&gt;
+            &lt;/ng-container&gt;
+
+
+            &lt;ng-container *ngIf&#x3D;&quot;vistaActual &#x3D;&#x3D;&#x3D; &#x27;mis_solicitudes&#x27;&quot;&gt;
+
+
+
+                &lt;button mat-icon-button color&#x3D;&quot;primary&quot; 
+                        (click)&#x3D;&quot;confirmarAccion(row, &#x27;editar&#x27;); $event.stopPropagation()&quot; 
+                        matTooltip&#x3D;&quot;Editar Solicitud de Suministros&quot;
+                        *ngIf&#x3D;&quot;row.estadoId &#x3D;&#x3D;&#x3D; 0&quot;&gt;
+                  &lt;mat-icon&gt;edit&lt;/mat-icon&gt;
+                &lt;/button&gt;
+
+            
+              &lt;button mat-icon-button color&#x3D;&quot;warn&quot; (click)&#x3D;&quot;confirmarAccion(row, &#x27;detener&#x27;); $event.stopPropagation()&quot; matTooltip&#x3D;&quot;Eliminar Solicitud&quot;
+              *ngIf&#x3D;&quot;row.estadoId &#x3D;&#x3D;&#x3D; 0&quot; &gt;
+                &lt;mat-icon&gt;delete&lt;/mat-icon&gt;
+              &lt;/button&gt;
+
+              &lt;button mat-icon-button 
+          (click)&#x3D;&quot;verSolicitud(row); $event.stopPropagation()&quot; 
+          matTooltip&#x3D;&quot;Ver detalle de la solicitud&quot;
+          *ngIf&#x3D;&quot;!puedeEditar(row)&quot;&gt;
+    &lt;mat-icon&gt;visibility&lt;/mat-icon&gt;
+  &lt;/button&gt;
+
+
+            &lt;/ng-container&gt;
+          &lt;/td&gt;
+        &lt;/ng-container&gt;
+
+        &lt;!-- Fila de Detalle Expandible --&gt;
+        &lt;ng-container matColumnDef&#x3D;&quot;expandedDetail&quot;&gt;
+          &lt;td mat-cell *matCellDef&#x3D;&quot;let row&quot; [attr.colspan]&#x3D;&quot;displayedColumns.length&quot; class&#x3D;&quot;detail-td&quot;&gt;
+            &lt;div class&#x3D;&quot;objective-detail-container&quot; 
+                 [@detailExpand]&#x3D;&quot;row &#x3D;&#x3D;&#x3D; selectedRequest ? &#x27;expanded&#x27; : &#x27;collapsed&#x27;&quot;&gt;
+              
+              &lt;div class&#x3D;&quot;p-3 bg-light&quot; *ngIf&#x3D;&quot;row.detalles?.length&quot;&gt;
+                &lt;h6 class&#x3D;&quot;mb-3&quot;&gt;Detalle de Artículos:&lt;/h6&gt;
+                &lt;table mat-table [dataSource]&#x3D;&quot;row.detalles&quot; class&#x3D;&quot;detail-table w-100 shadow-none&quot;&gt;
+                  
+                  &lt;ng-container matColumnDef&#x3D;&quot;articulo&quot;&gt;
+                    &lt;th mat-header-cell *matHeaderCellDef&gt;Código&lt;/th&gt;
+                    &lt;td mat-cell *matCellDef&#x3D;&quot;let d&quot;&gt;{{ d.articulo }}&lt;/td&gt;
+                  &lt;/ng-container&gt;
+
+                  &lt;ng-container matColumnDef&#x3D;&quot;descripcion&quot;&gt;
+                    &lt;th mat-header-cell *matHeaderCellDef&gt;Descripción&lt;/th&gt;
+                    &lt;td mat-cell *matCellDef&#x3D;&quot;let d&quot;&gt;{{ d.descripcion }}&lt;/td&gt;
+                  &lt;/ng-container&gt;
+
+                  &lt;ng-container matColumnDef&#x3D;&quot;cantidad&quot;&gt;
+                    &lt;th mat-header-cell *matHeaderCellDef&gt;Cant.&lt;/th&gt;
+                    &lt;td mat-cell *matCellDef&#x3D;&quot;let d&quot;&gt;{{ d.cantidad }}&lt;/td&gt;
+                  &lt;/ng-container&gt;
+
+                  &lt;ng-container matColumnDef&#x3D;&quot;unidad&quot;&gt;
+                    &lt;th mat-header-cell *matHeaderCellDef&gt;Unidad&lt;/th&gt;
+                    &lt;td mat-cell *matCellDef&#x3D;&quot;let d&quot;&gt;{{ d.unidad }}&lt;/td&gt;
+                  &lt;/ng-container&gt;
+
+                  &lt;ng-container matColumnDef&#x3D;&quot;etiquetas&quot;&gt;
+                    &lt;th mat-header-cell *matHeaderCellDef&gt;Etiquetas&lt;/th&gt;
+                    &lt;td mat-cell *matCellDef&#x3D;&quot;let d&quot;&gt;{{ d.etiquetas }}&lt;/td&gt;
+                  &lt;/ng-container&gt;
+
+
+                  &lt;tr mat-header-row *matHeaderRowDef&#x3D;&quot;displayedColumnsDetail&quot;&gt;&lt;/tr&gt;
+                  &lt;tr mat-row *matRowDef&#x3D;&quot;let row; columns: displayedColumnsDetail;&quot;&gt;&lt;/tr&gt;
+                &lt;/table&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/td&gt;
+        &lt;/ng-container&gt;
+
+        &lt;tr mat-header-row *matHeaderRowDef&#x3D;&quot;displayedColumns&quot;&gt;&lt;/tr&gt;
+        &lt;tr mat-row *matRowDef&#x3D;&quot;let row; columns: displayedColumns;&quot; 
+            class&#x3D;&quot;element-row&quot; 
+            [class.expanded-row]&#x3D;&quot;selectedRequest &#x3D;&#x3D;&#x3D; row&quot;
+            (click)&#x3D;&quot;toggleDetail(row)&quot;&gt;&lt;/tr&gt;
+        &lt;tr mat-row *matRowDef&#x3D;&quot;let row; columns: [&#x27;expandedDetail&#x27;]&quot; class&#x3D;&quot;detail-row&quot;&gt;&lt;/tr&gt;
+      &lt;/table&gt;
+
+      &lt;mat-paginator [pageSize]&#x3D;&quot;20&quot; [pageSizeOptions]&#x3D;&quot;[10, 20, 50]&quot; showFirstLastButtons&gt;&lt;/mat-paginator&gt;
+    &lt;/div&gt;
+  &lt;/mat-card-content&gt;
+&lt;/mat-card&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./purchase-requisition.component.scss</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">/* &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; Detalle expandible &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; */
+.objective-detail-container {
+  overflow: hidden;
+}
+
+.detail-td {
+  padding: 0 !important;
+}
+
+/* &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; Panel de tarjetas &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; */
+.counters-panel {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.counter-card {
+  border: none;
+  border-left: 4px solid var(--etapa-color, transparent);
+  border-radius: 10px;
+  padding: 14px;
+  text-align: center;
+  font: inherit;
+  cursor: pointer;
+  background-color: var(--mat-card-background-color, #fff);
+  color: var(--mat-card-color, #333);
+  transition: transform .15s, box-shadow .15s, background-color .15s;
+
+  &amp;:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
+  }
+
+  &amp;:focus-visible {
+    outline: 2px solid var(--etapa-color, #3f51b5);
+    outline-offset: 2px;
+  }
+
+  &amp;.active {
+    background-color: color-mix(in srgb, var(--etapa-color, #3f51b5) 10%, var(--mat-card-background-color, #fff));
+    box-shadow: 0 0 0 2px var(--etapa-color, #3f51b5);
+
+    .counter-value {
+      color: var(--etapa-color, #3f51b5);
+    }
+  }
+}
+
+.counter-value {
+  display: block;
+  font-size: 22px;
+  font-weight: 600;
+  color: #378add;
+}
+
+.counter-label {
+  font-size: 12px;
+  color: #9a9a96;
+  text-transform: uppercase;
+}
+
+/* &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; Indicador de filtro activo &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; */
+.filtro-activo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  background-color: var(--mat-card-background-color, #fff);
+  color: var(--mat-card-color, #333);
+}
+
+.filtro-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; Ordenamiento &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; */
+.mat-sort-header-container {
+  white-space: nowrap;
+}
+
+/* &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; Badges de estado &#x3D;&#x3D;&#x3D;&#x3D;&#x3D; */
+:host ::ng-deep {
+  .estado-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .estado-badge.badge-emitida    { background: #eceff1 !important; color: #546e7a !important; }
+  .estado-badge.badge-revision   { background: #fff3e0 !important; color: #e65100 !important; }
+  .estado-badge.badge-autorizada { background: #e3f2fd !important; color: #1565c0 !important; }
+  .estado-badge.badge-aceptada   { background: #e8f5e9 !important; color: #2e7d32 !important; }
+  .estado-badge.badge-detenida   { background: #ffebee !important; color: #c62828 !important; }
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="breadcrumb-card mb-25 d-md-flex align-items-center justify-content-between">  <h5 class="mb-0">Solicitud de suministros</h5>  <ol class="breadcrumb list-unstyled mt-0 mb-0 pl-0">    <li class="breadcrumb-item position-relative">      <a routerLink="/" class="d-inline-block position-relative">        <i class="ri-home-8-line"></i> Compras      </a>    </li>    <li class="breadcrumb-item position-relative">OPL</li>    <li class="breadcrumb-item position-relative">Solicitud de suministro</li>  </ol></div><!-- ✅ Usamos permisoConfirmado para evitar que el mensaje aparezca por error al cargar --><div *ngIf="permisoConfirmado">  <div style="display: flex; justify-content: flex-end; margin-bottom: 15px; padding-right: 15px;">  <mat-slide-toggle     color="primary"     [(ngModel)]="verHistorial"     (change)="cargarDatos()">    {{ verHistorial ? \'Viendo Historial (Procesadas)\' : \'Viendo Pendientes\' }}  </mat-slide-toggle></div>  <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start" class="mb-3" (selectedTabChange)="onTabChange($event)">    <mat-tab label="Revisión (Uso)" *ngIf="tieneRol(\'Soliuso\')"></mat-tab>    <mat-tab label="Revisión (Jefe)" *ngIf="tieneRol(\'SoliJefe\')"></mat-tab>    <mat-tab label="Revisión (OPL)" *ngIf="tieneRol(\'Soliauto\')"></mat-tab>    <mat-tab label="Por Aprobar" *ngIf="tieneRol(\'Soliapro\')"></mat-tab>    <mat-tab label="Mis Solicitudes" *ngIf="tieneRol(\'missolicitudes\')"></mat-tab>    <mat-tab label="Jefe Compras" *ngIf="tieneRol(\'Solijefecompras\')"></mat-tab>  </mat-tab-group></div><!-- ✅ Panel de control, solo visible en la vista del jefe de compras --><!-- <div class="counters-panel mb-3" *ngIf="vistaActual === \'pendientes_finalizar\'" >  <div class="counter-card">    <span class="counter-value">{{ contadores[\'emitido\'] || 0 }}</span>    <span class="counter-label">Emitidas</span>  </div>  <div class="counter-card">    <span class="counter-value">{{ contadores[\'solicitadototal\'] || 0 }}</span>    <span class="counter-label">Solicitada</span>  </div>  <div class="counter-card">    <span class="counter-value">{{ contadores[\'revisadoUsototal\'] || 0 }}</span>    <span class="counter-label">Por Revisar USO</span>  </div>  <div class="counter-card">    <span class="counter-value">{{ contadores[\'revisadoOpltotal\'] || 0 }}</span>    <span class="counter-label">Por Revisar OPL</span>  </div>  <div class="counter-card">    <span class="counter-value">{{ contadores[\'aceptado\'] || 0 }}</span>    <span class="counter-label">Crear OC</span>  </div>  <div class="counter-card">    <span class="counter-value">{{ contadores[\'detenidas\'] || 0 }}</span>    <span class="counter-label">Detenidas</span>  </div></div> --> <div class="counters-panel mb-3" *ngIf="vistaActual === \'pendientes_finalizar\' && !verHistorial">  <button type="button"          class="counter-card"          *ngFor="let e of ETAPAS_FILTRO"          [style.--etapa-color]="e.color"          [class.active]="etapaActiva === e.key"          [attr.aria-pressed]="etapaActiva === e.key"          [matTooltip]="etapaActiva === e.key ? \'Quitar filtro\' : \'Filtrar por \' + e.label"          (click)="filtrarPorEtapa(e.key)">    <span class="counter-value">{{ contadores[e.key] || 0 }}</span>    <span class="counter-label">{{ e.label }}</span>  </button></div><!-- ✅ Mensaje si no tiene ningún rol --><div *ngIf="!permisoConfirmado" class="p-4 text-center">  <mat-icon>lock</mat-icon>  <p>No tienes permisos para acceder a esta sección.</p></div><mat-card class="daxa-card mb-25 border-radius bg-white border-none d-block">  <mat-card-header>        <mat-card-title  >       <ng-container *ngIf="vistaActual === \'mis_solicitudes\'">           <button mat-flat-button color="primary" (click)="CrearSOlicitud()">            <mat-icon>add</mat-icon> Nueva Solicitud        </button>       </ng-container>            <button mat-stroked-button color="primary" (click)="cargarDatos()">            <mat-icon>refresh</mat-icon> Actualizar        </button>    </mat-card-title>    <mat-card-subtitle>      <form class="search-box position-relative">        <mat-form-field class="w-100">          <mat-icon matPrefix>search</mat-icon>          <input matInput placeholder="Buscar por número o comentario" (keyup)="applyFilter($event)">        </mat-form-field>      </form>    </mat-card-subtitle>  </mat-card-header>  <mat-card-content>    <div class="table-responsive">      <table mat-table [dataSource]="dataSource" multiTemplateDataRows class="objectives-table">        <!-- Número Columna -->        <ng-container matColumnDef="numero">          <th mat-header-cell *matHeaderCellDef># Solicitud</th>          <td mat-cell *matCellDef="let row"><strong>{{ row.numero }}</strong></td>        </ng-container>        <!-- Estado Columna -->      <ng-container matColumnDef="estado">  <th mat-header-cell *matHeaderCellDef>Estado</th>  <td mat-cell *matCellDef="let row">    <span class="estado-badge" [ngClass]="claseEstado(row.estadoId)">{{ row.estado }}</span>  </td></ng-container>        <!-- Usuario Columna -->        <ng-container matColumnDef="usuario">          <th mat-header-cell *matHeaderCellDef>Solicitante</th>          <td mat-cell *matCellDef="let row">{{ row.usuario }}</td>        </ng-container>        <!-- Fecha Columna -->        <ng-container matColumnDef="fecha">          <th mat-header-cell *matHeaderCellDef>Fecha</th>          <td mat-cell *matCellDef="let row">{{ row.fecha | date:\'dd/MM/yyyy\' }}</td>        </ng-container>        <!-- Comentario Columna -->        <ng-container matColumnDef="comentario">          <th mat-header-cell *matHeaderCellDef>Comentario</th>          <td mat-cell *matCellDef="let row">{{ row.comentario }}</td>        </ng-container>              <ng-container matColumnDef="usoEspecifico">          <th mat-header-cell *matHeaderCellDef>Uso Específico</th>          <td mat-cell *matCellDef="let row">{{ row.usoEspecifico }}</td>        </ng-container>                <!-- Acciones -->        <ng-container matColumnDef="acciones">          <th mat-header-cell *matHeaderCellDef>Acciones</th>          <td mat-cell *matCellDef="let row">            <button mat-icon-button (click)="toggleDetail(row); $event.stopPropagation()" matTooltip="Ver detalles">              <mat-icon>{{ selectedRequest === row ? \'expand_less\' : \'expand_more\' }}</mat-icon>            </button>            <ng-container *ngIf="vistaActual !== \'mis_solicitudes\'">                          <!-- Botón Aprobar -->              <button mat-icon-button color="primary" (click)="confirmarAccion(row, \'aprobar\'); $event.stopPropagation()" matTooltip="Aprobar Solicitud">                <mat-icon>check_circle</mat-icon>              </button>              <!-- Botón Detener / Comentar -->              <button mat-icon-button color="warn" (click)="confirmarAccion(row, \'detener\'); $event.stopPropagation()" matTooltip="Detener / Agregar Comentario">                <mat-icon>block</mat-icon>              </button>            </ng-container>            <ng-container *ngIf="vistaActual === \'mis_solicitudes\'">                <button mat-icon-button color="primary"                         (click)="confirmarAccion(row, \'editar\'); $event.stopPropagation()"                         matTooltip="Editar Solicitud de Suministros"                        *ngIf="row.estadoId === 0">                  <mat-icon>edit</mat-icon>                </button>                          <button mat-icon-button color="warn" (click)="confirmarAccion(row, \'detener\'); $event.stopPropagation()" matTooltip="Eliminar Solicitud"              *ngIf="row.estadoId === 0" >                <mat-icon>delete</mat-icon>              </button>              <button mat-icon-button           (click)="verSolicitud(row); $event.stopPropagation()"           matTooltip="Ver detalle de la solicitud"          *ngIf="!puedeEditar(row)">    <mat-icon>visibility</mat-icon>  </button>            </ng-container>          </td>        </ng-container>        <!-- Fila de Detalle Expandible -->        <ng-container matColumnDef="expandedDetail">          <td mat-cell *matCellDef="let row" [attr.colspan]="displayedColumns.length" class="detail-td">            <div class="objective-detail-container"                  [@detailExpand]="row === selectedRequest ? \'expanded\' : \'collapsed\'">                            <div class="p-3 bg-light" *ngIf="row.detalles?.length">                <h6 class="mb-3">Detalle de Artículos:</h6>                <table mat-table [dataSource]="row.detalles" class="detail-table w-100 shadow-none">                                    <ng-container matColumnDef="articulo">                    <th mat-header-cell *matHeaderCellDef>Código</th>                    <td mat-cell *matCellDef="let d">{{ d.articulo }}</td>                  </ng-container>                  <ng-container matColumnDef="descripcion">                    <th mat-header-cell *matHeaderCellDef>Descripción</th>                    <td mat-cell *matCellDef="let d">{{ d.descripcion }}</td>                  </ng-container>                  <ng-container matColumnDef="cantidad">                    <th mat-header-cell *matHeaderCellDef>Cant.</th>                    <td mat-cell *matCellDef="let d">{{ d.cantidad }}</td>                  </ng-container>                  <ng-container matColumnDef="unidad">                    <th mat-header-cell *matHeaderCellDef>Unidad</th>                    <td mat-cell *matCellDef="let d">{{ d.unidad }}</td>                  </ng-container>                  <ng-container matColumnDef="etiquetas">                    <th mat-header-cell *matHeaderCellDef>Etiquetas</th>                    <td mat-cell *matCellDef="let d">{{ d.etiquetas }}</td>                  </ng-container>                  <tr mat-header-row *matHeaderRowDef="displayedColumnsDetail"></tr>                  <tr mat-row *matRowDef="let row; columns: displayedColumnsDetail;"></tr>                </table>              </div>            </div>          </td>        </ng-container>        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>        <tr mat-row *matRowDef="let row; columns: displayedColumns;"             class="element-row"             [class.expanded-row]="selectedRequest === row"            (click)="toggleDetail(row)"></tr>        <tr mat-row *matRowDef="let row; columns: [\'expandedDetail\']" class="detail-row"></tr>      </table>      <mat-paginator [pageSize]="20" [pageSizeOptions]="[10, 20, 50]" showFirstLastButtons></mat-paginator>    </div>  </mat-card-content></mat-card></div>'
+    var COMPONENTS = [{'name': 'AboutComponent', 'selector': 'app-about'},{'name': 'AccordionComponent', 'selector': 'app-accordion'},{'name': 'AccordionExpandCollapseTogglesComponent', 'selector': 'app-accordion-expand-collapse-toggles'},{'name': 'AccountSettingsComponent', 'selector': 'app-account-settings'},{'name': 'AccruedVacationComponent', 'selector': 'app-accrued-vacation'},{'name': 'ActiveCoursesComponent', 'selector': 'app-active-courses'},{'name': 'ActiveLeadsComponent', 'selector': 'app-active-leads'},{'name': 'ActiveProjectComponent', 'selector': 'app-active-project'},{'name': 'ActiveProjectsComponent', 'selector': 'app-active-projects'},{'name': 'ActiveStudentsComponent', 'selector': 'app-active-students'},{'name': 'ActiveUsersComponent', 'selector': 'app-active-users'},{'name': 'ActivityComponent', 'selector': 'app-activity'},{'name': 'AddingRemovingDataWuaabDatasourceComponent', 'selector': 'app-adding-removing-data-wuaab-datasource'},{'name': 'AdditionalInformationComponent', 'selector': 'app-additional-information'},{'name': 'AddNonConformityProductDialogComponent', 'selector': 'app-add-non-conformity-product-dialog'},{'name': 'AddObjectiveDialogComponent', 'selector': 'app-add-objective-dialog'},{'name': 'AddObjectiveGoalDetailDialogComponent', 'selector': 'app-add-objective-goal-detail-dialog'},{'name': 'AddUserComponent', 'selector': 'app-add-user'},{'name': 'AdvanceAccordionComponent', 'selector': 'app-advance-accordion'},{'name': 'AdvanceComponent', 'selector': 'app-advance'},{'name': 'AdvancedElementsComponent', 'selector': 'app-advanced-elements'},{'name': 'AdvancedFormComponent', 'selector': 'app-advanced-form'},{'name': 'AdvanceExpansionComponent', 'selector': 'app-advance-expansion'},{'name': 'AgentInfoComponent', 'selector': 'app-agent-info'},{'name': 'AlertsComponent', 'selector': 'app-alerts'},{'name': 'AllCoursesComponent', 'selector': 'app-all-courses'},{'name': 'AllCoursesComponent', 'selector': 'app-all-courses:not(p)'},{'name': 'AllProjectsComponent', 'selector': 'app-all-projects'},{'name': 'AllProjectsComponent', 'selector': 'app-all-projects:not(pp)'},{'name': 'AllProjectsComponent', 'selector': 'app-all-projects:not(p)'},{'name': 'AllPruchaseRequisitionComponent', 'selector': 'app-all-pruchase-requisition'},{'name': 'ApexchartsComponent', 'selector': 'app-apexcharts'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'ApplicationsComponent', 'selector': 'app-applications'},{'name': 'AppsComponent', 'selector': 'app-apps'},{'name': 'ArDataWuaObservableBasedDatasourceComponent', 'selector': 'app-ar-data-wua-observable-based-datasource'},{'name': 'AreaChartsComponent', 'selector': 'app-area-charts'},{'name': 'AssetsComponent', 'selector': 'app-assets'},{'name': 'AuthenticationComponent', 'selector': 'app-authentication'},{'name': 'AutocompleteComponent', 'selector': 'app-autocomplete'},{'name': 'AutosizeSidenavComponent', 'selector': 'app-autosize-sidenav'},{'name': 'AvatarsComponent', 'selector': 'app-avatars'},{'name': 'AverageDailySalesComponent', 'selector': 'app-average-daily-sales'},{'name': 'AverageEnrollmentRateComponent', 'selector': 'app-average-enrollment-rate'},{'name': 'AveResolutionTimeComponent', 'selector': 'app-ave-resolution-time'},{'name': 'BadgesComponent', 'selector': 'app-badges'},{'name': 'BasicAccordionComponent', 'selector': 'app-basic-accordion'},{'name': 'BasicAreaChartComponent', 'selector': 'app-basic-area-chart'},{'name': 'BasicBoxplotChartComponent', 'selector': 'app-basic-boxplot-chart'},{'name': 'BasicBubbleChartComponent', 'selector': 'app-basic-bubble-chart'},{'name': 'BasicCandlestickChartComponent', 'selector': 'app-basic-candlestick-chart'},{'name': 'BasicColumnChartComponent', 'selector': 'app-basic-column-chart'},{'name': 'BasicComponent', 'selector': 'app-basic'},{'name': 'BasicDatepickerComponent', 'selector': 'app-basic-datepicker'},{'name': 'BasicDialogComponent', 'selector': 'app-basic-dialog'},{'name': 'BasicDrawerComponent', 'selector': 'app-basic-drawer'},{'name': 'BasicElementsComponent', 'selector': 'app-basic-elements'},{'name': 'BasicExpansionComponent', 'selector': 'app-basic-expansion'},{'name': 'BasicExpansionComponent', 'selector': 'app-basic-expansion'},{'name': 'BasicFormComponent', 'selector': 'app-basic-form'},{'name': 'BasicGridListComponent', 'selector': 'app-basic-grid-list'},{'name': 'BasicHeatmapChartComponent', 'selector': 'app-basic-heatmap-chart'},{'name': 'BasicLineChartComponent', 'selector': 'app-basic-line-chart'},{'name': 'BasicMenuComponent', 'selector': 'app-basic-menu'},{'name': 'BasicPieChartComponent', 'selector': 'app-basic-pie-chart'},{'name': 'BasicPolarChartComponent', 'selector': 'app-basic-polar-chart'},{'name': 'BasicRadarChartComponent', 'selector': 'app-basic-radar-chart'},{'name': 'BasicRadialbarChartComponent', 'selector': 'app-basic-radialbar-chart'},{'name': 'BasicRangeAreaChartComponent', 'selector': 'app-basic-range-area-chart'},{'name': 'BasicScatterChartComponent', 'selector': 'app-basic-scatter-chart'},{'name': 'BasicSelectComponent', 'selector': 'app-basic-select'},{'name': 'BasicSnackbarComponent', 'selector': 'app-basic-snackbar'},{'name': 'BasicTableComponent', 'selector': 'app-basic-table'},{'name': 'BasicTableComponent', 'selector': 'app-basic-table'},{'name': 'BasicTimelineChartComponent', 'selector': 'app-basic-timeline-chart'},{'name': 'BasicTreemapChartComponent', 'selector': 'app-basic-treemap-chart'},{'name': 'BestSellerCoursesComponent', 'selector': 'app-best-seller-courses'},{'name': 'BestSellerCoursesComponent', 'selector': 'app-best-seller-courses:not(p)'},{'name': 'BestSellerOfTheMonthComponent', 'selector': 'app-best-seller-of-the-month'},{'name': 'BlankPageComponent', 'selector': 'app-blank-page'},{'name': 'BottomSheetComponent', 'selector': 'app-bottom-sheet'},{'name': 'BottomSheetOverviewExampleSheet', 'selector': './bottom-sheet-overview'},{'name': 'BreadcrumbComponent', 'selector': 'app-breadcrumb'},{'name': 'BrushLineChartComponent', 'selector': 'app-brush-line-chart'},{'name': 'ButtonsComponent', 'selector': 'app-buttons'},{'name': 'ButtonToggleComponent', 'selector': 'app-button-toggle'},{'name': 'CalendarComponent', 'selector': 'app-calendar'},{'name': 'CardsComponent', 'selector': 'app-cards'},{'name': 'CarouselsComponent', 'selector': 'app-carousels'},{'name': 'CContactsComponent', 'selector': 'app-c-contacts'},{'name': 'CCreateContactComponent', 'selector': 'app-c-create-contact'},{'name': 'CCreateDealComponent', 'selector': 'app-c-create-deal'},{'name': 'CCreateLeadComponent', 'selector': 'app-c-create-lead'},{'name': 'CCustomersComponent', 'selector': 'app-c-customers'},{'name': 'CDealsComponent', 'selector': 'app-c-deals'},{'name': 'CEditContactComponent', 'selector': 'app-c-edit-contact'},{'name': 'CEditLeadComponent', 'selector': 'app-c-edit-lead'},{'name': 'ChangePasswordComponent', 'selector': 'app-change-password'},{'name': 'ChatComponent', 'selector': 'app-chat'},{'name': 'ChatProjectsUserComponent', 'selector': 'app-chat-projects-user'},{'name': 'CheckboxComponent', 'selector': 'app-checkbox'},{'name': 'ChipsAutocompleteComponent', 'selector': 'app-chips-autocomplete'},{'name': 'ChipsComponent', 'selector': 'app-chips'},{'name': 'ChipsDragDropComponent', 'selector': 'app-chips-drag-drop'},{'name': 'ChipsWithFormControlComponent', 'selector': 'app-chips-with-form-control'},{'name': 'ChipsWithInputComponent', 'selector': 'app-chips-with-input'},{'name': 'CLeadsComponent', 'selector': 'app-c-leads'},{'name': 'ClientPaymentStatusComponent', 'selector': 'app-client-payment-status'},{'name': 'ClipboardComponent', 'selector': 'app-clipboard'},{'name': 'ClockinsReportComponent', 'selector': 'app-clockins-report'},{'name': 'ColorPickerComponent', 'selector': 'app-color-picker'},{'name': 'ColumnChartsComponent', 'selector': 'app-column-charts'},{'name': 'ComingSoonPageComponent', 'selector': 'app-coming-soon-page'},{'name': 'ComplaintsComponent', 'selector': 'app-complaints'},{'name': 'CompletedProjectsComponent', 'selector': 'app-completed-projects'},{'name': 'CompletionStatusComponent', 'selector': 'app-completion-status'},{'name': 'ComposeComponent', 'selector': 'app-compose'},{'name': 'ConfirmDialogComponent', 'selector': 'app-confirm-dialog'},{'name': 'ConfirmEmailComponent', 'selector': 'app-confirm-email'},{'name': 'ConnectionsComponent', 'selector': 'app-connections'},{'name': 'ContactsComponent', 'selector': 'app-contacts'},{'name': 'ConversionRateComponent', 'selector': 'app-conversion-rate'},{'name': 'CountryStatsComponent', 'selector': 'app-country-stats'},{'name': 'CountryStatsComponent', 'selector': 'app-country-stats:not(p)'},{'name': 'CourseContentComponent', 'selector': 'app-course-content'},{'name': 'CourseInstructorComponent', 'selector': 'app-course-instructor'},{'name': 'CourseRatingsComponent', 'selector': 'app-course-ratings'},{'name': 'CourseSalesComponent', 'selector': 'app-course-sales'},{'name': 'CoursesCategoriesComponent', 'selector': 'app-courses-categories'},{'name': 'CoursesCategoriesComponent', 'selector': 'app-courses-categories:not(p)'},{'name': 'CoursesComponent', 'selector': 'app-courses'},{'name': 'CoursesComponent', 'selector': 'app-courses'},{'name': 'CourseVideosComponent', 'selector': 'app-course-videos'},{'name': 'CreateAnEventComponent', 'selector': 'app-create-an-event'},{'name': 'CrmComponent', 'selector': 'app-crm'},{'name': 'CrmPageComponent', 'selector': 'app-crm-page'},{'name': 'CustomAngleCircleRadialbarChartComponent', 'selector': 'app-custom-angle-circle-radialbar-chart'},{'name': 'CustomErrorstatematcherComponent', 'selector': 'app-custom-errorstatematcher'},{'name': 'CustomerSatisfactionComponent', 'selector': 'app-customer-satisfaction'},{'name': 'CustomizerSettingsComponent', 'selector': 'app-customizer-settings'},{'name': 'CustomSnackbarComponent', 'selector': 'app-custom-snackbar'},{'name': 'DashboardGanttComponent', 'selector': 'app-dashboard-gantt'},{'name': 'DashboardTiemposComponent', 'selector': 'app-dashboard-tiempos'},{'name': 'DashedLineChartComponent', 'selector': 'app-dashed-line-chart'},{'name': 'DataLabelsColumnChartComponent', 'selector': 'app-data-labels-column-chart'},{'name': 'DataTableComponent', 'selector': 'app-data-table'},{'name': 'DatepickerActionButtonsComponent', 'selector': 'app-datepicker-action-buttons'},{'name': 'DatepickerComponent', 'selector': 'app-datepicker'},{'name': 'DatepickerOpenMethodComponent', 'selector': 'app-datepicker-open-method'},{'name': 'DdConnectedSortingComponent', 'selector': 'app-dd-connected-sorting'},{'name': 'DdConnectedSortingGroupComponent', 'selector': 'app-dd-connected-sorting-group'},{'name': 'DdCustomPlaceholderComponent', 'selector': 'app-dd-custom-placeholder'},{'name': 'DdCustomPreviewComponent', 'selector': 'app-dd-custom-preview'},{'name': 'DdDisabledSortingComponent', 'selector': 'app-dd-disabled-sorting'},{'name': 'DdEnterPredicateComponent', 'selector': 'app-dd-enter-predicate'},{'name': 'DdHorizontalSortingComponent', 'selector': 'app-dd-horizontal-sorting'},{'name': 'DdOpenDraggableDialogComponent', 'selector': 'app-dd-open-draggable-dialog'},{'name': 'DdSortingComponent', 'selector': 'app-dd-sorting'},{'name': 'DialogAnimationsComponent', 'selector': 'app-dialog-animations'},{'name': 'DialogAnimationsExampleDialog', 'selector': 'dialog-animations-example-dialog'},{'name': 'DialogComponent', 'selector': 'app-dialog'},{'name': 'DialogContentExampleDialog', 'selector': 'dialog-content-example-dialog'},{'name': 'DialogFromMenuExampleDialog', 'selector': 'dialog-from-menu-dialog'},{'name': 'DialogLaunchedFromMenuComponent', 'selector': 'app-dialog-launched-from-menu'},{'name': 'DialogOverviewExampleDialog', 'selector': 'dialog-overview-example-dialog'},{'name': 'DialogScrollableContentComponent', 'selector': 'app-dialog-scrollable-content'},{'name': 'DigitalEmployeeRecordsComponent', 'selector': 'app-digital-employee-records'},{'name': 'DisabledDatepickerComponent', 'selector': 'app-disabled-datepicker'},{'name': 'DisabledSelectComponent', 'selector': 'app-disabled-select'},{'name': 'DisplayValueComponent', 'selector': 'app-display-value'},{'name': 'DistributedColumnChartComponent', 'selector': 'app-distributed-column-chart'},{'name': 'DividerComponent', 'selector': 'app-divider'},{'name': 'DocumentsComponent', 'selector': 'app-documents'},{'name': 'DpeaYearMonthPickerComponent', 'selector': 'app-dpea-year-month-picker'},{'name': 'DpInlineCalendarComponent', 'selector': 'app-dp-inline-calendar'},{'name': 'DpPaletterColorsComponent', 'selector': 'app-dp-paletter-colors'},{'name': 'DpSelectedValueComponent', 'selector': 'app-dp-selected-value'},{'name': 'DpStartDateComponent', 'selector': 'app-dp-start-date'},{'name': 'DpTouchUiComponent', 'selector': 'app-dp-touch-ui'},{'name': 'DptuMomentJsDatesComponent', 'selector': 'app-dptu-moment-js-dates'},{'name': 'DpwCustomDateClassesComponent', 'selector': 'app-dpw-custom-date-classes'},{'name': 'DpwCustomFormatsComponent', 'selector': 'app-dpw-custom-formats'},{'name': 'DpwCustomIconComponent', 'selector': 'app-dpw-custom-icon'},{'name': 'DpwDifferentLocaleComponent', 'selector': 'app-dpw-different-locale'},{'name': 'DpwFilterValidationComponent', 'selector': 'app-dpw-filter-validation'},{'name': 'DpwMinMaxValidationComponent', 'selector': 'app-dpw-min-max-validation'},{'name': 'DragDropComponent', 'selector': 'app-drag-drop'},{'name': 'DrpComparisonRangesComponent', 'selector': 'app-drp-comparison-ranges'},{'name': 'DrpFormsIntegrationComponent', 'selector': 'app-drp-forms-integration'},{'name': 'DrpwcaSelectionStrategyComponent', 'selector': 'app-drpwca-selection-strategy'},{'name': 'DtwSortingPaginationFilteringComponent', 'selector': 'app-dtw-sorting-pagination-filtering'},{'name': 'DweBackdropSettingComponent', 'selector': 'app-dwe-backdrop-setting'},{'name': 'DynamicallyChangingColumnsDisplayedComponent', 'selector': 'app-dynamically-changing-columns-displayed'},{'name': 'DynamicGridListComponent', 'selector': 'app-dynamic-grid-list'},{'name': 'EarningReportsComponent', 'selector': 'app-earning-reports'},{'name': 'ECartComponent', 'selector': 'app-e-cart'},{'name': 'ECategoriesComponent', 'selector': 'app-e-categories'},{'name': 'ECheckoutComponent', 'selector': 'app-e-checkout'},{'name': 'EcommerceComponent', 'selector': 'app-ecommerce'},{'name': 'EcommercePageComponent', 'selector': 'app-ecommerce-page'},{'name': 'ECreateCategoryComponent', 'selector': 'app-e-create-category'},{'name': 'ECreateOrderComponent', 'selector': 'app-e-create-order'},{'name': 'ECreateProductComponent', 'selector': 'app-e-create-product'},{'name': 'ECreateSellerComponent', 'selector': 'app-e-create-seller'},{'name': 'ECustomerDetailsComponent', 'selector': 'app-e-customer-details'},{'name': 'ECustomersComponent', 'selector': 'app-e-customers'},{'name': 'EditAnEventComponent', 'selector': 'app-edit-an-event'},{'name': 'EditorsComponent', 'selector': 'app-editors'},{'name': 'EEditCategoryComponent', 'selector': 'app-e-edit-category'},{'name': 'EEditProductComponent', 'selector': 'app-e-edit-product'},{'name': 'EmailComponent', 'selector': 'app-email'},{'name': 'EnrolledStudentsComponent', 'selector': 'app-enrolled-students'},{'name': 'EnrolledStudentsComponent', 'selector': 'app-enrolled-students'},{'name': 'EOrderDetailsComponent', 'selector': 'app-e-order-details'},{'name': 'EOrdersComponent', 'selector': 'app-e-orders'},{'name': 'EOrderTrackingComponent', 'selector': 'app-e-order-tracking'},{'name': 'EProductDetailsComponent', 'selector': 'app-e-product-details'},{'name': 'EProductsGridComponent', 'selector': 'app-e-products-grid'},{'name': 'EProductsListComponent', 'selector': 'app-e-products-list'},{'name': 'ERefundsComponent', 'selector': 'app-e-refunds'},{'name': 'EReviewsComponent', 'selector': 'app-e-reviews'},{'name': 'ESellerDetailsComponent', 'selector': 'app-e-seller-details'},{'name': 'ESellersComponent', 'selector': 'app-e-sellers'},{'name': 'EventDetailsComponent', 'selector': 'app-event-details'},{'name': 'EventsListComponent', 'selector': 'app-events-list'},{'name': 'EventsPageComponent', 'selector': 'app-events-page'},{'name': 'ExonerateComponent', 'selector': 'app-exonerate'},{'name': 'ExpansionAsAccordionComponent', 'selector': 'app-expansion-as-accordion'},{'name': 'ExpansionComponent', 'selector': 'app-expansion'},{'name': 'ExternalHistoryItemComponent', 'selector': 'app-external-history-item'},{'name': 'FaqPageComponent', 'selector': 'app-faq-page'},{'name': 'FfThemingComponent', 'selector': 'app-ff-theming'},{'name': 'FfwErrorMessagesComponent', 'selector': 'app-ffw-error-messages'},{'name': 'FfWithHintsComponent', 'selector': 'app-ff-with-hints'},{'name': 'FfWithLabelComponent', 'selector': 'app-ff-with-label'},{'name': 'FfwPrefixSuffixComponent', 'selector': 'app-ffw-prefix-suffix'},{'name': 'FileDropComponent', 'selector': 'app-file-drop'},{'name': 'FileManagerComponent', 'selector': 'app-file-manager'},{'name': 'FileUploadComponent', 'selector': 'app-file-upload'},{'name': 'FileUploaderComponent', 'selector': 'app-file-uploader'},{'name': 'FilterOptionsComponent', 'selector': 'app-filter-options'},{'name': 'FirstResponseTimeComponent', 'selector': 'app-first-response-time'},{'name': 'FooterComponent', 'selector': 'app-footer'},{'name': 'FooterRowTableComponent', 'selector': 'app-footer-row-table'},{'name': 'ForgotPasswordComponent', 'selector': 'app-forgot-password'},{'name': 'FormFieldAppearanceVariantsComponent', 'selector': 'app-form-field-appearance-variants'},{'name': 'FormFieldComponent', 'selector': 'app-form-field'},{'name': 'FormsComponent', 'selector': 'app-forms'},{'name': 'FreeCoursesComponent', 'selector': 'app-free-courses'},{'name': 'FreeCoursesComponent', 'selector': 'app-free-courses:not(p)'},{'name': 'FuelConsumptionComponent', 'selector': 'app-fuel-consumption'},{'name': 'FuelControlComponent', 'selector': 'app-fuel-control'},{'name': 'GalleryPageComponent', 'selector': 'app-gallery-page'},{'name': 'GithubStyleAreaChartComponent', 'selector': 'app-github-style-area-chart'},{'name': 'GradientLineChartComponent', 'selector': 'app-gradient-line-chart'},{'name': 'GradientRadialbarChartComponent', 'selector': 'app-gradient-radialbar-chart'},{'name': 'GridListComponent', 'selector': 'app-grid-list'},{'name': 'HdAgentsComponent', 'selector': 'app-hd-agents'},{'name': 'HdReportsComponent', 'selector': 'app-hd-reports'},{'name': 'HdTicketDetailsComponent', 'selector': 'app-hd-ticket-details'},{'name': 'HdTicketsComponent', 'selector': 'app-hd-tickets'},{'name': 'HeaderComponent', 'selector': 'app-header'},{'name': 'HelpDeskComponent', 'selector': 'app-help-desk'},{'name': 'HelpDeskPageComponent', 'selector': 'app-help-desk-page'},{'name': 'HighlightFirstOptionComponent', 'selector': 'app-highlight-first-option'},{'name': 'HorizontalComponent', 'selector': 'app-horizontal'},{'name': 'HorizontalListboxComponent', 'selector': 'app-horizontal-listbox'},{'name': 'IconComponent', 'selector': 'app-icon'},{'name': 'IconsComponent', 'selector': 'app-icons'},{'name': 'InboxComponent', 'selector': 'app-inbox'},{'name': 'IndirectCostsComponent', 'selector': 'app-indirect-costs'},{'name': 'IndirectCostsFormComponent', 'selector': 'app-indirect-costs-form'},{'name': 'InputComponent', 'selector': 'app-input'},{'name': 'InternalErrorComponent', 'selector': 'app-internal-error'},{'name': 'InvoiceDetailsComponent', 'selector': 'app-invoice-details'},{'name': 'InvoicesComponent', 'selector': 'app-invoices'},{'name': 'InvoicesPageComponent', 'selector': 'app-invoices-page'},{'name': 'KanbanBoardComponent', 'selector': 'app-kanban-board'},{'name': 'LbwComplexObjectAsValuesComponent', 'selector': 'app-lbw-complex-object-as-values'},{'name': 'LbwDisabledOptionsComponent', 'selector': 'app-lbw-disabled-options'},{'name': 'LbwFormsValidationComponent', 'selector': 'app-lbw-forms-validation'},{'name': 'LbwReactiveFormsComponent', 'selector': 'app-lbw-reactive-forms'},{'name': 'LCourseDetailsComponent', 'selector': 'app-l-course-details'},{'name': 'LCoursesComponent', 'selector': 'app-l-courses'},{'name': 'LCreateCourseComponent', 'selector': 'app-l-create-course'},{'name': 'LeadConversationComponent', 'selector': 'app-lead-conversation'},{'name': 'LeadConversionComponent', 'selector': 'app-lead-conversion'},{'name': 'LEditCourseComponent', 'selector': 'app-l-edit-course'},{'name': 'LineAreaChartComponent', 'selector': 'app-line-area-chart'},{'name': 'LineChartsComponent', 'selector': 'app-line-charts'},{'name': 'LineColumnAreaChartComponent', 'selector': 'app-line-column-area-chart'},{'name': 'LineColumnChartComponent', 'selector': 'app-line-column-chart'},{'name': 'LInstructorsComponent', 'selector': 'app-l-instructors'},{'name': 'ListboxComponent', 'selector': 'app-listbox'},{'name': 'ListComponent', 'selector': 'app-list'},{'name': 'ListWithSectionsComponent', 'selector': 'app-list-with-sections'},{'name': 'ListWithSelectionComponent', 'selector': 'app-list-with-selection'},{'name': 'ListWithSingleSelectionComponent', 'selector': 'app-list-with-single-selection'},{'name': 'LmsComponent', 'selector': 'app-lms'},{'name': 'LmsPageComponent', 'selector': 'app-lms-page'},{'name': 'LockScreenComponent', 'selector': 'app-lock-screen'},{'name': 'LogoutComponent', 'selector': 'app-logout'},{'name': 'ManufacturingOrderComponent', 'selector': 'app-manufacturing-order'},{'name': 'ManufacturingOrderDialogComponent', 'selector': 'app-manufacturing-order-dialog'},{'name': 'ManufacturingOrdermktComponent', 'selector': 'app-manufacturingmkt-order'},{'name': 'ManufacturingOrderUploadAttachmentComponent', 'selector': 'app-manufacturing-order-uploadattachment'},{'name': 'MapsPageComponent', 'selector': 'app-maps-page'},{'name': 'MaterialSymbolsComponent', 'selector': 'app-material-symbols'},{'name': 'MediaComponent', 'selector': 'app-media'},{'name': 'MembersPageComponent', 'selector': 'app-members-page'},{'name': 'MenusComponent', 'selector': 'app-menus'},{'name': 'MissingNullValuesAreaChartComponent', 'selector': 'app-missing-null-values-area-chart'},{'name': 'MixedChartsComponent', 'selector': 'app-mixed-charts'},{'name': 'MonochromePolarChartComponent', 'selector': 'app-monochrome-polar-chart'},{'name': 'MoreChartsComponent', 'selector': 'app-more-charts'},{'name': 'MostLeadsComponent', 'selector': 'app-most-leads'},{'name': 'MultipleFuComponent', 'selector': 'app-multiple-fu'},{'name': 'MultipleHeaderFooterRowsComponent', 'selector': 'app-multiple-header-footer-rows'},{'name': 'MultipleRadarChartComponent', 'selector': 'app-multiple-radar-chart'},{'name': 'MultipleRadialbarChartComponent', 'selector': 'app-multiple-radialbar-chart'},{'name': 'MultipleYaxisChartComponent', 'selector': 'app-multiple-yaxis-chart'},{'name': 'MyDriveComponent', 'selector': 'app-my-drive'},{'name': 'MyProfileComponent', 'selector': 'app-my-profile'},{'name': 'NegativeValuesAreaChartComponent', 'selector': 'app-negative-values-area-chart'},{'name': 'NewCustomersThisMonthComponent', 'selector': 'app-new-customers-this-month'},{'name': 'NewLeadsComponent', 'selector': 'app-new-leads'},{'name': 'NewTicketsCreatedComponent', 'selector': 'app-new-tickets-created'},{'name': 'NewUsersComponent', 'selector': 'app-new-users'},{'name': 'NonConformityProductComponent', 'selector': 'app-non-conformity-product'},{'name': 'NonConformityProductDetailComponent', 'selector': 'app-non-conformity-product-detail'},{'name': 'NotFoundComponent', 'selector': 'app-not-found'},{'name': 'NotificationsPageComponent', 'selector': 'app-notifications-page'},{'name': 'ObjectiveGoalComponent', 'selector': 'app-objective-goal'},{'name': 'ObjectivesComponent', 'selector': 'app-objectives'},{'name': 'OptionGroupsComponent', 'selector': 'app-option-groups'},{'name': 'OrderSummaryComponent', 'selector': 'app-order-summary'},{'name': 'OverviewComponent', 'selector': 'app-overview'},{'name': 'OverviewComponent', 'selector': 'app-overview'},{'name': 'PaginationComponent', 'selector': 'app-pagination'},{'name': 'PaidCoursesComponent', 'selector': 'app-paid-courses'},{'name': 'PaidCoursesComponent', 'selector': 'app-paid-courses:not(p)'},{'name': 'PerformanceOfAgentsComponent', 'selector': 'app-performance-of-agents'},{'name': 'PerformanceOfAgentsComponent', 'selector': 'app-performance-of-agents:not(p)'},{'name': 'PersonalComponent', 'selector': 'app-personal'},{'name': 'PieChartsComponent', 'selector': 'app-pie-charts'},{'name': 'PieDonutChartComponent', 'selector': 'app-pie-donut-chart'},{'name': 'PieMonochromeChartComponent', 'selector': 'app-pie-monochrome-chart'},{'name': 'PizzaPartyAnnotatedComponent', 'selector': 'snack-bar-annotated-component-example-snack'},{'name': 'PizzaPartyComponent', 'selector': 'snack-bar-component-example-snack'},{'name': 'PlainInputComponent', 'selector': 'app-plain-input'},{'name': 'planAddDetailDialogComponent', 'selector': 'app-plan-adddetaildialog'},{'name': 'PlanListComponent', 'selector': 'app-plan-list'},{'name': 'PmClientsComponent', 'selector': 'app-pm-clients'},{'name': 'PmCreateProjectComponent', 'selector': 'app-pm-create-project'},{'name': 'PmCreateUserComponent', 'selector': 'app-pm-create-user'},{'name': 'PmEditUserComponent', 'selector': 'app-pm-edit-user'},{'name': 'PmKanbanBoardComponent', 'selector': 'app-pm-kanban-board'},{'name': 'PmProjectOverviewComponent', 'selector': 'app-pm-project-overview'},{'name': 'PmProjectsListComponent', 'selector': 'app-pm-projects-list'},{'name': 'PmTeamsComponent', 'selector': 'app-pm-teams'},{'name': 'PmUsersComponent', 'selector': 'app-pm-users'},{'name': 'PolarChartsComponent', 'selector': 'app-polar-charts'},{'name': 'PolygonRadarChartComponent', 'selector': 'app-polygon-radar-chart'},{'name': 'PProjectsComponent', 'selector': 'app-p-projects'},{'name': 'PricingPageComponent', 'selector': 'app-pricing-page'},{'name': 'PrivacyPolicyComponent', 'selector': 'app-privacy-policy'},{'name': 'ProductDevelopmentComponent', 'selector': 'app-product-development'},{'name': 'ProductsComponent', 'selector': 'app-products'},{'name': 'ProfileComponent', 'selector': 'app-profile'},{'name': 'ProfileInformationComponent', 'selector': 'app-profile-information'},{'name': 'ProfileIntroComponent', 'selector': 'app-profile-intro'},{'name': 'ProfilePageComponent', 'selector': 'app-profile-page'},{'name': 'ProfileSettingsComponent', 'selector': 'app-profile-settings'},{'name': 'ProfitComponent', 'selector': 'app-profit'},{'name': 'ProgressBarComponent', 'selector': 'app-progress-bar'},{'name': 'ProjectDiscussionComponent', 'selector': 'app-project-discussion'},{'name': 'ProjectManagementComponent', 'selector': 'app-project-management'},{'name': 'ProjectManagementPageComponent', 'selector': 'app-project-management-page'},{'name': 'ProjectsAnalysisComponent', 'selector': 'app-projects-analysis'},{'name': 'ProjectsComponent', 'selector': 'app-projects'},{'name': 'ProjectsOverviewComponent', 'selector': 'app-projects-overview'},{'name': 'ProjectsProgressComponent', 'selector': 'app-projects-progress:not(p)'},{'name': 'ProjectsProgressComponent', 'selector': 'app-projects-progress'},{'name': 'ProjectsRoadmapComponent', 'selector': 'app-projects-roadmap:not(p)'},{'name': 'ProjectsRoadmapComponent', 'selector': 'app-projects-roadmap'},{'name': 'PurchaseRequisitionComponent', 'selector': 'app-purchase-requisition'},{'name': 'PurchaseRequisitionFormComponent', 'selector': 'app-purchase-requisition-form'},{'name': 'QuantityCounterComponent', 'selector': 'app-quantity-counter'},{'name': 'RadarChartsComponent', 'selector': 'app-radar-charts'},{'name': 'RadialBarChartsComponent', 'selector': 'app-radial-bar-charts'},{'name': 'RadioComponent', 'selector': 'app-radio'},{'name': 'RadiosWithNgmodelComponent', 'selector': 'app-radios-with-ngmodel'},{'name': 'RangeColumnChartComponent', 'selector': 'app-range-column-chart'},{'name': 'RatioComponent', 'selector': 'app-ratio'},{'name': 'ReadComponent', 'selector': 'app-read'},{'name': 'RecentActivityComponent', 'selector': 'app-recent-activity:not(p)'},{'name': 'RecentActivityComponent', 'selector': 'app-recent-activity'},{'name': 'RecentCustomerRatingComponent', 'selector': 'app-recent-customer-rating'},{'name': 'RecentCustomerRatingComponent', 'selector': 'app-recent-customer-rating:not(p)'},{'name': 'RecentLeadsComponent', 'selector': 'app-recent-leads'},{'name': 'RecentLeadsComponent', 'selector': 'app-recent-leads:not(p)'},{'name': 'RecentOrdersComponent', 'selector': 'app-recent-orders'},{'name': 'RecentOrdersComponent', 'selector': 'app-recent-orders:not(p)'},{'name': 'RemixiconComponent', 'selector': 'app-remixicon'},{'name': 'RequireOptionSelectedComponent', 'selector': 'app-require-option-selected'},{'name': 'ResetPasswordComponent', 'selector': 'app-reset-password'},{'name': 'RevenueComponent', 'selector': 'app-revenue'},{'name': 'RevenueComponent', 'selector': 'app-revenue:not(0)'},{'name': 'RevenueGrowthComponent', 'selector': 'app-revenue-growth'},{'name': 'RevenueGrowthComponent', 'selector': 'app-revenue-growth:not(p)'},{'name': 'RotatedLabelsColumnChartComponent', 'selector': 'app-rotated-labels-column-chart'},{'name': 'RunningProjectsComponent', 'selector': 'app-running-projects'},{'name': 'SalesOverviewComponent', 'selector': 'app-sales-overview'},{'name': 'SbwaAnnotatedCustomComponentComponent', 'selector': 'app-sbwa-annotated-custom-component'},{'name': 'SbwaCustomComponentComponent', 'selector': 'app-sbwa-custom-component'},{'name': 'SbwConfigurablePositionComponent', 'selector': 'app-sbw-configurable-position'},{'name': 'SearchPageComponent', 'selector': 'app-search-page'},{'name': 'SelectComponent', 'selector': 'app-select'},{'name': 'SelectCustomTriggerTextComponent', 'selector': 'app-select-custom-trigger-text'},{'name': 'SelectMultipleSelectionComponent', 'selector': 'app-select-multiple-selection'},{'name': 'SemiCircularGaugeRadialbarChartComponent', 'selector': 'app-semi-circular-gauge-radialbar-chart'},{'name': 'SettingsComponent', 'selector': 'app-settings'},{'name': 'SidebarComponent', 'selector': 'app-sidebar'},{'name': 'SidebarComponent', 'selector': 'app-sidebar'},{'name': 'SidebarComponent', 'selector': 'app-sidebar'},{'name': 'SidenavComponent', 'selector': 'app-sidenav'},{'name': 'SignInComponent', 'selector': 'app-sign-in'},{'name': 'SignUpComponent', 'selector': 'app-sign-up'},{'name': 'SimpleAutocompleteComponent', 'selector': 'app-simple-autocomplete'},{'name': 'SimpleFormFieldComponent', 'selector': 'app-simple-form-field'},{'name': 'SimpleFuComponent', 'selector': 'app-simple-fu'},{'name': 'SlaMonitoringComponent', 'selector': 'app-sla-monitoring'},{'name': 'SlaMonitoringComponent', 'selector': 'app-sla-monitoring:not(p)'},{'name': 'SliderComponent', 'selector': 'app-slider'},{'name': 'SlideToggleComponent', 'selector': 'app-slide-toggle'},{'name': 'SnackbarComponent', 'selector': 'app-snackbar'},{'name': 'SocialPageComponent', 'selector': 'app-social-page'},{'name': 'SplineAreaChartComponent', 'selector': 'app-spline-area-chart'},{'name': 'SqlViewerComponent', 'selector': 'app-sql-viewer'},{'name': 'StackedAreaChartComponent', 'selector': 'app-stacked-area-chart'},{'name': 'StackedChipsComponent', 'selector': 'app-stacked-chips'},{'name': 'StackedColumnChartComponent', 'selector': 'app-stacked-column-chart'},{'name': 'StarRatingComponent', 'selector': 'app-star-rating'},{'name': 'StarterComponent', 'selector': 'app-starter'},{'name': 'StatsComponent', 'selector': 'app-stats'},{'name': 'StDisplaysErrorsItStepsComponent', 'selector': 'app-st-displays-errors-it-steps'},{'name': 'SteplineLineChartComponent', 'selector': 'app-stepline-line-chart'},{'name': 'StepperAnimationsComponent', 'selector': 'app-stepper-animations'},{'name': 'StepperComponent', 'selector': 'app-stepper'},{'name': 'StepperHeaderPositionComponent', 'selector': 'app-stepper-header-position'},{'name': 'StepperLabelBottomPositionComponent', 'selector': 'app-stepper-label-bottom-position'},{'name': 'StepperLazyContentRenderingComponent', 'selector': 'app-stepper-lazy-content-rendering'},{'name': 'StepperOverviewComponent', 'selector': 'app-stepper-overview'},{'name': 'StrockedCircularGaugeRadialbarChartComponent', 'selector': 'app-strocked-circular-gauge-radialbar-chart'},{'name': 'StudentsProgressComponent', 'selector': 'app-students-progress'},{'name': 'StudentsProgressComponent', 'selector': 'app-students-progress:not(p)'},{'name': 'StWithFormsComponent', 'selector': 'app-st-with-forms'},{'name': 'StylingColumnsUtagColumnNamesComponent', 'selector': 'app-styling-columns-utag-column-names'},{'name': 'SwacErrorstatematcherComponent', 'selector': 'app-swac-errorstatematcher'},{'name': 'SwOptionGroupsComponent', 'selector': 'app-sw-option-groups'},{'name': 'SwRequiredStepsComponent', 'selector': 'app-sw-required-steps'},{'name': 'SwResetOptionComponent', 'selector': 'app-sw-reset-option'},{'name': 'TableComponent', 'selector': 'app-table'},{'name': 'TablesComponent', 'selector': 'app-tables'},{'name': 'TableWithFilteringComponent', 'selector': 'app-table-with-filtering'},{'name': 'TableWithPaginationComponent', 'selector': 'app-table-with-pagination'},{'name': 'TableWithSelectionComponent', 'selector': 'app-table-with-selection'},{'name': 'TableWithSortingComponent', 'selector': 'app-table-with-sorting'},{'name': 'TableWithStickyColumnsComponent', 'selector': 'app-table-with-sticky-columns'},{'name': 'TableWithStickyFooterComponent', 'selector': 'app-table-with-sticky-footer'},{'name': 'TableWithStickyHeaderComponent', 'selector': 'app-table-with-sticky-header'},{'name': 'TabsComponent', 'selector': 'app-tabs'},{'name': 'TasksStatsComponent', 'selector': 'app-tasks-stats'},{'name': 'TeamMembersComponent', 'selector': 'app-team-members:not(p)'},{'name': 'TeamMembersComponent', 'selector': 'app-team-members'},{'name': 'TeamMembersComponent', 'selector': 'app-team-members:not(p)'},{'name': 'TeamMembersComponent', 'selector': 'app-team-members'},{'name': 'TeamsComponent', 'selector': 'app-teams'},{'name': 'TermsConditionsComponent', 'selector': 'app-terms-conditions'},{'name': 'TestimonialsPageComponent', 'selector': 'app-testimonials-page'},{'name': 'TgwAsynchronouslyLoadingTcComponent', 'selector': 'app-tgw-asynchronously-loading-tc'},{'name': 'TicketsByChannelComponent', 'selector': 'app-tickets-by-channel'},{'name': 'TicketsByTypeComponent', 'selector': 'app-tickets-by-type'},{'name': 'TicketsClosedComponent', 'selector': 'app-tickets-closed'},{'name': 'TicketsInProgressComponent', 'selector': 'app-tickets-in-progress'},{'name': 'TicketsOpenComponent', 'selector': 'app-tickets-open'},{'name': 'TicketsResolvedComponent', 'selector': 'app-tickets-resolved'},{'name': 'TicketsSolvedAndCreatedComponent', 'selector': 'app-tickets-solved-and-created'},{'name': 'TimelineComponent', 'selector': 'app-timeline'},{'name': 'TimelinePageComponent', 'selector': 'app-timeline-page'},{'name': 'TimeSpendingsComponent', 'selector': 'app-time-spendings'},{'name': 'TmpArtaccountComponent', 'selector': 'app-tmp_art_account'},{'name': 'TmpItemBudgetComponent', 'selector': 'app-tmp_item_budget'},{'name': 'TodaysCourseComponent', 'selector': 'app-todays-course'},{'name': 'ToDoListComponent', 'selector': 'app-to-do-list'},{'name': 'ToDoListComponent', 'selector': 'app-to-do-list:not(pp)'},{'name': 'ToDoListComponent', 'selector': 'app-to-do-list:not(p)'},{'name': 'ToDoListComponent', 'selector': 'app-to-do-list:not(p)'},{'name': 'ToDoListComponent', 'selector': 'app-to-do-list'},{'name': 'ToDoListComponent', 'selector': 'app-to-do-list'},{'name': 'ToolbarComponent', 'selector': 'app-toolbar'},{'name': 'TooltipComponent', 'selector': 'app-tooltip'},{'name': 'TopCustomersComponent', 'selector': 'app-top-customers'},{'name': 'TopCustomersComponent', 'selector': 'app-top-customers:not(p)'},{'name': 'TopInstructorsComponent', 'selector': 'app-top-instructors'},{'name': 'TopInstructorsComponent', 'selector': 'app-top-instructors:not(p)'},{'name': 'TopRatedCoursesComponent', 'selector': 'app-top-rated-courses'},{'name': 'TopRatedCoursesComponent', 'selector': 'app-top-rated-courses:not(p)'},{'name': 'TopSalesLocationsComponent', 'selector': 'app-top-sales-locations'},{'name': 'TopSellersComponent', 'selector': 'app-top-sellers'},{'name': 'TopSellersComponent', 'selector': 'app-top-sellers:not(p)'},{'name': 'TopSellingProductsComponent', 'selector': 'app-top-selling-products'},{'name': 'TopSellingProductsComponent', 'selector': 'app-top-selling-products:not(p)'},{'name': 'TotalCoursesSalesComponent', 'selector': 'app-total-courses-sales'},{'name': 'TotalCustomersComponent', 'selector': 'app-total-customers'},{'name': 'TotalEarningsComponent', 'selector': 'app-total-earnings'},{'name': 'TotalInstructorsComponent', 'selector': 'app-total-instructors'},{'name': 'TotalLeadsComponent', 'selector': 'app-total-leads'},{'name': 'TotalMembersComponent', 'selector': 'app-total-members'},{'name': 'TotalOrdersComponent', 'selector': 'app-total-orders'},{'name': 'TotalOrdersComponent', 'selector': 'app-total-orders'},{'name': 'TotalOrdersComponent', 'selector': 'app-total-orders'},{'name': 'TotalProjectsComponent', 'selector': 'app-total-projects'},{'name': 'TotalProjectsComponent', 'selector': 'app-total-projects'},{'name': 'TotalRefundsComponent', 'selector': 'app-total-refunds'},{'name': 'TotalRevenueComponent', 'selector': 'app-total-revenue'},{'name': 'TotalRevenueComponent', 'selector': 'app-total-revenue'},{'name': 'TotalSalesComponent', 'selector': 'app-total-sales'},{'name': 'TransactionsHistoryComponent', 'selector': 'app-transactions-history'},{'name': 'TransactionsHistoryComponent', 'selector': 'app-transactions-history:not(p)'},{'name': 'TreeComponent', 'selector': 'app-tree'},{'name': 'TwaShowHideDelayComponent', 'selector': 'app-twa-show-hide-delay'},{'name': 'TwDynamicDataComponent', 'selector': 'app-tw-dynamic-data'},{'name': 'TwExpandableRowsComponent', 'selector': 'app-tw-expandable-rows'},{'name': 'TwFlatNodesComponent', 'selector': 'app-tw-flat-nodes'},{'name': 'TwMaterialDesignRipplesComponent', 'selector': 'app-tw-material-design-ripples'},{'name': 'TwNestedNodesComponent', 'selector': 'app-tw-nested-nodes'},{'name': 'TwPartiallyLoadedDataComponent', 'selector': 'app-tw-partially-loaded-data'},{'name': 'TwReOrderableColumnsComponent', 'selector': 'app-tw-re-orderable-columns'},{'name': 'TypographyComponent', 'selector': 'app-typography'},{'name': 'UiElementsComponent', 'selector': 'app-ui-elements'},{'name': 'UploadPlanDialogComponent', 'selector': 'app-upload-plan-dialog'},{'name': 'UserProfileComponent', 'selector': 'app-user-profile'},{'name': 'UsersComponent', 'selector': 'app-users'},{'name': 'UsersListComponent', 'selector': 'app-users-list'},{'name': 'UsersPageComponent', 'selector': 'app-users-page'},{'name': 'UtilitiesComponent', 'selector': 'app-utilities'},{'name': 'UtwaCustomLabelTemplateComponent', 'selector': 'app-utwa-custom-label-template'},{'name': 'VacationAssociatesComponent', 'selector': 'app-vaction-associates'},{'name': 'VacationEditDialogComponent', 'selector': 'app-vacation-edit-dialog'},{'name': 'VacationReportComponent', 'selector': 'app-vacation-report'},{'name': 'VacationReportPayComponent', 'selector': 'app-vacation-report-pay'},{'name': 'VacationRequestComponent', 'selector': 'app-vacation-request'},{'name': 'VacationRequestDialogComponent', 'selector': 'app-vacation-request-dialog'},{'name': 'VacationSupervisorComponent', 'selector': 'app-vaction-supervisor'},{'name': 'VerticalComponent', 'selector': 'app-vertical'},{'name': 'VideoCoursesComponent', 'selector': 'app-video-courses'},{'name': 'VideosComponent', 'selector': 'app-videos'},{'name': 'WelcomeComponent', 'selector': 'app-welcome:not(p)'},{'name': 'WelcomeComponent', 'selector': 'app-welcome'},{'name': 'WelcomeComponent', 'selector': 'app-welcome'},{'name': 'WidgetsComponent', 'selector': 'app-widgets'},{'name': 'WizardComponent', 'selector': 'app-wizard'},{'name': 'WorkCardComponent', 'selector': 'app-work-card'},{'name': 'WorkingScheduleComponent', 'selector': 'app-working-schedule:not(p)'},{'name': 'WorkingScheduleComponent', 'selector': 'app-working-schedule'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'PurchaseRequisitionComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'PurchaseRequisitionComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

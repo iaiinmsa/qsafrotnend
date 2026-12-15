@@ -21,6 +21,11 @@ export class WorkCardService {
   });
 }
 
+getCarnetsLote(codigos: (string | number)[]): Observable<Blob> {
+  return this.http.post(`${this.baseUrl}/report/carnets/lote`, { codigos }, { responseType: 'blob' });
+}
+
+
 
   getEmployeeRecords(codigo: string): Observable<any> {
     return this.http.get(`${this.baseUrl}/employee-records/employee/${codigo}`);

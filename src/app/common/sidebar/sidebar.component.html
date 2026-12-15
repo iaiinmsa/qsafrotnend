@@ -312,6 +312,22 @@
                                     pasivo de vacaciones
                                 </a>
                                 </li>
+                                <li class="sidemenu-item">
+  <a
+    routerLink="/gth/clockinsreport"
+    routerLinkActive="active"
+    [routerLinkActiveOptions]="{ exact: true }"
+    class="sidemenu-link"
+    *ngIf="hasRole('talentohumano')"
+  >
+    <i class="material-symbols-outlined">
+      fingerprint
+    </i>
+    Marcaciones
+  </a>
+</li>
+                         
+
 
                         </ul>
                     </mat-expansion-panel>

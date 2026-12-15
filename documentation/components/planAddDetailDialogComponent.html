@@ -1,0 +1,2754 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>daxa documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">daxa documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  planAddDetailDialogComponent</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/qsamax/planos-op/plan-adddetaildialog.component..ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-plan-adddetaildialog</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+</div>
+                        <div>    <code>MatSelectModule</code>
+</div>
+                        <div>    <code>MatOptionModule</code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/forms/ReactiveFormsModule" target="_blank" >ReactiveFormsModule</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+</div>
+                        <div>    <code>MatFormFieldModule</code>
+</div>
+                        <div>    <code>MatInputModule</code>
+</div>
+                        <div>    <code>MatDialogModule</code>
+</div>
+                        <div>    <code>MatButtonModule</code>
+</div>
+                        <div>    <code>MatIconModule</code>
+</div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./plan-adddetaildialog.component.scss</code></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./plan-adddetaildialog.component.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No results matching.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                                </li>
+                                <li>
+                                        <code>MatSelectModule</code>
+                                </li>
+                                <li>
+                                        <code>MatOptionModule</code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/forms/ReactiveFormsModule" target="_blank" >ReactiveFormsModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+                                </li>
+                                <li>
+                                        <code>MatFormFieldModule</code>
+                                </li>
+                                <li>
+                                        <code>MatInputModule</code>
+                                </li>
+                                <li>
+                                        <code>MatDialogModule</code>
+                                </li>
+                                <li>
+                                        <code>MatButtonModule</code>
+                                </li>
+                                <li>
+                                        <code>MatIconModule</code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#allops" >allops</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#currentUserEmail" >currentUserEmail</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier"></span>
+                                    <span class="modifier">Public</span>
+                                <a href="#data" >data</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#filteredWorkOrdersd$" >filteredWorkOrdersd$</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#form" >form</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#ops$" >ops$</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#planTypes" >planTypes</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#selectedFile" >selectedFile</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#selectedFiles" >selectedFiles</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#uploadedFiles" >uploadedFiles</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#workOrderSearchTerm" >workOrderSearchTerm</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#cancel" >cancel</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#clearSelectedFiles" >clearSelectedFiles</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#loadPlanTypes" >loadPlanTypes</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#loadworkorder" >loadworkorder</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#onDragLeave" >onDragLeave</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#onDragOver" >onDragOver</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#onDrop" >onDrop</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#onDropb" >onDropb</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#onFileSelected" >onFileSelected</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#onFilesSelected" >onFilesSelected</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#onFilesSelectedb" >onFilesSelectedb</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#onWorkOrderSearchChange" >onWorkOrderSearchChange</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#onWorkOrderSelected" >onWorkOrderSelected</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#removeSelectedFile" >removeSelectedFile</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#removeUploadedFile" >removeUploadedFile</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#submit" >submit</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#uploadFiles" >uploadFiles</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#uploadFilesa" >uploadFilesa</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#uploadSingleFile" >uploadSingleFile</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(fb: <a href="https://angular.dev/api/forms/FormBuilder" target="_blank">FormBuilder</a>, dialogRef: MatDialogRef<planAddDetailDialogComponent>, data: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, http: <a href="https://angular.dev/api/common/http/HttpClient" target="_blank">HttpClient</a>, storageService: <a href="../injectables/StorageService.html" target="_self">StorageService</a>, cdr: <a href="https://angular.dev/api/core/ChangeDetectorRef" target="_blank">ChangeDetectorRef</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="49" class="link-to-prism">src/app/qsamax/planos-op/plan-adddetaildialog.component..ts:49</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>fb</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.dev/api/forms/FormBuilder" target="_blank" >FormBuilder</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>dialogRef</td>
+                                                  
+                                                        <td>
+                                                                    <code>MatDialogRef&lt;planAddDetailDialogComponent&gt;</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>data</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>http</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.dev/api/common/http/HttpClient" target="_blank" >HttpClient</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>storageService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/StorageService.html" target="_self" >StorageService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>cdr</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.dev/api/core/ChangeDetectorRef" target="_blank" >ChangeDetectorRef</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cancel"></a>
+                    <span class="name">
+                        <span ><b>cancel</b></span>
+                        <a href="#cancel"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>cancel()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="182"
+                                    class="link-to-prism">src/app/qsamax/planos-op/plan-adddetaildialog.component..ts:182</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="clearSelectedFiles"></a>
+                    <span class="name">
+                        <span ><b>clearSelectedFiles</b></span>
+                        <a href="#clearSelectedFiles"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>clearSelectedFiles()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="295"
+                                    class="link-to-prism">src/app/qsamax/planos-op/plan-adddetaildialog.component..ts:295</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadPlanTypes"></a>
+                    <span class="name">
+                        <span ><b>loadPlanTypes</b></span>
+                        <a href="#loadPlanTypes"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>loadPlanTypes()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="84"
+                                    class="link-to-prism">src/app/qsamax/planos-op/plan-adddetaildialog.component..ts:84</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadworkorder"></a>
+                    <span class="name">
+                        <span ><b>loadworkorder</b></span>
+                        <a href="#loadworkorder"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>loadworkorder()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="101"
+                                    class="link-to-prism">src/app/qsamax/planos-op/plan-adddetaildialog.component..ts:101</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="70"
+                                    class="link-to-prism">src/app/qsamax/planos-op/plan-adddetaildialog.component..ts:70</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onDragLeave"></a>
+                    <span class="name">
+                        <span ><b>onDragLeave</b></span>
+                        <a href="#onDragLeave"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onDragLeave(event: DragEvent)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="226"
+                                    class="link-to-prism">src/app/qsamax/planos-op/plan-adddetaildialog.component..ts:226</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                        <code>DragEvent</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onDragOver"></a>
+                    <span class="name">
+                        <span ><b>onDragOver</b></span>
+                        <a href="#onDragOver"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onDragOver(event: DragEvent)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="219"
+                                    class="link-to-prism">src/app/qsamax/planos-op/plan-adddetaildialog.component..ts:219</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                        <code>DragEvent</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onDrop"></a>
+                    <span class="name">
+                        <span ><b>onDrop</b></span>
+                        <a href="#onDrop"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onDrop(event: DragEvent)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="233"
+                                    class="link-to-prism">src/app/qsamax/planos-op/plan-adddetaildialog.component..ts:233</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                        <code>DragEvent</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onDropb"></a>
+                    <span class="name">
+                        <span ><b>onDropb</b></span>
+                        <a href="#onDropb"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onDropb(event: DragEvent)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="250"
+                                    class="link-to-prism">src/app/qsamax/planos-op/plan-adddetaildialog.component..ts:250</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                        <code>DragEvent</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onFileSelected"></a>
+                    <span class="name">
+                        <span ><b>onFileSelected</b></span>
+                        <a href="#onFileSelected"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onFileSelected(event: <a href="https://angular.dev/api/router/Event" target="_blank">Event</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="127"
+                                    class="link-to-prism">src/app/qsamax/planos-op/plan-adddetaildialog.component..ts:127</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="https://angular.dev/api/router/Event" target="_blank" >Event</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onFilesSelected"></a>
+                    <span class="name">
+                        <span ><b>onFilesSelected</b></span>
+                        <a href="#onFilesSelected"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onFilesSelected(event: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="138"
+                                    class="link-to-prism">src/app/qsamax/planos-op/plan-adddetaildialog.component..ts:138</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onFilesSelectedb"></a>
+                    <span class="name">
+                        <span ><b>onFilesSelectedb</b></span>
+                        <a href="#onFilesSelectedb"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onFilesSelectedb(event: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="272"
+                                    class="link-to-prism">src/app/qsamax/planos-op/plan-adddetaildialog.component..ts:272</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onWorkOrderSearchChange"></a>
+                    <span class="name">
+                        <span ><b>onWorkOrderSearchChange</b></span>
+                        <a href="#onWorkOrderSearchChange"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onWorkOrderSearchChange(event: <a href="https://angular.dev/api/router/Event" target="_blank">Event</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="188"
+                                    class="link-to-prism">src/app/qsamax/planos-op/plan-adddetaildialog.component..ts:188</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="https://angular.dev/api/router/Event" target="_blank" >Event</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onWorkOrderSelected"></a>
+                    <span class="name">
+                        <span ><b>onWorkOrderSelected</b></span>
+                        <a href="#onWorkOrderSelected"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onWorkOrderSelected(event: MatSelectChange)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="197"
+                                    class="link-to-prism">src/app/qsamax/planos-op/plan-adddetaildialog.component..ts:197</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                        <code>MatSelectChange</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="removeSelectedFile"></a>
+                    <span class="name">
+                        <span ><b>removeSelectedFile</b></span>
+                        <a href="#removeSelectedFile"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>removeSelectedFile(index: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="283"
+                                    class="link-to-prism">src/app/qsamax/planos-op/plan-adddetaildialog.component..ts:283</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>index</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="removeUploadedFile"></a>
+                    <span class="name">
+                        <span ><b>removeUploadedFile</b></span>
+                        <a href="#removeUploadedFile"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>removeUploadedFile(index: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="325"
+                                    class="link-to-prism">src/app/qsamax/planos-op/plan-adddetaildialog.component..ts:325</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>index</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="submit"></a>
+                    <span class="name">
+                        <span ><b>submit</b></span>
+                        <a href="#submit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>submit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="159"
+                                    class="link-to-prism">src/app/qsamax/planos-op/plan-adddetaildialog.component..ts:159</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="uploadFiles"></a>
+                    <span class="name">
+                        <span ><b>uploadFiles</b></span>
+                        <a href="#uploadFiles"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>uploadFiles(event: <a href="https://angular.dev/api/router/Event" target="_blank">Event</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="300"
+                                    class="link-to-prism">src/app/qsamax/planos-op/plan-adddetaildialog.component..ts:300</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="https://angular.dev/api/router/Event" target="_blank" >Event</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="uploadFilesa"></a>
+                    <span class="name">
+                        <span ><b>uploadFilesa</b></span>
+                        <a href="#uploadFilesa"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>uploadFilesa()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="310"
+                                    class="link-to-prism">src/app/qsamax/planos-op/plan-adddetaildialog.component..ts:310</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="uploadSingleFile"></a>
+                    <span class="name">
+                        <span ><b>uploadSingleFile</b></span>
+                        <a href="#uploadSingleFile"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>uploadSingleFile(file: File)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="290"
+                                    class="link-to-prism">src/app/qsamax/planos-op/plan-adddetaildialog.component..ts:290</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>file</td>
+                                            <td>
+                                                        <code>File</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="allops"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>allops</b></span>
+                        <a href="#allops"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/WorkOrder.html" target="_self" >WorkOrder[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="48" class="link-to-prism">src/app/qsamax/planos-op/plan-adddetaildialog.component..ts:48</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="currentUserEmail"></a>
+                    <span class="name">
+                        <span ><b>currentUserEmail</b></span>
+                        <a href="#currentUserEmail"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string | null</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="49" class="link-to-prism">src/app/qsamax/planos-op/plan-adddetaildialog.component..ts:49</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="data"></a>
+                    <span class="name">
+                            <span class="modifier"></span>
+                            <span class="modifier">Public</span>
+                        <span ><b>data</b></span>
+                        <a href="#data"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <b>Decorators : </b>
+                        <br />
+                        <code>
+                            @Inject(MAT_DIALOG_DATA)<br />
+                        </code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="55" class="link-to-prism">src/app/qsamax/planos-op/plan-adddetaildialog.component..ts:55</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="filteredWorkOrdersd$"></a>
+                    <span class="name">
+                        <span ><b>filteredWorkOrdersd$</b></span>
+                        <a href="#filteredWorkOrdersd$"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/WorkOrder.html" target="_self" >Observable&lt;WorkOrder[]&gt;</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="46" class="link-to-prism">src/app/qsamax/planos-op/plan-adddetaildialog.component..ts:46</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="form"></a>
+                    <span class="name">
+                        <span ><b>form</b></span>
+                        <a href="#form"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://angular.dev/api/forms/FormGroup" target="_blank" >FormGroup</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="41" class="link-to-prism">src/app/qsamax/planos-op/plan-adddetaildialog.component..ts:41</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ops$"></a>
+                    <span class="name">
+                        <span ><b>ops$</b></span>
+                        <a href="#ops$"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/WorkOrder.html" target="_self" >Observable&lt;WorkOrder[]&gt;</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>of([])</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="47" class="link-to-prism">src/app/qsamax/planos-op/plan-adddetaildialog.component..ts:47</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="planTypes"></a>
+                    <span class="name">
+                        <span ><b>planTypes</b></span>
+                        <a href="#planTypes"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="43" class="link-to-prism">src/app/qsamax/planos-op/plan-adddetaildialog.component..ts:43</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectedFile"></a>
+                    <span class="name">
+                        <span ><b>selectedFile</b></span>
+                        <a href="#selectedFile"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>File | null</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="42" class="link-to-prism">src/app/qsamax/planos-op/plan-adddetaildialog.component..ts:42</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectedFiles"></a>
+                    <span class="name">
+                        <span ><b>selectedFiles</b></span>
+                        <a href="#selectedFiles"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>File[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="214" class="link-to-prism">src/app/qsamax/planos-op/plan-adddetaildialog.component..ts:214</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="uploadedFiles"></a>
+                    <span class="name">
+                        <span ><b>uploadedFiles</b></span>
+                        <a href="#uploadedFiles"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="215" class="link-to-prism">src/app/qsamax/planos-op/plan-adddetaildialog.component..ts:215</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="workOrderSearchTerm"></a>
+                    <span class="name">
+                        <span ><b>workOrderSearchTerm</b></span>
+                        <a href="#workOrderSearchTerm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new Subject&lt;string&gt;()</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="44" class="link-to-prism">src/app/qsamax/planos-op/plan-adddetaildialog.component..ts:44</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { ChangeDetectorRef, Component, Inject } from &#x27;@angular/core&#x27;;
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from &#x27;@angular/forms&#x27;;
+
+import { MatInputModule } from &#x27;@angular/material/input&#x27;;
+import { MatDialogModule, MatDialogRef, MAT_DIALOG_DATA } from &#x27;@angular/material/dialog&#x27;;
+import { MatButtonModule } from &#x27;@angular/material/button&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import { MatFormFieldModule } from &#x27;@angular/material/form-field&#x27;;
+import { HttpClient } from &#x27;@angular/common/http&#x27;;
+import { environment } from &#x27;../../../environments/environment&#x27;;
+import { MatSelectChange, MatSelectModule } from &#x27;@angular/material/select&#x27;;
+import { MatOptionModule } from &#x27;@angular/material/core&#x27;; // Opcional, pero recomendable
+import { catchError, debounceTime, distinctUntilChanged, forkJoin, map, Observable, of, startWith, Subject, switchMap } from &#x27;rxjs&#x27;;
+import { WorkOrder } from &#x27;../../models/Product.model&#x27;;
+import { MatIconModule } from &#x27;@angular/material/icon&#x27;;
+import { StorageService } from &#x27;../../authentication/storage.service&#x27;;
+
+
+@Component({
+  selector: &#x27;app-plan-adddetaildialog&#x27;,
+   standalone: true,
+  imports: [
+    CommonModule,
+    MatSelectModule,
+    MatOptionModule,
+    ReactiveFormsModule,
+    FormsModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatDialogModule,
+    
+    MatButtonModule,
+    MatIconModule 
+  ],
+  templateUrl: &#x27;./plan-adddetaildialog.component.html&#x27;,
+    styleUrls: [&#x27;./plan-adddetaildialog.component.scss&#x27;]
+})
+export class planAddDetailDialogComponent {
+  form: FormGroup;
+  selectedFile: File | null &#x3D; null;
+  planTypes: any[] &#x3D; [];
+ workOrderSearchTerm &#x3D; new Subject&lt;string&gt;();
+  
+ filteredWorkOrdersd$!: Observable&lt;WorkOrder[]&gt;;
+ ops$: Observable&lt;WorkOrder[]&gt; &#x3D; of([]);
+   private allops: WorkOrder[] &#x3D; [];
+   currentUserEmail: string | null &#x3D; null; 
+ 
+
+  constructor(
+    private fb: FormBuilder,
+    private dialogRef: MatDialogRef&lt;planAddDetailDialogComponent&gt;,
+    @Inject(MAT_DIALOG_DATA) public data: any,
+    private http: HttpClient,
+     private storageService: StorageService ,
+       private cdr: ChangeDetectorRef
+  ) {
+
+    this.form &#x3D; this.fb.group({
+     
+      plan_type: [&#x27;&#x27;, Validators.required],
+      plan_review: [&#x27;&#x27;, Validators.required],
+      file: [null, Validators.required],
+    });
+  }
+
+
+  ngOnInit(): void {
+  
+    this.currentUserEmail &#x3D; this.storageService.getCurrentUserEmail()
+
+      this.form.patchValue({
+    user_name: this.currentUserEmail
+  });
+   
+  this.loadPlanTypes();
+  this.workOrderSearchTerm.next(&#x27;&#x27;);
+  this.loadworkorder();
+}
+
+
+  loadPlanTypes(): void {
+  this.http.get&lt;any[]&gt;(&#x60;${environment.apiUrlqsa}/plan-type&#x60;).subscribe({
+    next: (data) &#x3D;&gt; {
+      this.planTypes &#x3D; data;
+    },
+    error: (err) &#x3D;&gt; {
+      console.error(&#x27;Error cargando tipos de plano:&#x27;, err);
+    }
+  });
+
+
+
+     
+
+   
+}
+
+    loadworkorder(): void {
+  
+      this.http.get&lt;WorkOrder[]&gt;(&#x60;${environment.apiUrlqsa}/workordershow&#x60;).pipe(
+    catchError(() &#x3D;&gt; of([]))
+  ).subscribe(products &#x3D;&gt; {
+    this.allops &#x3D; products;
+    console.log(&#x27;allops&#x27;, this.allops);
+
+    this.filteredWorkOrdersd$ &#x3D; this.workOrderSearchTerm.pipe(
+      startWith(&#x27;&#x27;), // muestra todo al inicio
+      debounceTime(300),
+      distinctUntilChanged(),
+      map(term &#x3D;&gt; term.trim().toLowerCase()),
+      map(searchTerm &#x3D;&gt; {
+        return this.allops.filter(product &#x3D;&gt;
+          (product.op?.toLowerCase() || &#x27;&#x27;).includes(searchTerm) ||
+          (product.descripcion?.toLowerCase() || &#x27;&#x27;).includes(searchTerm)
+        );
+      })
+    );
+  });
+
+ }
+
+
+
+  onFileSelected(event: Event) {
+    const input &#x3D; event.target as HTMLInputElement;
+    if (input.files?.length) {
+      this.selectedFile &#x3D; input.files[0];
+      this.form.patchValue({ file: this.selectedFile });
+    }
+
+    
+  }
+
+
+  onFilesSelected(event: any) {
+  if (event.target &amp;&amp; event.target.files) {
+    const newFiles &#x3D; Array.from(event.target.files) as File[];
+    this.selectedFiles &#x3D; [...this.selectedFiles, ...newFiles];
+
+    console.log(&#x27;Archivos seleccionados:&#x27;, this.selectedFiles);
+
+    // ✅ Si quieres que el primer archivo se use como &quot;archivo principal&quot; en el formulario:
+    if (this.selectedFiles.length) {
+      this.selectedFile &#x3D; this.selectedFiles[0];
+      this.form.patchValue({ file: this.selectedFile });
+        this.selectedFile &#x3D; this.selectedFiles[0];
+  this.form.get(&#x27;file&#x27;)?.setValue(this.selectedFile);
+  this.form.get(&#x27;file&#x27;)?.markAsTouched();
+  this.form.get(&#x27;file&#x27;)?.updateValueAndValidity();
+    }
+  }
+}
+
+
+
+  submit() {
+    if (this.form.invalid || !this.selectedFile) return;
+
+    const formData &#x3D; new FormData();
+    formData.append(&#x27;file&#x27;, this.selectedFile);
+    formData.append(&#x27;plan_type&#x27;, this.form.value.plan_type);
+    formData.append(&#x27;plan_review&#x27;, this.form.value.plan_review);
+    formData.append(&#x27;uploaded_by&#x27;, this.currentUserEmail || &#x27;anon&#x27;);
+
+    const url &#x3D; &#x60;${environment.apiUrlqsa}/subir-detalle/${this.data.planId}&#x60;;
+    this.http.post(url, formData).subscribe({
+      next: (res) &#x3D;&gt; {
+        this.dialogRef.close(true);
+      },
+      error: (err) &#x3D;&gt; {
+        console.error(&#x27;Error al subir detalle:&#x27;, err);
+        alert(&#x27;Error al subir el detalle del plano.&#x27;);
+      }
+    });
+  }
+
+
+
+  cancel() {
+    this.dialogRef.close(null);
+  }
+
+
+
+      onWorkOrderSearchChange(event: Event): void {
+    const input &#x3D; event.target as HTMLInputElement;
+    
+    this.workOrderSearchTerm.next(input.value); // 🔥 Esto emite al observable
+  }
+
+
+
+
+onWorkOrderSelected(event: MatSelectChange): void {
+  
+  const selectedOp &#x3D; event.value;
+  const selected &#x3D; this.allops.find(op &#x3D;&gt; op.op &#x3D;&#x3D;&#x3D; selectedOp);
+  
+  if (selected) {
+    this.form.patchValue({ project_name: selected.descripcion || &#x27;&#x27; });
+    this.form.get(&#x27;project_name&#x27;)?.setValue(selected.descripcion || &#x27;&#x27;);
+     console.log(&#x27;Seteando descripción:&#x27;, selected.descripcion);
+     this.cdr.detectChanges(); 
+  }
+  console.log(&#x27;Orden de producción seleccionada:&#x27;, this.form);
+
+  
+}
+
+
+  selectedFiles: File[] &#x3D; [];
+  uploadedFiles: any[] &#x3D; [];
+
+
+// Métodos para drag &amp; drop
+onDragOver(event: DragEvent) {
+  event.preventDefault();
+  event.stopPropagation();
+  const dropArea &#x3D; event.currentTarget as HTMLElement;
+  dropArea.classList.add(&#x27;dragover&#x27;);
+}
+
+onDragLeave(event: DragEvent) {
+  event.preventDefault();
+  event.stopPropagation();
+  const dropArea &#x3D; event.currentTarget as HTMLElement;
+  dropArea.classList.remove(&#x27;dragover&#x27;);
+}
+
+onDrop(event: DragEvent) {
+  event.preventDefault();
+  event.stopPropagation();
+  
+  const dropArea &#x3D; event.currentTarget as HTMLElement;
+  dropArea.classList.remove(&#x27;dragover&#x27;);
+
+  if (event.dataTransfer &amp;&amp; event.dataTransfer.files.length &gt; 0) {
+    const fakeEvent &#x3D; {
+      target: { files: event.dataTransfer.files }
+    };
+    this.onFilesSelected(fakeEvent);
+  }
+}
+
+
+
+onDropb(event: DragEvent) {
+  event.preventDefault();
+  event.stopPropagation();
+  
+  const dropArea &#x3D; event.currentTarget as HTMLElement;
+  dropArea.classList.remove(&#x27;dragover&#x27;);
+  
+  if (event.dataTransfer &amp;&amp; event.dataTransfer.files.length &gt; 0) {
+    this.selectedFiles &#x3D; Array.from(event.dataTransfer.files);
+    console.log(&#x27;Archivos seleccionados por drag &amp; drop:&#x27;, this.selectedFiles);
+    
+    // Opcional: disparar el evento change del input file para mantener consistencia
+    const changeEvent &#x3D; {
+      target: {
+        files: event.dataTransfer.files
+      }
+    };
+    this.onFilesSelected(changeEvent);
+  }
+}
+
+
+onFilesSelectedb(event: any) {
+  if (event.target &amp;&amp; event.target.files) {
+    // Añade nuevos archivos a los ya seleccionados (en lugar de reemplazarlos)
+    const newFiles &#x3D; Array.from(event.target.files) as File[];
+    this.selectedFiles &#x3D; [...this.selectedFiles, ...newFiles];
+    console.log(&#x27;Archivos seleccionados:&#x27;, this.selectedFiles);
+  }
+}
+
+
+// Eliminar un archivo seleccionado según su índice
+removeSelectedFile(index: number) {
+  this.selectedFiles.splice(index, 1);
+}
+
+
+
+// 1. En uploadSingleFile
+uploadSingleFile(file: File) {
+ 
+}
+
+
+clearSelectedFiles() {
+  this.selectedFiles &#x3D; [];
+}
+
+
+  uploadFiles(event: Event) {
+    const input &#x3D; event.target as HTMLInputElement;
+    if (input.files?.length) {
+      this.selectedFile &#x3D; input.files[0];
+      this.form.patchValue({ file: this.selectedFile });
+    }
+  }
+
+
+// 2. En uploadFiles
+uploadFilesa() {
+  if (!this.selectedFiles.length) return;
+  
+  const uploadObservables &#x3D; this.selectedFiles.map(file &#x3D;&gt; {
+    const formData &#x3D; new FormData();
+    formData.append(&#x27;file&#x27;, file);
+    return this.http.post(&#x60;${environment.apiUrlqsa}/attachments/upload&#x60;, formData);
+  });
+  
+ 
+      
+}
+
+
+// Opcional: eliminar un archivo ya subido
+removeUploadedFile(index: number) {
+  // Si necesitas también eliminarlo del backend:
+  // const fileToDelete &#x3D; this.uploadedFiles[index];
+  // this.http.delete(&#x60;${environment.apiUrlqsa}/attachments/${fileToDelete.id}&#x60;).subscribe(...);
+  
+  this.uploadedFiles.splice(index, 1);
+}
+
+
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;h2 mat-dialog-title&gt;Subir Planos a las OP&lt;/h2&gt;
+&lt;mat-dialog-content [formGroup]&#x3D;&quot;form&quot;&gt;
+  &lt;mat-form-field&gt;
+    &lt;input matInput placeholder&#x3D;&quot;Usuario&quot; formControlName&#x3D;&quot;user_name&quot; readonly /&gt;
+  &lt;/mat-form-field&gt;
+ 
+
+  &lt;mat-form-field appearance&#x3D;&quot;fill&quot;&gt;
+  &lt;mat-label&gt;Tipo de Plano&lt;/mat-label&gt;
+  &lt;mat-select formControlName&#x3D;&quot;plan_type&quot;&gt;
+    &lt;mat-option *ngFor&#x3D;&quot;let tipo of planTypes&quot; [value]&#x3D;&quot;tipo.idplanttype&quot;&gt;
+      {{ tipo.name }}
+    &lt;/mat-option&gt;
+  &lt;/mat-select&gt;
+&lt;/mat-form-field&gt;
+
+
+   &lt;!-- Área de drag &amp; drop estilizada --&gt;
+   &lt;div class&#x3D;&quot;file-drop-area&quot; 
+   (dragover)&#x3D;&quot;onDragOver($event)&quot; 
+   (dragleave)&#x3D;&quot;onDragLeave($event)&quot; 
+   (drop)&#x3D;&quot;onDrop($event)&quot;&gt;
+
+&lt;div class&#x3D;&quot;file-drop-icon&quot;&gt;
+  &lt;mat-icon&gt;cloud_upload&lt;/mat-icon&gt;
+&lt;/div&gt;
+
+&lt;div class&#x3D;&quot;file-drop-message&quot;&gt;
+  Arrastra archivos aquí o
+  &lt;span class&#x3D;&quot;file-select-button&quot;&gt;selecciona archivos&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;!-- Input real (oculto visualmente pero funcional) --&gt;
+&lt;input
+  #fileInput
+  type&#x3D;&quot;file&quot;
+  class&#x3D;&quot;file-input-hidden&quot;
+  (change)&#x3D;&quot;onFilesSelected($event)&quot;
+  multiple
+/&gt;
+
+&lt;!-- Lista de archivos seleccionados pero aún no subidos --&gt;
+&lt;div *ngIf&#x3D;&quot;selectedFiles?.length&quot; class&#x3D;&quot;selected-files-section&quot;&gt;
+  &lt;h3&gt;Archivos seleccionados&lt;/h3&gt;
+  &lt;div *ngFor&#x3D;&quot;let file of selectedFiles; let i &#x3D; index&quot; class&#x3D;&quot;file-item&quot;&gt;
+    &lt;mat-icon&gt;insert_drive_file&lt;/mat-icon&gt;
+    &lt;span&gt;{{ file.name }}&lt;/span&gt;
+    &lt;button mat-icon-button (click)&#x3D;&quot;removeSelectedFile(i)&quot; title&#x3D;&quot;Eliminar&quot;&gt;
+      &lt;mat-icon&gt;delete&lt;/mat-icon&gt;
+    &lt;/button&gt;
+    &lt;button mat-icon-button (click)&#x3D;&quot;uploadSingleFile(file)&quot; title&#x3D;&quot;Subir este archivo&quot;&gt;
+      &lt;mat-icon&gt;upload&lt;/mat-icon&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class&#x3D;&quot;file-actions&quot;&gt;
+    &lt;button mat-button color&#x3D;&quot;warn&quot; (click)&#x3D;&quot;clearSelectedFiles()&quot;&gt;Limpiar selección&lt;/button&gt;
+    &lt;button mat-raised-button color&#x3D;&quot;primary&quot; (click)&#x3D;&quot;uploadFiles($event)&quot;&gt;
+      Subir todos los archivos
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+
+&lt;!-- Lista de archivos ya subidos --&gt;
+&lt;div *ngIf&#x3D;&quot;uploadedFiles?.length&quot; class&#x3D;&quot;uploaded-files-section&quot;&gt;
+  &lt;h3&gt;Archivos subidos&lt;/h3&gt;
+  &lt;div *ngFor&#x3D;&quot;let file of uploadedFiles; let i &#x3D; index&quot; class&#x3D;&quot;file-item&quot;&gt;
+    &lt;mat-icon&gt;check_circle&lt;/mat-icon&gt;
+    &lt;span&gt;{{ file.fileName }}&lt;/span&gt;
+    &lt;button mat-icon-button (click)&#x3D;&quot;removeUploadedFile(i)&quot; title&#x3D;&quot;Eliminar&quot;&gt;
+      &lt;mat-icon&gt;delete&lt;/mat-icon&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+ 
+&lt;/div&gt;
+
+
+
+
+  &lt;mat-form-field&gt;
+    &lt;input matInput placeholder&#x3D;&quot;Revisión&quot; formControlName&#x3D;&quot;plan_review&quot; /&gt;
+  &lt;/mat-form-field&gt;
+ 
+&lt;/mat-dialog-content&gt;
+&lt;mat-dialog-actions&gt;
+  &lt;button mat-button (click)&#x3D;&quot;cancel()&quot;&gt;Cancelar&lt;/button&gt;
+  &lt;button mat-button color&#x3D;&quot;primary&quot; (click)&#x3D;&quot;submit()&quot; [disabled]&#x3D;&quot;form.invalid&quot;&gt;Subir&lt;/button&gt;
+&lt;/mat-dialog-actions&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./plan-adddetaildialog.component.scss</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">.dialog-grid {
+    display: grid;
+    gap: 16px; // Espacio entre elementos
+  
+    // Por defecto, cada elemento ocupa una columna (ancho completo)
+    // Los elementos se ajustarán según minmax si hay espacio.
+    // Para forzar dos columnas para elementos específicos, los agruparemos
+    // o les daremos clases.
+    grid-template-columns: 1fr; // Por defecto una columna para el flujo normal
+  
+    @media (min-width: 600px) { // En pantallas más grandes, permite más columnas
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr; // Dos columnas iguales
+    gap: 16px;
+    grid-column: 1 / -1; // Asegura que esta fila ocupe todo el ancho del contenedor padre
+  }
+
+  .full-width {
+    grid-column: 1 / -1; /* Hace que el campo ocupe todo el ancho */
+  }
+  
+  // Estilo para el input de búsqueda encima del select si es necesario
+  .product-search-input {
+    margin-bottom: -1.25em; // Ajusta para que no se vea tan separado del select
+    padding: 0 10px;
+    width: calc(100% - 20px); // Ajusta el ancho
+  }
+  
+  mat-form-field {
+    width: 100%;
+  }
+
+  .file-drop-area {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 25px;
+    border: 2px dashed #ccc;
+    border-radius: 4px;
+    background-color: #f8f9fa;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    
+    &amp;:hover, &amp;.dragover {
+      background-color: #eef7ff;
+      border-color: #3f51b5;
+    }
+  }
+  
+  .file-drop-icon {
+    margin-bottom: 8px;
+    
+    mat-icon {
+      font-size: 36px;
+      width: 36px;
+      height: 36px;
+      color: #3f51b5;
+    }
+  }
+  
+  .file-drop-message {
+    color: #555;
+  }
+  
+  .file-select-button {
+    color: #3f51b5;
+    font-weight: 500;
+    text-decoration: underline;
+  }
+  
+  .file-input-hidden {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+  
+  .uploaded-files-list {
+    margin-top: 16px;
+  }
+  
+  .uploaded-file-item {
+    display: flex;
+    align-items: center;
+    padding: 8px;
+    margin-bottom: 4px;
+    background-color: #f0f0f0;
+    border-radius: 4px;
+    
+    mat-icon {
+      margin-right: 8px;
+      color: #3f51b5;
+    }
+  }
+
+
+  .selected-files-section, .uploaded-files-section {
+    margin-top: 16px;
+    padding: 12px;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    
+    h3 {
+      margin-top: 0;
+      font-size: 16px;
+      color: #555;
+    }
+  }
+  
+  .file-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f0;
+    
+    mat-icon {
+      margin-right: 8px;
+      color: #3f51b5;
+    }
+    
+    span {
+      flex-grow: 1;
+    }
+  }
+  
+  .file-actions {
+    margin-top: 12px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><h2 mat-dialog-title>Subir Planos a las OP</h2><mat-dialog-content [formGroup]="form">  <mat-form-field>    <input matInput placeholder="Usuario" formControlName="user_name" readonly />  </mat-form-field>   <mat-form-field appearance="fill">  <mat-label>Tipo de Plano</mat-label>  <mat-select formControlName="plan_type">    <mat-option *ngFor="let tipo of planTypes" [value]="tipo.idplanttype">      {{ tipo.name }}    </mat-option>  </mat-select></mat-form-field>   <!-- Área de drag & drop estilizada -->   <div class="file-drop-area"    (dragover)="onDragOver($event)"    (dragleave)="onDragLeave($event)"    (drop)="onDrop($event)"><div class="file-drop-icon">  <mat-icon>cloud_upload</mat-icon></div><div class="file-drop-message">  Arrastra archivos aquí o  <span class="file-select-button">selecciona archivos</span></div><!-- Input real (oculto visualmente pero funcional) --><input  #fileInput  type="file"  class="file-input-hidden"  (change)="onFilesSelected($event)"  multiple/><!-- Lista de archivos seleccionados pero aún no subidos --><div *ngIf="selectedFiles?.length" class="selected-files-section">  <h3>Archivos seleccionados</h3>  <div *ngFor="let file of selectedFiles; let i = index" class="file-item">    <mat-icon>insert_drive_file</mat-icon>    <span>{{ file.name }}</span>    <button mat-icon-button (click)="removeSelectedFile(i)" title="Eliminar">      <mat-icon>delete</mat-icon>    </button>    <button mat-icon-button (click)="uploadSingleFile(file)" title="Subir este archivo">      <mat-icon>upload</mat-icon>    </button>  </div>  <div class="file-actions">    <button mat-button color="warn" (click)="clearSelectedFiles()">Limpiar selección</button>    <button mat-raised-button color="primary" (click)="uploadFiles($event)">      Subir todos los archivos    </button>  </div></div><!-- Lista de archivos ya subidos --><div *ngIf="uploadedFiles?.length" class="uploaded-files-section">  <h3>Archivos subidos</h3>  <div *ngFor="let file of uploadedFiles; let i = index" class="file-item">    <mat-icon>check_circle</mat-icon>    <span>{{ file.fileName }}</span>    <button mat-icon-button (click)="removeUploadedFile(i)" title="Eliminar">      <mat-icon>delete</mat-icon>    </button>  </div></div> </div>  <mat-form-field>    <input matInput placeholder="Revisión" formControlName="plan_review" />  </mat-form-field> </mat-dialog-content><mat-dialog-actions>  <button mat-button (click)="cancel()">Cancelar</button>  <button mat-button color="primary" (click)="submit()" [disabled]="form.invalid">Subir</button></mat-dialog-actions></div>'
+    var COMPONENTS = [{'name': 'AboutComponent', 'selector': 'app-about'},{'name': 'AccordionComponent', 'selector': 'app-accordion'},{'name': 'AccordionExpandCollapseTogglesComponent', 'selector': 'app-accordion-expand-collapse-toggles'},{'name': 'AccountSettingsComponent', 'selector': 'app-account-settings'},{'name': 'AccruedVacationComponent', 'selector': 'app-accrued-vacation'},{'name': 'ActiveCoursesComponent', 'selector': 'app-active-courses'},{'name': 'ActiveLeadsComponent', 'selector': 'app-active-leads'},{'name': 'ActiveProjectComponent', 'selector': 'app-active-project'},{'name': 'ActiveProjectsComponent', 'selector': 'app-active-projects'},{'name': 'ActiveStudentsComponent', 'selector': 'app-active-students'},{'name': 'ActiveUsersComponent', 'selector': 'app-active-users'},{'name': 'ActivityComponent', 'selector': 'app-activity'},{'name': 'AddingRemovingDataWuaabDatasourceComponent', 'selector': 'app-adding-removing-data-wuaab-datasource'},{'name': 'AdditionalInformationComponent', 'selector': 'app-additional-information'},{'name': 'AddNonConformityProductDialogComponent', 'selector': 'app-add-non-conformity-product-dialog'},{'name': 'AddObjectiveDialogComponent', 'selector': 'app-add-objective-dialog'},{'name': 'AddObjectiveGoalDetailDialogComponent', 'selector': 'app-add-objective-goal-detail-dialog'},{'name': 'AddUserComponent', 'selector': 'app-add-user'},{'name': 'AdvanceAccordionComponent', 'selector': 'app-advance-accordion'},{'name': 'AdvanceComponent', 'selector': 'app-advance'},{'name': 'AdvancedElementsComponent', 'selector': 'app-advanced-elements'},{'name': 'AdvancedFormComponent', 'selector': 'app-advanced-form'},{'name': 'AdvanceExpansionComponent', 'selector': 'app-advance-expansion'},{'name': 'AgentInfoComponent', 'selector': 'app-agent-info'},{'name': 'AlertsComponent', 'selector': 'app-alerts'},{'name': 'AllCoursesComponent', 'selector': 'app-all-courses'},{'name': 'AllCoursesComponent', 'selector': 'app-all-courses:not(p)'},{'name': 'AllProjectsComponent', 'selector': 'app-all-projects'},{'name': 'AllProjectsComponent', 'selector': 'app-all-projects:not(pp)'},{'name': 'AllProjectsComponent', 'selector': 'app-all-projects:not(p)'},{'name': 'AllPruchaseRequisitionComponent', 'selector': 'app-all-pruchase-requisition'},{'name': 'ApexchartsComponent', 'selector': 'app-apexcharts'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'ApplicationsComponent', 'selector': 'app-applications'},{'name': 'AppsComponent', 'selector': 'app-apps'},{'name': 'ArDataWuaObservableBasedDatasourceComponent', 'selector': 'app-ar-data-wua-observable-based-datasource'},{'name': 'AreaChartsComponent', 'selector': 'app-area-charts'},{'name': 'AssetsComponent', 'selector': 'app-assets'},{'name': 'AuthenticationComponent', 'selector': 'app-authentication'},{'name': 'AutocompleteComponent', 'selector': 'app-autocomplete'},{'name': 'AutosizeSidenavComponent', 'selector': 'app-autosize-sidenav'},{'name': 'AvatarsComponent', 'selector': 'app-avatars'},{'name': 'AverageDailySalesComponent', 'selector': 'app-average-daily-sales'},{'name': 'AverageEnrollmentRateComponent', 'selector': 'app-average-enrollment-rate'},{'name': 'AveResolutionTimeComponent', 'selector': 'app-ave-resolution-time'},{'name': 'BadgesComponent', 'selector': 'app-badges'},{'name': 'BasicAccordionComponent', 'selector': 'app-basic-accordion'},{'name': 'BasicAreaChartComponent', 'selector': 'app-basic-area-chart'},{'name': 'BasicBoxplotChartComponent', 'selector': 'app-basic-boxplot-chart'},{'name': 'BasicBubbleChartComponent', 'selector': 'app-basic-bubble-chart'},{'name': 'BasicCandlestickChartComponent', 'selector': 'app-basic-candlestick-chart'},{'name': 'BasicColumnChartComponent', 'selector': 'app-basic-column-chart'},{'name': 'BasicComponent', 'selector': 'app-basic'},{'name': 'BasicDatepickerComponent', 'selector': 'app-basic-datepicker'},{'name': 'BasicDialogComponent', 'selector': 'app-basic-dialog'},{'name': 'BasicDrawerComponent', 'selector': 'app-basic-drawer'},{'name': 'BasicElementsComponent', 'selector': 'app-basic-elements'},{'name': 'BasicExpansionComponent', 'selector': 'app-basic-expansion'},{'name': 'BasicExpansionComponent', 'selector': 'app-basic-expansion'},{'name': 'BasicFormComponent', 'selector': 'app-basic-form'},{'name': 'BasicGridListComponent', 'selector': 'app-basic-grid-list'},{'name': 'BasicHeatmapChartComponent', 'selector': 'app-basic-heatmap-chart'},{'name': 'BasicLineChartComponent', 'selector': 'app-basic-line-chart'},{'name': 'BasicMenuComponent', 'selector': 'app-basic-menu'},{'name': 'BasicPieChartComponent', 'selector': 'app-basic-pie-chart'},{'name': 'BasicPolarChartComponent', 'selector': 'app-basic-polar-chart'},{'name': 'BasicRadarChartComponent', 'selector': 'app-basic-radar-chart'},{'name': 'BasicRadialbarChartComponent', 'selector': 'app-basic-radialbar-chart'},{'name': 'BasicRangeAreaChartComponent', 'selector': 'app-basic-range-area-chart'},{'name': 'BasicScatterChartComponent', 'selector': 'app-basic-scatter-chart'},{'name': 'BasicSelectComponent', 'selector': 'app-basic-select'},{'name': 'BasicSnackbarComponent', 'selector': 'app-basic-snackbar'},{'name': 'BasicTableComponent', 'selector': 'app-basic-table'},{'name': 'BasicTableComponent', 'selector': 'app-basic-table'},{'name': 'BasicTimelineChartComponent', 'selector': 'app-basic-timeline-chart'},{'name': 'BasicTreemapChartComponent', 'selector': 'app-basic-treemap-chart'},{'name': 'BestSellerCoursesComponent', 'selector': 'app-best-seller-courses'},{'name': 'BestSellerCoursesComponent', 'selector': 'app-best-seller-courses:not(p)'},{'name': 'BestSellerOfTheMonthComponent', 'selector': 'app-best-seller-of-the-month'},{'name': 'BlankPageComponent', 'selector': 'app-blank-page'},{'name': 'BottomSheetComponent', 'selector': 'app-bottom-sheet'},{'name': 'BottomSheetOverviewExampleSheet', 'selector': './bottom-sheet-overview'},{'name': 'BreadcrumbComponent', 'selector': 'app-breadcrumb'},{'name': 'BrushLineChartComponent', 'selector': 'app-brush-line-chart'},{'name': 'ButtonsComponent', 'selector': 'app-buttons'},{'name': 'ButtonToggleComponent', 'selector': 'app-button-toggle'},{'name': 'CalendarComponent', 'selector': 'app-calendar'},{'name': 'CardsComponent', 'selector': 'app-cards'},{'name': 'CarouselsComponent', 'selector': 'app-carousels'},{'name': 'CContactsComponent', 'selector': 'app-c-contacts'},{'name': 'CCreateContactComponent', 'selector': 'app-c-create-contact'},{'name': 'CCreateDealComponent', 'selector': 'app-c-create-deal'},{'name': 'CCreateLeadComponent', 'selector': 'app-c-create-lead'},{'name': 'CCustomersComponent', 'selector': 'app-c-customers'},{'name': 'CDealsComponent', 'selector': 'app-c-deals'},{'name': 'CEditContactComponent', 'selector': 'app-c-edit-contact'},{'name': 'CEditLeadComponent', 'selector': 'app-c-edit-lead'},{'name': 'ChangePasswordComponent', 'selector': 'app-change-password'},{'name': 'ChatComponent', 'selector': 'app-chat'},{'name': 'ChatProjectsUserComponent', 'selector': 'app-chat-projects-user'},{'name': 'CheckboxComponent', 'selector': 'app-checkbox'},{'name': 'ChipsAutocompleteComponent', 'selector': 'app-chips-autocomplete'},{'name': 'ChipsComponent', 'selector': 'app-chips'},{'name': 'ChipsDragDropComponent', 'selector': 'app-chips-drag-drop'},{'name': 'ChipsWithFormControlComponent', 'selector': 'app-chips-with-form-control'},{'name': 'ChipsWithInputComponent', 'selector': 'app-chips-with-input'},{'name': 'CLeadsComponent', 'selector': 'app-c-leads'},{'name': 'ClientPaymentStatusComponent', 'selector': 'app-client-payment-status'},{'name': 'ClipboardComponent', 'selector': 'app-clipboard'},{'name': 'ClockinsReportComponent', 'selector': 'app-clockins-report'},{'name': 'ColorPickerComponent', 'selector': 'app-color-picker'},{'name': 'ColumnChartsComponent', 'selector': 'app-column-charts'},{'name': 'ComingSoonPageComponent', 'selector': 'app-coming-soon-page'},{'name': 'ComplaintsComponent', 'selector': 'app-complaints'},{'name': 'CompletedProjectsComponent', 'selector': 'app-completed-projects'},{'name': 'CompletionStatusComponent', 'selector': 'app-completion-status'},{'name': 'ComposeComponent', 'selector': 'app-compose'},{'name': 'ConfirmDialogComponent', 'selector': 'app-confirm-dialog'},{'name': 'ConfirmEmailComponent', 'selector': 'app-confirm-email'},{'name': 'ConnectionsComponent', 'selector': 'app-connections'},{'name': 'ContactsComponent', 'selector': 'app-contacts'},{'name': 'ConversionRateComponent', 'selector': 'app-conversion-rate'},{'name': 'CountryStatsComponent', 'selector': 'app-country-stats'},{'name': 'CountryStatsComponent', 'selector': 'app-country-stats:not(p)'},{'name': 'CourseContentComponent', 'selector': 'app-course-content'},{'name': 'CourseInstructorComponent', 'selector': 'app-course-instructor'},{'name': 'CourseRatingsComponent', 'selector': 'app-course-ratings'},{'name': 'CourseSalesComponent', 'selector': 'app-course-sales'},{'name': 'CoursesCategoriesComponent', 'selector': 'app-courses-categories'},{'name': 'CoursesCategoriesComponent', 'selector': 'app-courses-categories:not(p)'},{'name': 'CoursesComponent', 'selector': 'app-courses'},{'name': 'CoursesComponent', 'selector': 'app-courses'},{'name': 'CourseVideosComponent', 'selector': 'app-course-videos'},{'name': 'CreateAnEventComponent', 'selector': 'app-create-an-event'},{'name': 'CrmComponent', 'selector': 'app-crm'},{'name': 'CrmPageComponent', 'selector': 'app-crm-page'},{'name': 'CustomAngleCircleRadialbarChartComponent', 'selector': 'app-custom-angle-circle-radialbar-chart'},{'name': 'CustomErrorstatematcherComponent', 'selector': 'app-custom-errorstatematcher'},{'name': 'CustomerSatisfactionComponent', 'selector': 'app-customer-satisfaction'},{'name': 'CustomizerSettingsComponent', 'selector': 'app-customizer-settings'},{'name': 'CustomSnackbarComponent', 'selector': 'app-custom-snackbar'},{'name': 'DashboardGanttComponent', 'selector': 'app-dashboard-gantt'},{'name': 'DashboardTiemposComponent', 'selector': 'app-dashboard-tiempos'},{'name': 'DashedLineChartComponent', 'selector': 'app-dashed-line-chart'},{'name': 'DataLabelsColumnChartComponent', 'selector': 'app-data-labels-column-chart'},{'name': 'DataTableComponent', 'selector': 'app-data-table'},{'name': 'DatepickerActionButtonsComponent', 'selector': 'app-datepicker-action-buttons'},{'name': 'DatepickerComponent', 'selector': 'app-datepicker'},{'name': 'DatepickerOpenMethodComponent', 'selector': 'app-datepicker-open-method'},{'name': 'DdConnectedSortingComponent', 'selector': 'app-dd-connected-sorting'},{'name': 'DdConnectedSortingGroupComponent', 'selector': 'app-dd-connected-sorting-group'},{'name': 'DdCustomPlaceholderComponent', 'selector': 'app-dd-custom-placeholder'},{'name': 'DdCustomPreviewComponent', 'selector': 'app-dd-custom-preview'},{'name': 'DdDisabledSortingComponent', 'selector': 'app-dd-disabled-sorting'},{'name': 'DdEnterPredicateComponent', 'selector': 'app-dd-enter-predicate'},{'name': 'DdHorizontalSortingComponent', 'selector': 'app-dd-horizontal-sorting'},{'name': 'DdOpenDraggableDialogComponent', 'selector': 'app-dd-open-draggable-dialog'},{'name': 'DdSortingComponent', 'selector': 'app-dd-sorting'},{'name': 'DialogAnimationsComponent', 'selector': 'app-dialog-animations'},{'name': 'DialogAnimationsExampleDialog', 'selector': 'dialog-animations-example-dialog'},{'name': 'DialogComponent', 'selector': 'app-dialog'},{'name': 'DialogContentExampleDialog', 'selector': 'dialog-content-example-dialog'},{'name': 'DialogFromMenuExampleDialog', 'selector': 'dialog-from-menu-dialog'},{'name': 'DialogLaunchedFromMenuComponent', 'selector': 'app-dialog-launched-from-menu'},{'name': 'DialogOverviewExampleDialog', 'selector': 'dialog-overview-example-dialog'},{'name': 'DialogScrollableContentComponent', 'selector': 'app-dialog-scrollable-content'},{'name': 'DigitalEmployeeRecordsComponent', 'selector': 'app-digital-employee-records'},{'name': 'DisabledDatepickerComponent', 'selector': 'app-disabled-datepicker'},{'name': 'DisabledSelectComponent', 'selector': 'app-disabled-select'},{'name': 'DisplayValueComponent', 'selector': 'app-display-value'},{'name': 'DistributedColumnChartComponent', 'selector': 'app-distributed-column-chart'},{'name': 'DividerComponent', 'selector': 'app-divider'},{'name': 'DocumentsComponent', 'selector': 'app-documents'},{'name': 'DpeaYearMonthPickerComponent', 'selector': 'app-dpea-year-month-picker'},{'name': 'DpInlineCalendarComponent', 'selector': 'app-dp-inline-calendar'},{'name': 'DpPaletterColorsComponent', 'selector': 'app-dp-paletter-colors'},{'name': 'DpSelectedValueComponent', 'selector': 'app-dp-selected-value'},{'name': 'DpStartDateComponent', 'selector': 'app-dp-start-date'},{'name': 'DpTouchUiComponent', 'selector': 'app-dp-touch-ui'},{'name': 'DptuMomentJsDatesComponent', 'selector': 'app-dptu-moment-js-dates'},{'name': 'DpwCustomDateClassesComponent', 'selector': 'app-dpw-custom-date-classes'},{'name': 'DpwCustomFormatsComponent', 'selector': 'app-dpw-custom-formats'},{'name': 'DpwCustomIconComponent', 'selector': 'app-dpw-custom-icon'},{'name': 'DpwDifferentLocaleComponent', 'selector': 'app-dpw-different-locale'},{'name': 'DpwFilterValidationComponent', 'selector': 'app-dpw-filter-validation'},{'name': 'DpwMinMaxValidationComponent', 'selector': 'app-dpw-min-max-validation'},{'name': 'DragDropComponent', 'selector': 'app-drag-drop'},{'name': 'DrpComparisonRangesComponent', 'selector': 'app-drp-comparison-ranges'},{'name': 'DrpFormsIntegrationComponent', 'selector': 'app-drp-forms-integration'},{'name': 'DrpwcaSelectionStrategyComponent', 'selector': 'app-drpwca-selection-strategy'},{'name': 'DtwSortingPaginationFilteringComponent', 'selector': 'app-dtw-sorting-pagination-filtering'},{'name': 'DweBackdropSettingComponent', 'selector': 'app-dwe-backdrop-setting'},{'name': 'DynamicallyChangingColumnsDisplayedComponent', 'selector': 'app-dynamically-changing-columns-displayed'},{'name': 'DynamicGridListComponent', 'selector': 'app-dynamic-grid-list'},{'name': 'EarningReportsComponent', 'selector': 'app-earning-reports'},{'name': 'ECartComponent', 'selector': 'app-e-cart'},{'name': 'ECategoriesComponent', 'selector': 'app-e-categories'},{'name': 'ECheckoutComponent', 'selector': 'app-e-checkout'},{'name': 'EcommerceComponent', 'selector': 'app-ecommerce'},{'name': 'EcommercePageComponent', 'selector': 'app-ecommerce-page'},{'name': 'ECreateCategoryComponent', 'selector': 'app-e-create-category'},{'name': 'ECreateOrderComponent', 'selector': 'app-e-create-order'},{'name': 'ECreateProductComponent', 'selector': 'app-e-create-product'},{'name': 'ECreateSellerComponent', 'selector': 'app-e-create-seller'},{'name': 'ECustomerDetailsComponent', 'selector': 'app-e-customer-details'},{'name': 'ECustomersComponent', 'selector': 'app-e-customers'},{'name': 'EditAnEventComponent', 'selector': 'app-edit-an-event'},{'name': 'EditorsComponent', 'selector': 'app-editors'},{'name': 'EEditCategoryComponent', 'selector': 'app-e-edit-category'},{'name': 'EEditProductComponent', 'selector': 'app-e-edit-product'},{'name': 'EmailComponent', 'selector': 'app-email'},{'name': 'EnrolledStudentsComponent', 'selector': 'app-enrolled-students'},{'name': 'EnrolledStudentsComponent', 'selector': 'app-enrolled-students'},{'name': 'EOrderDetailsComponent', 'selector': 'app-e-order-details'},{'name': 'EOrdersComponent', 'selector': 'app-e-orders'},{'name': 'EOrderTrackingComponent', 'selector': 'app-e-order-tracking'},{'name': 'EProductDetailsComponent', 'selector': 'app-e-product-details'},{'name': 'EProductsGridComponent', 'selector': 'app-e-products-grid'},{'name': 'EProductsListComponent', 'selector': 'app-e-products-list'},{'name': 'ERefundsComponent', 'selector': 'app-e-refunds'},{'name': 'EReviewsComponent', 'selector': 'app-e-reviews'},{'name': 'ESellerDetailsComponent', 'selector': 'app-e-seller-details'},{'name': 'ESellersComponent', 'selector': 'app-e-sellers'},{'name': 'EventDetailsComponent', 'selector': 'app-event-details'},{'name': 'EventsListComponent', 'selector': 'app-events-list'},{'name': 'EventsPageComponent', 'selector': 'app-events-page'},{'name': 'ExonerateComponent', 'selector': 'app-exonerate'},{'name': 'ExpansionAsAccordionComponent', 'selector': 'app-expansion-as-accordion'},{'name': 'ExpansionComponent', 'selector': 'app-expansion'},{'name': 'ExternalHistoryItemComponent', 'selector': 'app-external-history-item'},{'name': 'FaqPageComponent', 'selector': 'app-faq-page'},{'name': 'FfThemingComponent', 'selector': 'app-ff-theming'},{'name': 'FfwErrorMessagesComponent', 'selector': 'app-ffw-error-messages'},{'name': 'FfWithHintsComponent', 'selector': 'app-ff-with-hints'},{'name': 'FfWithLabelComponent', 'selector': 'app-ff-with-label'},{'name': 'FfwPrefixSuffixComponent', 'selector': 'app-ffw-prefix-suffix'},{'name': 'FileDropComponent', 'selector': 'app-file-drop'},{'name': 'FileManagerComponent', 'selector': 'app-file-manager'},{'name': 'FileUploadComponent', 'selector': 'app-file-upload'},{'name': 'FileUploaderComponent', 'selector': 'app-file-uploader'},{'name': 'FilterOptionsComponent', 'selector': 'app-filter-options'},{'name': 'FirstResponseTimeComponent', 'selector': 'app-first-response-time'},{'name': 'FooterComponent', 'selector': 'app-footer'},{'name': 'FooterRowTableComponent', 'selector': 'app-footer-row-table'},{'name': 'ForgotPasswordComponent', 'selector': 'app-forgot-password'},{'name': 'FormFieldAppearanceVariantsComponent', 'selector': 'app-form-field-appearance-variants'},{'name': 'FormFieldComponent', 'selector': 'app-form-field'},{'name': 'FormsComponent', 'selector': 'app-forms'},{'name': 'FreeCoursesComponent', 'selector': 'app-free-courses'},{'name': 'FreeCoursesComponent', 'selector': 'app-free-courses:not(p)'},{'name': 'FuelConsumptionComponent', 'selector': 'app-fuel-consumption'},{'name': 'FuelControlComponent', 'selector': 'app-fuel-control'},{'name': 'GalleryPageComponent', 'selector': 'app-gallery-page'},{'name': 'GithubStyleAreaChartComponent', 'selector': 'app-github-style-area-chart'},{'name': 'GradientLineChartComponent', 'selector': 'app-gradient-line-chart'},{'name': 'GradientRadialbarChartComponent', 'selector': 'app-gradient-radialbar-chart'},{'name': 'GridListComponent', 'selector': 'app-grid-list'},{'name': 'HdAgentsComponent', 'selector': 'app-hd-agents'},{'name': 'HdReportsComponent', 'selector': 'app-hd-reports'},{'name': 'HdTicketDetailsComponent', 'selector': 'app-hd-ticket-details'},{'name': 'HdTicketsComponent', 'selector': 'app-hd-tickets'},{'name': 'HeaderComponent', 'selector': 'app-header'},{'name': 'HelpDeskComponent', 'selector': 'app-help-desk'},{'name': 'HelpDeskPageComponent', 'selector': 'app-help-desk-page'},{'name': 'HighlightFirstOptionComponent', 'selector': 'app-highlight-first-option'},{'name': 'HorizontalComponent', 'selector': 'app-horizontal'},{'name': 'HorizontalListboxComponent', 'selector': 'app-horizontal-listbox'},{'name': 'IconComponent', 'selector': 'app-icon'},{'name': 'IconsComponent', 'selector': 'app-icons'},{'name': 'InboxComponent', 'selector': 'app-inbox'},{'name': 'IndirectCostsComponent', 'selector': 'app-indirect-costs'},{'name': 'IndirectCostsFormComponent', 'selector': 'app-indirect-costs-form'},{'name': 'InputComponent', 'selector': 'app-input'},{'name': 'InternalErrorComponent', 'selector': 'app-internal-error'},{'name': 'InvoiceDetailsComponent', 'selector': 'app-invoice-details'},{'name': 'InvoicesComponent', 'selector': 'app-invoices'},{'name': 'InvoicesPageComponent', 'selector': 'app-invoices-page'},{'name': 'KanbanBoardComponent', 'selector': 'app-kanban-board'},{'name': 'LbwComplexObjectAsValuesComponent', 'selector': 'app-lbw-complex-object-as-values'},{'name': 'LbwDisabledOptionsComponent', 'selector': 'app-lbw-disabled-options'},{'name': 'LbwFormsValidationComponent', 'selector': 'app-lbw-forms-validation'},{'name': 'LbwReactiveFormsComponent', 'selector': 'app-lbw-reactive-forms'},{'name': 'LCourseDetailsComponent', 'selector': 'app-l-course-details'},{'name': 'LCoursesComponent', 'selector': 'app-l-courses'},{'name': 'LCreateCourseComponent', 'selector': 'app-l-create-course'},{'name': 'LeadConversationComponent', 'selector': 'app-lead-conversation'},{'name': 'LeadConversionComponent', 'selector': 'app-lead-conversion'},{'name': 'LEditCourseComponent', 'selector': 'app-l-edit-course'},{'name': 'LineAreaChartComponent', 'selector': 'app-line-area-chart'},{'name': 'LineChartsComponent', 'selector': 'app-line-charts'},{'name': 'LineColumnAreaChartComponent', 'selector': 'app-line-column-area-chart'},{'name': 'LineColumnChartComponent', 'selector': 'app-line-column-chart'},{'name': 'LInstructorsComponent', 'selector': 'app-l-instructors'},{'name': 'ListboxComponent', 'selector': 'app-listbox'},{'name': 'ListComponent', 'selector': 'app-list'},{'name': 'ListWithSectionsComponent', 'selector': 'app-list-with-sections'},{'name': 'ListWithSelectionComponent', 'selector': 'app-list-with-selection'},{'name': 'ListWithSingleSelectionComponent', 'selector': 'app-list-with-single-selection'},{'name': 'LmsComponent', 'selector': 'app-lms'},{'name': 'LmsPageComponent', 'selector': 'app-lms-page'},{'name': 'LockScreenComponent', 'selector': 'app-lock-screen'},{'name': 'LogoutComponent', 'selector': 'app-logout'},{'name': 'ManufacturingOrderComponent', 'selector': 'app-manufacturing-order'},{'name': 'ManufacturingOrderDialogComponent', 'selector': 'app-manufacturing-order-dialog'},{'name': 'ManufacturingOrdermktComponent', 'selector': 'app-manufacturingmkt-order'},{'name': 'ManufacturingOrderUploadAttachmentComponent', 'selector': 'app-manufacturing-order-uploadattachment'},{'name': 'MapsPageComponent', 'selector': 'app-maps-page'},{'name': 'MaterialSymbolsComponent', 'selector': 'app-material-symbols'},{'name': 'MediaComponent', 'selector': 'app-media'},{'name': 'MembersPageComponent', 'selector': 'app-members-page'},{'name': 'MenusComponent', 'selector': 'app-menus'},{'name': 'MissingNullValuesAreaChartComponent', 'selector': 'app-missing-null-values-area-chart'},{'name': 'MixedChartsComponent', 'selector': 'app-mixed-charts'},{'name': 'MonochromePolarChartComponent', 'selector': 'app-monochrome-polar-chart'},{'name': 'MoreChartsComponent', 'selector': 'app-more-charts'},{'name': 'MostLeadsComponent', 'selector': 'app-most-leads'},{'name': 'MultipleFuComponent', 'selector': 'app-multiple-fu'},{'name': 'MultipleHeaderFooterRowsComponent', 'selector': 'app-multiple-header-footer-rows'},{'name': 'MultipleRadarChartComponent', 'selector': 'app-multiple-radar-chart'},{'name': 'MultipleRadialbarChartComponent', 'selector': 'app-multiple-radialbar-chart'},{'name': 'MultipleYaxisChartComponent', 'selector': 'app-multiple-yaxis-chart'},{'name': 'MyDriveComponent', 'selector': 'app-my-drive'},{'name': 'MyProfileComponent', 'selector': 'app-my-profile'},{'name': 'NegativeValuesAreaChartComponent', 'selector': 'app-negative-values-area-chart'},{'name': 'NewCustomersThisMonthComponent', 'selector': 'app-new-customers-this-month'},{'name': 'NewLeadsComponent', 'selector': 'app-new-leads'},{'name': 'NewTicketsCreatedComponent', 'selector': 'app-new-tickets-created'},{'name': 'NewUsersComponent', 'selector': 'app-new-users'},{'name': 'NonConformityProductComponent', 'selector': 'app-non-conformity-product'},{'name': 'NonConformityProductDetailComponent', 'selector': 'app-non-conformity-product-detail'},{'name': 'NotFoundComponent', 'selector': 'app-not-found'},{'name': 'NotificationsPageComponent', 'selector': 'app-notifications-page'},{'name': 'ObjectiveGoalComponent', 'selector': 'app-objective-goal'},{'name': 'ObjectivesComponent', 'selector': 'app-objectives'},{'name': 'OptionGroupsComponent', 'selector': 'app-option-groups'},{'name': 'OrderSummaryComponent', 'selector': 'app-order-summary'},{'name': 'OverviewComponent', 'selector': 'app-overview'},{'name': 'OverviewComponent', 'selector': 'app-overview'},{'name': 'PaginationComponent', 'selector': 'app-pagination'},{'name': 'PaidCoursesComponent', 'selector': 'app-paid-courses'},{'name': 'PaidCoursesComponent', 'selector': 'app-paid-courses:not(p)'},{'name': 'PerformanceOfAgentsComponent', 'selector': 'app-performance-of-agents'},{'name': 'PerformanceOfAgentsComponent', 'selector': 'app-performance-of-agents:not(p)'},{'name': 'PersonalComponent', 'selector': 'app-personal'},{'name': 'PieChartsComponent', 'selector': 'app-pie-charts'},{'name': 'PieDonutChartComponent', 'selector': 'app-pie-donut-chart'},{'name': 'PieMonochromeChartComponent', 'selector': 'app-pie-monochrome-chart'},{'name': 'PizzaPartyAnnotatedComponent', 'selector': 'snack-bar-annotated-component-example-snack'},{'name': 'PizzaPartyComponent', 'selector': 'snack-bar-component-example-snack'},{'name': 'PlainInputComponent', 'selector': 'app-plain-input'},{'name': 'planAddDetailDialogComponent', 'selector': 'app-plan-adddetaildialog'},{'name': 'PlanListComponent', 'selector': 'app-plan-list'},{'name': 'PmClientsComponent', 'selector': 'app-pm-clients'},{'name': 'PmCreateProjectComponent', 'selector': 'app-pm-create-project'},{'name': 'PmCreateUserComponent', 'selector': 'app-pm-create-user'},{'name': 'PmEditUserComponent', 'selector': 'app-pm-edit-user'},{'name': 'PmKanbanBoardComponent', 'selector': 'app-pm-kanban-board'},{'name': 'PmProjectOverviewComponent', 'selector': 'app-pm-project-overview'},{'name': 'PmProjectsListComponent', 'selector': 'app-pm-projects-list'},{'name': 'PmTeamsComponent', 'selector': 'app-pm-teams'},{'name': 'PmUsersComponent', 'selector': 'app-pm-users'},{'name': 'PolarChartsComponent', 'selector': 'app-polar-charts'},{'name': 'PolygonRadarChartComponent', 'selector': 'app-polygon-radar-chart'},{'name': 'PProjectsComponent', 'selector': 'app-p-projects'},{'name': 'PricingPageComponent', 'selector': 'app-pricing-page'},{'name': 'PrivacyPolicyComponent', 'selector': 'app-privacy-policy'},{'name': 'ProductDevelopmentComponent', 'selector': 'app-product-development'},{'name': 'ProductsComponent', 'selector': 'app-products'},{'name': 'ProfileComponent', 'selector': 'app-profile'},{'name': 'ProfileInformationComponent', 'selector': 'app-profile-information'},{'name': 'ProfileIntroComponent', 'selector': 'app-profile-intro'},{'name': 'ProfilePageComponent', 'selector': 'app-profile-page'},{'name': 'ProfileSettingsComponent', 'selector': 'app-profile-settings'},{'name': 'ProfitComponent', 'selector': 'app-profit'},{'name': 'ProgressBarComponent', 'selector': 'app-progress-bar'},{'name': 'ProjectDiscussionComponent', 'selector': 'app-project-discussion'},{'name': 'ProjectManagementComponent', 'selector': 'app-project-management'},{'name': 'ProjectManagementPageComponent', 'selector': 'app-project-management-page'},{'name': 'ProjectsAnalysisComponent', 'selector': 'app-projects-analysis'},{'name': 'ProjectsComponent', 'selector': 'app-projects'},{'name': 'ProjectsOverviewComponent', 'selector': 'app-projects-overview'},{'name': 'ProjectsProgressComponent', 'selector': 'app-projects-progress:not(p)'},{'name': 'ProjectsProgressComponent', 'selector': 'app-projects-progress'},{'name': 'ProjectsRoadmapComponent', 'selector': 'app-projects-roadmap:not(p)'},{'name': 'ProjectsRoadmapComponent', 'selector': 'app-projects-roadmap'},{'name': 'PurchaseRequisitionComponent', 'selector': 'app-purchase-requisition'},{'name': 'PurchaseRequisitionFormComponent', 'selector': 'app-purchase-requisition-form'},{'name': 'QuantityCounterComponent', 'selector': 'app-quantity-counter'},{'name': 'RadarChartsComponent', 'selector': 'app-radar-charts'},{'name': 'RadialBarChartsComponent', 'selector': 'app-radial-bar-charts'},{'name': 'RadioComponent', 'selector': 'app-radio'},{'name': 'RadiosWithNgmodelComponent', 'selector': 'app-radios-with-ngmodel'},{'name': 'RangeColumnChartComponent', 'selector': 'app-range-column-chart'},{'name': 'RatioComponent', 'selector': 'app-ratio'},{'name': 'ReadComponent', 'selector': 'app-read'},{'name': 'RecentActivityComponent', 'selector': 'app-recent-activity:not(p)'},{'name': 'RecentActivityComponent', 'selector': 'app-recent-activity'},{'name': 'RecentCustomerRatingComponent', 'selector': 'app-recent-customer-rating'},{'name': 'RecentCustomerRatingComponent', 'selector': 'app-recent-customer-rating:not(p)'},{'name': 'RecentLeadsComponent', 'selector': 'app-recent-leads'},{'name': 'RecentLeadsComponent', 'selector': 'app-recent-leads:not(p)'},{'name': 'RecentOrdersComponent', 'selector': 'app-recent-orders'},{'name': 'RecentOrdersComponent', 'selector': 'app-recent-orders:not(p)'},{'name': 'RemixiconComponent', 'selector': 'app-remixicon'},{'name': 'RequireOptionSelectedComponent', 'selector': 'app-require-option-selected'},{'name': 'ResetPasswordComponent', 'selector': 'app-reset-password'},{'name': 'RevenueComponent', 'selector': 'app-revenue'},{'name': 'RevenueComponent', 'selector': 'app-revenue:not(0)'},{'name': 'RevenueGrowthComponent', 'selector': 'app-revenue-growth'},{'name': 'RevenueGrowthComponent', 'selector': 'app-revenue-growth:not(p)'},{'name': 'RotatedLabelsColumnChartComponent', 'selector': 'app-rotated-labels-column-chart'},{'name': 'RunningProjectsComponent', 'selector': 'app-running-projects'},{'name': 'SalesOverviewComponent', 'selector': 'app-sales-overview'},{'name': 'SbwaAnnotatedCustomComponentComponent', 'selector': 'app-sbwa-annotated-custom-component'},{'name': 'SbwaCustomComponentComponent', 'selector': 'app-sbwa-custom-component'},{'name': 'SbwConfigurablePositionComponent', 'selector': 'app-sbw-configurable-position'},{'name': 'SearchPageComponent', 'selector': 'app-search-page'},{'name': 'SelectComponent', 'selector': 'app-select'},{'name': 'SelectCustomTriggerTextComponent', 'selector': 'app-select-custom-trigger-text'},{'name': 'SelectMultipleSelectionComponent', 'selector': 'app-select-multiple-selection'},{'name': 'SemiCircularGaugeRadialbarChartComponent', 'selector': 'app-semi-circular-gauge-radialbar-chart'},{'name': 'SettingsComponent', 'selector': 'app-settings'},{'name': 'SidebarComponent', 'selector': 'app-sidebar'},{'name': 'SidebarComponent', 'selector': 'app-sidebar'},{'name': 'SidebarComponent', 'selector': 'app-sidebar'},{'name': 'SidenavComponent', 'selector': 'app-sidenav'},{'name': 'SignInComponent', 'selector': 'app-sign-in'},{'name': 'SignUpComponent', 'selector': 'app-sign-up'},{'name': 'SimpleAutocompleteComponent', 'selector': 'app-simple-autocomplete'},{'name': 'SimpleFormFieldComponent', 'selector': 'app-simple-form-field'},{'name': 'SimpleFuComponent', 'selector': 'app-simple-fu'},{'name': 'SlaMonitoringComponent', 'selector': 'app-sla-monitoring'},{'name': 'SlaMonitoringComponent', 'selector': 'app-sla-monitoring:not(p)'},{'name': 'SliderComponent', 'selector': 'app-slider'},{'name': 'SlideToggleComponent', 'selector': 'app-slide-toggle'},{'name': 'SnackbarComponent', 'selector': 'app-snackbar'},{'name': 'SocialPageComponent', 'selector': 'app-social-page'},{'name': 'SplineAreaChartComponent', 'selector': 'app-spline-area-chart'},{'name': 'SqlViewerComponent', 'selector': 'app-sql-viewer'},{'name': 'StackedAreaChartComponent', 'selector': 'app-stacked-area-chart'},{'name': 'StackedChipsComponent', 'selector': 'app-stacked-chips'},{'name': 'StackedColumnChartComponent', 'selector': 'app-stacked-column-chart'},{'name': 'StarRatingComponent', 'selector': 'app-star-rating'},{'name': 'StarterComponent', 'selector': 'app-starter'},{'name': 'StatsComponent', 'selector': 'app-stats'},{'name': 'StDisplaysErrorsItStepsComponent', 'selector': 'app-st-displays-errors-it-steps'},{'name': 'SteplineLineChartComponent', 'selector': 'app-stepline-line-chart'},{'name': 'StepperAnimationsComponent', 'selector': 'app-stepper-animations'},{'name': 'StepperComponent', 'selector': 'app-stepper'},{'name': 'StepperHeaderPositionComponent', 'selector': 'app-stepper-header-position'},{'name': 'StepperLabelBottomPositionComponent', 'selector': 'app-stepper-label-bottom-position'},{'name': 'StepperLazyContentRenderingComponent', 'selector': 'app-stepper-lazy-content-rendering'},{'name': 'StepperOverviewComponent', 'selector': 'app-stepper-overview'},{'name': 'StrockedCircularGaugeRadialbarChartComponent', 'selector': 'app-strocked-circular-gauge-radialbar-chart'},{'name': 'StudentsProgressComponent', 'selector': 'app-students-progress'},{'name': 'StudentsProgressComponent', 'selector': 'app-students-progress:not(p)'},{'name': 'StWithFormsComponent', 'selector': 'app-st-with-forms'},{'name': 'StylingColumnsUtagColumnNamesComponent', 'selector': 'app-styling-columns-utag-column-names'},{'name': 'SwacErrorstatematcherComponent', 'selector': 'app-swac-errorstatematcher'},{'name': 'SwOptionGroupsComponent', 'selector': 'app-sw-option-groups'},{'name': 'SwRequiredStepsComponent', 'selector': 'app-sw-required-steps'},{'name': 'SwResetOptionComponent', 'selector': 'app-sw-reset-option'},{'name': 'TableComponent', 'selector': 'app-table'},{'name': 'TablesComponent', 'selector': 'app-tables'},{'name': 'TableWithFilteringComponent', 'selector': 'app-table-with-filtering'},{'name': 'TableWithPaginationComponent', 'selector': 'app-table-with-pagination'},{'name': 'TableWithSelectionComponent', 'selector': 'app-table-with-selection'},{'name': 'TableWithSortingComponent', 'selector': 'app-table-with-sorting'},{'name': 'TableWithStickyColumnsComponent', 'selector': 'app-table-with-sticky-columns'},{'name': 'TableWithStickyFooterComponent', 'selector': 'app-table-with-sticky-footer'},{'name': 'TableWithStickyHeaderComponent', 'selector': 'app-table-with-sticky-header'},{'name': 'TabsComponent', 'selector': 'app-tabs'},{'name': 'TasksStatsComponent', 'selector': 'app-tasks-stats'},{'name': 'TeamMembersComponent', 'selector': 'app-team-members:not(p)'},{'name': 'TeamMembersComponent', 'selector': 'app-team-members'},{'name': 'TeamMembersComponent', 'selector': 'app-team-members:not(p)'},{'name': 'TeamMembersComponent', 'selector': 'app-team-members'},{'name': 'TeamsComponent', 'selector': 'app-teams'},{'name': 'TermsConditionsComponent', 'selector': 'app-terms-conditions'},{'name': 'TestimonialsPageComponent', 'selector': 'app-testimonials-page'},{'name': 'TgwAsynchronouslyLoadingTcComponent', 'selector': 'app-tgw-asynchronously-loading-tc'},{'name': 'TicketsByChannelComponent', 'selector': 'app-tickets-by-channel'},{'name': 'TicketsByTypeComponent', 'selector': 'app-tickets-by-type'},{'name': 'TicketsClosedComponent', 'selector': 'app-tickets-closed'},{'name': 'TicketsInProgressComponent', 'selector': 'app-tickets-in-progress'},{'name': 'TicketsOpenComponent', 'selector': 'app-tickets-open'},{'name': 'TicketsResolvedComponent', 'selector': 'app-tickets-resolved'},{'name': 'TicketsSolvedAndCreatedComponent', 'selector': 'app-tickets-solved-and-created'},{'name': 'TimelineComponent', 'selector': 'app-timeline'},{'name': 'TimelinePageComponent', 'selector': 'app-timeline-page'},{'name': 'TimeSpendingsComponent', 'selector': 'app-time-spendings'},{'name': 'TmpArtaccountComponent', 'selector': 'app-tmp_art_account'},{'name': 'TmpItemBudgetComponent', 'selector': 'app-tmp_item_budget'},{'name': 'TodaysCourseComponent', 'selector': 'app-todays-course'},{'name': 'ToDoListComponent', 'selector': 'app-to-do-list'},{'name': 'ToDoListComponent', 'selector': 'app-to-do-list:not(pp)'},{'name': 'ToDoListComponent', 'selector': 'app-to-do-list:not(p)'},{'name': 'ToDoListComponent', 'selector': 'app-to-do-list:not(p)'},{'name': 'ToDoListComponent', 'selector': 'app-to-do-list'},{'name': 'ToDoListComponent', 'selector': 'app-to-do-list'},{'name': 'ToolbarComponent', 'selector': 'app-toolbar'},{'name': 'TooltipComponent', 'selector': 'app-tooltip'},{'name': 'TopCustomersComponent', 'selector': 'app-top-customers'},{'name': 'TopCustomersComponent', 'selector': 'app-top-customers:not(p)'},{'name': 'TopInstructorsComponent', 'selector': 'app-top-instructors'},{'name': 'TopInstructorsComponent', 'selector': 'app-top-instructors:not(p)'},{'name': 'TopRatedCoursesComponent', 'selector': 'app-top-rated-courses'},{'name': 'TopRatedCoursesComponent', 'selector': 'app-top-rated-courses:not(p)'},{'name': 'TopSalesLocationsComponent', 'selector': 'app-top-sales-locations'},{'name': 'TopSellersComponent', 'selector': 'app-top-sellers'},{'name': 'TopSellersComponent', 'selector': 'app-top-sellers:not(p)'},{'name': 'TopSellingProductsComponent', 'selector': 'app-top-selling-products'},{'name': 'TopSellingProductsComponent', 'selector': 'app-top-selling-products:not(p)'},{'name': 'TotalCoursesSalesComponent', 'selector': 'app-total-courses-sales'},{'name': 'TotalCustomersComponent', 'selector': 'app-total-customers'},{'name': 'TotalEarningsComponent', 'selector': 'app-total-earnings'},{'name': 'TotalInstructorsComponent', 'selector': 'app-total-instructors'},{'name': 'TotalLeadsComponent', 'selector': 'app-total-leads'},{'name': 'TotalMembersComponent', 'selector': 'app-total-members'},{'name': 'TotalOrdersComponent', 'selector': 'app-total-orders'},{'name': 'TotalOrdersComponent', 'selector': 'app-total-orders'},{'name': 'TotalOrdersComponent', 'selector': 'app-total-orders'},{'name': 'TotalProjectsComponent', 'selector': 'app-total-projects'},{'name': 'TotalProjectsComponent', 'selector': 'app-total-projects'},{'name': 'TotalRefundsComponent', 'selector': 'app-total-refunds'},{'name': 'TotalRevenueComponent', 'selector': 'app-total-revenue'},{'name': 'TotalRevenueComponent', 'selector': 'app-total-revenue'},{'name': 'TotalSalesComponent', 'selector': 'app-total-sales'},{'name': 'TransactionsHistoryComponent', 'selector': 'app-transactions-history'},{'name': 'TransactionsHistoryComponent', 'selector': 'app-transactions-history:not(p)'},{'name': 'TreeComponent', 'selector': 'app-tree'},{'name': 'TwaShowHideDelayComponent', 'selector': 'app-twa-show-hide-delay'},{'name': 'TwDynamicDataComponent', 'selector': 'app-tw-dynamic-data'},{'name': 'TwExpandableRowsComponent', 'selector': 'app-tw-expandable-rows'},{'name': 'TwFlatNodesComponent', 'selector': 'app-tw-flat-nodes'},{'name': 'TwMaterialDesignRipplesComponent', 'selector': 'app-tw-material-design-ripples'},{'name': 'TwNestedNodesComponent', 'selector': 'app-tw-nested-nodes'},{'name': 'TwPartiallyLoadedDataComponent', 'selector': 'app-tw-partially-loaded-data'},{'name': 'TwReOrderableColumnsComponent', 'selector': 'app-tw-re-orderable-columns'},{'name': 'TypographyComponent', 'selector': 'app-typography'},{'name': 'UiElementsComponent', 'selector': 'app-ui-elements'},{'name': 'UploadPlanDialogComponent', 'selector': 'app-upload-plan-dialog'},{'name': 'UserProfileComponent', 'selector': 'app-user-profile'},{'name': 'UsersComponent', 'selector': 'app-users'},{'name': 'UsersListComponent', 'selector': 'app-users-list'},{'name': 'UsersPageComponent', 'selector': 'app-users-page'},{'name': 'UtilitiesComponent', 'selector': 'app-utilities'},{'name': 'UtwaCustomLabelTemplateComponent', 'selector': 'app-utwa-custom-label-template'},{'name': 'VacationAssociatesComponent', 'selector': 'app-vaction-associates'},{'name': 'VacationEditDialogComponent', 'selector': 'app-vacation-edit-dialog'},{'name': 'VacationReportComponent', 'selector': 'app-vacation-report'},{'name': 'VacationReportPayComponent', 'selector': 'app-vacation-report-pay'},{'name': 'VacationRequestComponent', 'selector': 'app-vacation-request'},{'name': 'VacationRequestDialogComponent', 'selector': 'app-vacation-request-dialog'},{'name': 'VacationSupervisorComponent', 'selector': 'app-vaction-supervisor'},{'name': 'VerticalComponent', 'selector': 'app-vertical'},{'name': 'VideoCoursesComponent', 'selector': 'app-video-courses'},{'name': 'VideosComponent', 'selector': 'app-videos'},{'name': 'WelcomeComponent', 'selector': 'app-welcome:not(p)'},{'name': 'WelcomeComponent', 'selector': 'app-welcome'},{'name': 'WelcomeComponent', 'selector': 'app-welcome'},{'name': 'WidgetsComponent', 'selector': 'app-widgets'},{'name': 'WizardComponent', 'selector': 'app-wizard'},{'name': 'WorkCardComponent', 'selector': 'app-work-card'},{'name': 'WorkingScheduleComponent', 'selector': 'app-working-schedule:not(p)'},{'name': 'WorkingScheduleComponent', 'selector': 'app-working-schedule'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'planAddDetailDialogComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'planAddDetailDialogComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

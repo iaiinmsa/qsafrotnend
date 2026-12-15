@@ -1,0 +1,2298 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>daxa documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">daxa documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  EProductDetailsComponent</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/pages/ecommerce-page/e-product-details/e-product-details.component.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-e-product-details</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+</div>
+                        <div>        <code><a href="../interfaces/Car.html" target="_self" >MatCardModule</a></code>
+</div>
+                        <div>    <code>MatMenuModule</code>
+</div>
+                        <div>    <code>MatButtonModule</code>
+</div>
+                        <div>        <code><a href="../interfaces/Car.html" target="_self" >CarouselModule</a></code>
+</div>
+                        <div>    <code>NgFor</code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+</div>
+                        <div>    <code>MatTabsModule</code>
+</div>
+                        <div>    <code>MatFormFieldModule</code>
+</div>
+                        <div>    <code>MatInputModule</code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+</div>
+                        <div>        <code><a href="../components/StarRatingComponent.html" target="_self" >StarRatingComponent</a></code>
+</div>
+                        <div>    <code>MatProgressBarModule</code>
+</div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./e-product-details.component.scss</code></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./e-product-details.component.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./e-product-details.component.scss</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No results matching.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../interfaces/Car.html" target="_self" >MatCardModule</a></code>
+                                </li>
+                                <li>
+                                        <code>MatMenuModule</code>
+                                </li>
+                                <li>
+                                        <code>MatButtonModule</code>
+                                </li>
+                                <li>
+                                            <code><a href="../interfaces/Car.html" target="_self" >CarouselModule</a></code>
+                                </li>
+                                <li>
+                                        <code>NgFor</code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+                                </li>
+                                <li>
+                                        <code>MatTabsModule</code>
+                                </li>
+                                <li>
+                                        <code>MatFormFieldModule</code>
+                                </li>
+                                <li>
+                                        <code>MatInputModule</code>
+                                </li>
+                                <li>
+                                            <code><a href="../components/StarRatingComponent.html" target="_self" >StarRatingComponent</a></code>
+                                </li>
+                                <li>
+                                        <code>MatProgressBarModule</code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#productImages" >productImages</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#selectedImage" >selectedImage</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#selectedRating" >selectedRating</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#themeService" >themeService</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#value" >value</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#changeimage" >changeimage</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#decrement" >decrement</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#increment" >increment</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(themeService: <a href="../injectables/CustomizerSettingsService.html" target="_self">CustomizerSettingsService</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="56" class="link-to-prism">src/app/pages/ecommerce-page/e-product-details/e-product-details.component.ts:56</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>themeService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/CustomizerSettingsService.html" target="_self" >CustomizerSettingsService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="changeimage"></a>
+                    <span class="name">
+                        <span ><b>changeimage</b></span>
+                        <a href="#changeimage"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>changeimage(image: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="54"
+                                    class="link-to-prism">src/app/pages/ecommerce-page/e-product-details/e-product-details.component.ts:54</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>image</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="decrement"></a>
+                    <span class="name">
+                        <span ><b>decrement</b></span>
+                        <a href="#decrement"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>decrement()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="32"
+                                    class="link-to-prism">src/app/pages/ecommerce-page/e-product-details/e-product-details.component.ts:32</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="increment"></a>
+                    <span class="name">
+                        <span ><b>increment</b></span>
+                        <a href="#increment"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>increment()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="29"
+                                    class="link-to-prism">src/app/pages/ecommerce-page/e-product-details/e-product-details.component.ts:29</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="productImages"></a>
+                    <span class="name">
+                        <span ><b>productImages</b></span>
+                        <a href="#productImages"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+        {
+            url: &#x27;images/products/product-details1.jpg&#x27;
+        },
+        {
+            url: &#x27;images/products/product-details2.jpg&#x27;
+        },
+        {
+            url: &#x27;images/products/product-details3.jpg&#x27;
+        },
+        {
+            url: &#x27;images/products/product-details4.jpg&#x27;
+        }
+    ]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/app/pages/ecommerce-page/e-product-details/e-product-details.component.ts:39</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectedImage"></a>
+                    <span class="name">
+                        <span ><b>selectedImage</b></span>
+                        <a href="#selectedImage"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="53" class="link-to-prism">src/app/pages/ecommerce-page/e-product-details/e-product-details.component.ts:53</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectedRating"></a>
+                    <span class="name">
+                        <span ><b>selectedRating</b></span>
+                        <a href="#selectedRating"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>2</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="25" class="link-to-prism">src/app/pages/ecommerce-page/e-product-details/e-product-details.component.ts:25</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="themeService"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>themeService</b></span>
+                        <a href="#themeService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../injectables/CustomizerSettingsService.html" target="_self" >CustomizerSettingsService</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="59" class="link-to-prism">src/app/pages/ecommerce-page/e-product-details/e-product-details.component.ts:59</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="value"></a>
+                    <span class="name">
+                        <span ><b>value</b></span>
+                        <a href="#value"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>1</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="28" class="link-to-prism">src/app/pages/ecommerce-page/e-product-details/e-product-details.component.ts:28</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { NgFor } from &#x27;@angular/common&#x27;;
+import { Component } from &#x27;@angular/core&#x27;;
+import { FormsModule } from &#x27;@angular/forms&#x27;;
+import { MatButtonModule } from &#x27;@angular/material/button&#x27;;
+import { MatCardModule } from &#x27;@angular/material/card&#x27;;
+import { MatMenuModule } from &#x27;@angular/material/menu&#x27;;
+import { RouterLink } from &#x27;@angular/router&#x27;;
+import { CarouselModule } from &#x27;ngx-owl-carousel-o&#x27;;
+import { MatTabsModule } from &#x27;@angular/material/tabs&#x27;;
+import { MatFormFieldModule } from &#x27;@angular/material/form-field&#x27;;
+import { MatInputModule } from &#x27;@angular/material/input&#x27;;
+import { StarRatingComponent } from &#x27;./star-rating/star-rating.component&#x27;;
+import { MatProgressBarModule } from &#x27;@angular/material/progress-bar&#x27;;
+import { CustomizerSettingsService } from &#x27;../../../customizer-settings/customizer-settings.service&#x27;;
+
+@Component({
+    selector: &#x27;app-e-product-details&#x27;,
+    imports: [RouterLink, MatCardModule, MatMenuModule, MatButtonModule, CarouselModule, NgFor, FormsModule, MatTabsModule, MatFormFieldModule, MatInputModule, FormsModule, StarRatingComponent, MatProgressBarModule],
+    templateUrl: &#x27;./e-product-details.component.html&#x27;,
+    styleUrl: &#x27;./e-product-details.component.scss&#x27;
+})
+export class EProductDetailsComponent {
+
+    // Star Rating
+    selectedRating: number &#x3D; 2;
+
+    // Input Counter
+    value &#x3D; 1;
+    increment() {
+        this.value++;
+    }
+    decrement() {
+        if (this.value &gt; 1) {
+            this.value--;
+        }
+    }
+
+    // Product Images
+    productImages &#x3D; [
+        {
+            url: &#x27;images/products/product-details1.jpg&#x27;
+        },
+        {
+            url: &#x27;images/products/product-details2.jpg&#x27;
+        },
+        {
+            url: &#x27;images/products/product-details3.jpg&#x27;
+        },
+        {
+            url: &#x27;images/products/product-details4.jpg&#x27;
+        }
+    ]
+    selectedImage!: string;
+    changeimage(image: string){
+        this.selectedImage &#x3D; image;
+    }
+
+    constructor(
+        public themeService: CustomizerSettingsService
+    ) {}
+
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;!-- Breadcrumb --&gt;
+&lt;div class&#x3D;&quot;breadcrumb-card mb-25 d-md-flex align-items-center justify-content-between&quot;&gt;
+    &lt;h5 class&#x3D;&quot;mb-0&quot;&gt;
+        Products Details
+    &lt;/h5&gt;
+    &lt;ol class&#x3D;&quot;breadcrumb list-unstyled mt-0 mb-0 pl-0&quot;&gt;
+        &lt;li class&#x3D;&quot;breadcrumb-item position-relative&quot;&gt;
+            &lt;a routerLink&#x3D;&quot;/&quot; class&#x3D;&quot;d-inline-block position-relative&quot;&gt;
+                &lt;i class&#x3D;&quot;ri-home-8-line&quot;&gt;&lt;/i&gt;
+                Dashboard
+            &lt;/a&gt;
+        &lt;/li&gt;
+        &lt;li class&#x3D;&quot;breadcrumb-item position-relative&quot;&gt;
+            E-Commerce
+        &lt;/li&gt;
+        &lt;li class&#x3D;&quot;breadcrumb-item position-relative&quot;&gt;
+            Products
+        &lt;/li&gt;
+        &lt;li class&#x3D;&quot;breadcrumb-item position-relative&quot;&gt;
+            Product Details
+        &lt;/li&gt;
+    &lt;/ol&gt;
+&lt;/div&gt;
+
+&lt;!-- Product Details --&gt;
+&lt;mat-card
+    class&#x3D;&quot;daxa-card product-details-card mb-25 border-radius bg-white border-none d-block&quot;
+    [class.component-dark-theme]&#x3D;&quot;themeService.isDark()&quot;
+    [class.rtl-enabled]&#x3D;&quot;themeService.isRTLEnabled()&quot;
+&gt;
+    &lt;mat-card-content&gt;
+        &lt;div class&#x3D;&quot;row align-items-center&quot;&gt;
+            &lt;div class&#x3D;&quot;col-lg-6 col-md-12&quot;&gt;
+                &lt;div class&#x3D;&quot;product-details-image&quot;&gt;
+                    &lt;div class&#x3D;&quot;product-gallery__featured&quot;&gt;
+                        &lt;owl-carousel-o [options]&#x3D;&quot;{items: 1, dots: false, animateIn: &#x27;fadeIn&#x27;, animateOut: &#x27;fadeOut&#x27;}&quot; #owlCar&gt;
+                            &lt;ng-container *ngFor&#x3D;&quot;let image of productImages&quot;&gt;
+                                &lt;ng-template carouselSlide [id]&#x3D;&quot;image.url&quot;&gt;
+                                    &lt;img [src]&#x3D;&quot;image.url&quot; [alt]&#x3D;&quot;image.url&quot; class&#x3D;&quot;border-radius&quot;&gt;
+                                &lt;/ng-template&gt;
+                            &lt;/ng-container&gt;
+                        &lt;/owl-carousel-o&gt;
+                    &lt;/div&gt;
+                    &lt;div class&#x3D;&quot;product-gallery__carousel&quot;&gt;
+                        &lt;owl-carousel-o [options]&#x3D;&quot;{items: 3, dots: false, margin: 10, autoWidth: true}&quot;&gt;
+                            &lt;ng-container *ngFor&#x3D;&quot;let image of productImages; let i &#x3D; index&quot;&gt;
+                                &lt;ng-template carouselSlide [id]&#x3D;&quot;image.url+i&quot;  [width]&#x3D;&quot;100&quot;&gt;
+                                    &lt;a (click)&#x3D;&quot;owlCar.to(image.url); changeimage(image.url+i)&quot; class&#x3D;&quot;border-radius&quot;&gt;
+                                        &lt;img [src]&#x3D;&quot;image.url&quot; [alt]&#x3D;&quot;image.url&quot; class&#x3D;&quot;border-radius&quot;&gt;
+                                    &lt;/a&gt;
+                                &lt;/ng-template&gt;
+                            &lt;/ng-container&gt;
+                        &lt;/owl-carousel-o&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class&#x3D;&quot;col-lg-6 col-md-12&quot;&gt;
+                &lt;div class&#x3D;&quot;product-details-content&quot;&gt;
+                    &lt;h3&gt;
+                        Luxury Rendering
+                    &lt;/h3&gt;
+                    &lt;div class&#x3D;&quot;price d-flex align-items-center lh-1&quot;&gt;
+                        &lt;span class&#x3D;&quot;text-black fw-medium d-block&quot;&gt;
+                            $75.00
+                        &lt;/span&gt;
+                        &lt;span class&#x3D;&quot;text-body d-block&quot;&gt;
+                            $90.00
+                        &lt;/span&gt;
+                    &lt;/div&gt;
+                    &lt;div class&#x3D;&quot;ratings lh-1 d-flex align-items-center text-body&quot;&gt;
+                        &lt;i class&#x3D;&quot;ri-star-fill&quot;&gt;&lt;/i&gt;
+                        &lt;i class&#x3D;&quot;ri-star-fill&quot;&gt;&lt;/i&gt;
+                        &lt;i class&#x3D;&quot;ri-star-fill&quot;&gt;&lt;/i&gt;
+                        &lt;i class&#x3D;&quot;ri-star-fill&quot;&gt;&lt;/i&gt;
+                        &lt;i class&#x3D;&quot;ri-star-half-line&quot;&gt;&lt;/i&gt;
+                        &lt;span class&#x3D;&quot;d-inline-block position-relative&quot;&gt;
+                            (4.5)
+                        &lt;/span&gt;
+                    &lt;/div&gt;
+                    &lt;p&gt;
+                        Auctor in nam malesuada auctor ultrices proin condimentum leo cras. Ultrices a quam massa tincidunt dictum luctus cursus. Est eleifend nam hendrerit ultricies elit montes. Molestie blandit orci viverra arcu vitae integer pharetra.
+                    &lt;/p&gt;
+                    &lt;span class&#x3D;&quot;sub-title d-block text-body&quot;&gt;
+                        100% Original Products
+                    &lt;/span&gt;
+                    &lt;span class&#x3D;&quot;sub-title d-block text-body&quot;&gt;
+                        Easy 15 days returns and exchanges
+                    &lt;/span&gt;
+                    &lt;div class&#x3D;&quot;add-to-cart d-flex align-items-center&quot;&gt;
+                        &lt;div class&#x3D;&quot;quantity-counter&quot;&gt;
+                            &lt;button (click)&#x3D;&quot;decrement()&quot;&gt;
+                                -
+                            &lt;/button&gt;
+                            &lt;input type&#x3D;&quot;number&quot; [(ngModel)]&#x3D;&quot;value&quot; /&gt;
+                            &lt;button (click)&#x3D;&quot;increment()&quot;&gt;
+                                +
+                            &lt;/button&gt;
+                        &lt;/div&gt;
+                        &lt;button mat-button&gt;
+                            Add To Cart
+                        &lt;/button&gt;
+                    &lt;/div&gt;
+                    &lt;ul class&#x3D;&quot;info mb-0 mt-0 pl-0 list-unstyled&quot;&gt;
+                        &lt;li class&#x3D;&quot;text-body&quot;&gt;
+                            &lt;span class&#x3D;&quot;text-black&quot;&gt;Category:&lt;/span&gt;
+                            Jewellery
+                        &lt;/li&gt;
+                        &lt;li class&#x3D;&quot;text-body&quot;&gt;
+                            &lt;span class&#x3D;&quot;text-black&quot;&gt;
+                                SKU:
+                            &lt;/span&gt;
+                            APR 517
+                        &lt;/li&gt;
+                        &lt;li class&#x3D;&quot;text-body&quot;&gt;
+                            &lt;span class&#x3D;&quot;text-black&quot;&gt;
+                                Vendor:
+                            &lt;/span&gt;
+                            Michael Shelton
+                        &lt;/li&gt;
+                        &lt;li class&#x3D;&quot;text-success&quot;&gt;
+                            &lt;span class&#x3D;&quot;text-black&quot;&gt;
+                                Availability:
+                            &lt;/span&gt;
+                            In stock 20 items
+                        &lt;/li&gt;
+                    &lt;/ul&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;mat-tab-group animationDuration&#x3D;&quot;0ms&quot;&gt;
+            &lt;mat-tab label&#x3D;&quot;Description&quot;&gt;
+                &lt;p&gt;
+                    Nam dui tempor mi id. Risus nulla amet facilisis eu metus nulla. Nisi interdum nec in lectus amet dis. Pulvinar ut vulputate odio venenatis id urna. Nullam elementum id egestas aliquet leo potenti pellentesque vel tortor. Varius integer facilisi vestibulum ante scelerisque adipiscing at turpis ultricies. Ullamcorper dui in in ultricies sodales in sapien. Elit lectus tincidunt tempus platea praesent. Mi dignissim faucibus fringilla egestas.
+                &lt;/p&gt;
+                &lt;p&gt;
+                    Nulla in consequat nisl quam. Arcu vulputate integer mauris adipiscing felis etiam. Leo morbi euismod egestas turpis velit. Mauris fames convallis aliquet augue semper tortor sem. Amet aliquam urna mus aenean. Eu quam tristique at scelerisque id posuere.
+                &lt;/p&gt;
+                &lt;ul class&#x3D;&quot;features-list pl-0 list-unstyled mb-0 mt-0&quot;&gt;
+                    &lt;li class&#x3D;&quot;position-relative text-body&quot;&gt;
+                        Consequat imperdiet dolor a pretium.
+                    &lt;/li&gt;
+                    &lt;li class&#x3D;&quot;position-relative text-body&quot;&gt;
+                        In pulvinar amet sagittis etiam imperdiet non pretium integer.
+                    &lt;/li&gt;
+                    &lt;li class&#x3D;&quot;position-relative text-body&quot;&gt;
+                        Aenean ut facilisis tristique ut nam nam turpis facilisi vel.
+                    &lt;/li&gt;
+                    &lt;li class&#x3D;&quot;position-relative text-body&quot;&gt;
+                        Vulputate dui phasellus vitae velit odio habitant
+                    &lt;/li&gt;
+                    &lt;li class&#x3D;&quot;position-relative text-body&quot;&gt;
+                        Amet porta egestas augue purus tellus orci diam.
+                    &lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/mat-tab&gt;
+            &lt;mat-tab label&#x3D;&quot;Ratings &amp; Reviews&quot;&gt;
+                &lt;div class&#x3D;&quot;overall-ratings&quot;&gt;
+                    &lt;h5&gt;
+                        Ratings
+                    &lt;/h5&gt;
+                    &lt;div class&#x3D;&quot;row align-items-center&quot;&gt;
+                        &lt;div class&#x3D;&quot;col-md-4 col-lg-3 col-xxxl-2&quot;&gt;
+                            &lt;h3&gt;
+                                4.9
+                            &lt;/h3&gt;
+                            &lt;span class&#x3D;&quot;d-block text-body&quot;&gt;
+                                Overall Rating 
+                            &lt;/span&gt;
+                            &lt;div class&#x3D;&quot;all-ratings d-flex align-items-center&quot;&gt;
+                                &lt;i class&#x3D;&quot;ri-star-fill&quot;&gt;&lt;/i&gt;
+                                &lt;i class&#x3D;&quot;ri-star-fill&quot;&gt;&lt;/i&gt;
+                                &lt;i class&#x3D;&quot;ri-star-fill&quot;&gt;&lt;/i&gt;
+                                &lt;i class&#x3D;&quot;ri-star-fill&quot;&gt;&lt;/i&gt;
+                                &lt;i class&#x3D;&quot;ri-star-fill&quot;&gt;&lt;/i&gt;
+                                &lt;span class&#x3D;&quot;text-body position-relative&quot;&gt;(158 Reviews)&lt;/span&gt;
+                            &lt;/div&gt;
+                        &lt;/div&gt;
+                        &lt;div class&#x3D;&quot;col-md-8 col-lg-9 col-xxxl-10&quot;&gt;
+                            &lt;div class&#x3D;&quot;rating-item position-relative&quot;&gt;
+                                &lt;div class&#x3D;&quot;ratings d-flex align-items-center&quot;&gt;
+                                    &lt;i class&#x3D;&quot;ri-star-fill&quot;&gt;&lt;/i&gt;
+                                    &lt;i class&#x3D;&quot;ri-star-fill&quot;&gt;&lt;/i&gt;
+                                    &lt;i class&#x3D;&quot;ri-star-fill&quot;&gt;&lt;/i&gt;
+                                    &lt;i class&#x3D;&quot;ri-star-fill&quot;&gt;&lt;/i&gt;
+                                    &lt;i class&#x3D;&quot;ri-star-fill&quot;&gt;&lt;/i&gt;
+                                    &lt;span class&#x3D;&quot;text-body position-relative&quot;&gt;(5.00)&lt;/span&gt;
+                                &lt;/div&gt;
+                                &lt;mat-progress-bar mode&#x3D;&quot;determinate&quot; value&#x3D;&quot;80&quot;&gt;&lt;/mat-progress-bar&gt;
+                                &lt;span class&#x3D;&quot;number text-body d-block&quot;&gt;
+                                    (120)
+                                &lt;/span&gt;
+                            &lt;/div&gt;
+                            &lt;div class&#x3D;&quot;rating-item position-relative&quot;&gt;
+                                &lt;div class&#x3D;&quot;ratings d-flex align-items-center&quot;&gt;
+                                    &lt;i class&#x3D;&quot;ri-star-fill&quot;&gt;&lt;/i&gt;
+                                    &lt;i class&#x3D;&quot;ri-star-fill&quot;&gt;&lt;/i&gt;
+                                    &lt;i class&#x3D;&quot;ri-star-fill&quot;&gt;&lt;/i&gt;
+                                    &lt;i class&#x3D;&quot;ri-star-fill&quot;&gt;&lt;/i&gt;
+                                    &lt;i class&#x3D;&quot;ri-star-line&quot;&gt;&lt;/i&gt;
+                                    &lt;span class&#x3D;&quot;text-body position-relative&quot;&gt;(4.00)&lt;/span&gt;
+                                &lt;/div&gt;
+                                &lt;mat-progress-bar mode&#x3D;&quot;determinate&quot; value&#x3D;&quot;40&quot;&gt;&lt;/mat-progress-bar&gt;
+                                &lt;span class&#x3D;&quot;number text-body d-block&quot;&gt;
+                                    (25)
+                                &lt;/span&gt;
+                            &lt;/div&gt;
+                            &lt;div class&#x3D;&quot;rating-item position-relative&quot;&gt;
+                                &lt;div class&#x3D;&quot;ratings d-flex align-items-center&quot;&gt;
+                                    &lt;i class&#x3D;&quot;ri-star-fill&quot;&gt;&lt;/i&gt;
+                                    &lt;i class&#x3D;&quot;ri-star-fill&quot;&gt;&lt;/i&gt;
+                                    &lt;i class&#x3D;&quot;ri-star-fill&quot;&gt;&lt;/i&gt;
+                                    &lt;i class&#x3D;&quot;ri-star-line&quot;&gt;&lt;/i&gt;
+                                    &lt;i class&#x3D;&quot;ri-star-line&quot;&gt;&lt;/i&gt;
+                                    &lt;span class&#x3D;&quot;text-body position-relative&quot;&gt;(3.00)&lt;/span&gt;
+                                &lt;/div&gt;
+                                &lt;mat-progress-bar mode&#x3D;&quot;determinate&quot; value&#x3D;&quot;20&quot;&gt;&lt;/mat-progress-bar&gt;
+                                &lt;span class&#x3D;&quot;number text-body d-block&quot;&gt;
+                                    (9)
+                                &lt;/span&gt;
+                            &lt;/div&gt;
+                            &lt;div class&#x3D;&quot;rating-item position-relative&quot;&gt;
+                                &lt;div class&#x3D;&quot;ratings d-flex align-items-center&quot;&gt;
+                                    &lt;i class&#x3D;&quot;ri-star-fill&quot;&gt;&lt;/i&gt;
+                                    &lt;i class&#x3D;&quot;ri-star-fill&quot;&gt;&lt;/i&gt;
+                                    &lt;i class&#x3D;&quot;ri-star-line&quot;&gt;&lt;/i&gt;
+                                    &lt;i class&#x3D;&quot;ri-star-line&quot;&gt;&lt;/i&gt;
+                                    &lt;i class&#x3D;&quot;ri-star-line&quot;&gt;&lt;/i&gt;
+                                    &lt;span class&#x3D;&quot;text-body position-relative&quot;&gt;(2.00)&lt;/span&gt;
+                                &lt;/div&gt;
+                                &lt;mat-progress-bar mode&#x3D;&quot;determinate&quot; value&#x3D;&quot;8&quot;&gt;&lt;/mat-progress-bar&gt;
+                                &lt;span class&#x3D;&quot;number text-body d-block&quot;&gt;
+                                    (3)
+                                &lt;/span&gt;
+                            &lt;/div&gt;
+                            &lt;div class&#x3D;&quot;rating-item position-relative&quot;&gt;
+                                &lt;div class&#x3D;&quot;ratings d-flex align-items-center&quot;&gt;
+                                    &lt;i class&#x3D;&quot;ri-star-fill&quot;&gt;&lt;/i&gt;
+                                    &lt;i class&#x3D;&quot;ri-star-line&quot;&gt;&lt;/i&gt;
+                                    &lt;i class&#x3D;&quot;ri-star-line&quot;&gt;&lt;/i&gt;
+                                    &lt;i class&#x3D;&quot;ri-star-line&quot;&gt;&lt;/i&gt;
+                                    &lt;i class&#x3D;&quot;ri-star-line&quot;&gt;&lt;/i&gt;
+                                    &lt;span class&#x3D;&quot;text-body position-relative&quot;&gt;(1.00)&lt;/span&gt;
+                                &lt;/div&gt;
+                                &lt;mat-progress-bar mode&#x3D;&quot;determinate&quot; value&#x3D;&quot;2&quot;&gt;&lt;/mat-progress-bar&gt;
+                                &lt;span class&#x3D;&quot;number text-body d-block&quot;&gt;
+                                    (1)
+                                &lt;/span&gt;
+                            &lt;/div&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class&#x3D;&quot;row&quot;&gt;
+                    &lt;div class&#x3D;&quot;col-md-6&quot;&gt;
+                        &lt;div class&#x3D;&quot;review-item mb-25 border-radius&quot;&gt;
+                            &lt;div class&#x3D;&quot;ratings d-flex align-items-center&quot;&gt;
+                                &lt;i class&#x3D;&quot;ri-star-fill&quot;&gt;&lt;/i&gt;
+                                &lt;i class&#x3D;&quot;ri-star-fill&quot;&gt;&lt;/i&gt;
+                                &lt;i class&#x3D;&quot;ri-star-fill&quot;&gt;&lt;/i&gt;
+                                &lt;i class&#x3D;&quot;ri-star-fill&quot;&gt;&lt;/i&gt;
+                                &lt;i class&#x3D;&quot;ri-star-fill&quot;&gt;&lt;/i&gt;
+                                &lt;span class&#x3D;&quot;text-body position-relative&quot;&gt;(5)&lt;/span&gt;
+                            &lt;/div&gt;
+                            &lt;p&gt;
+                                Risus nulla amet facilisis eu metus nulla. Nisi interdum nec in lectus amet dis. Pulvinar ut vulputate odio venenatis id urna. Nullam elementum id egestas aliquet leo potenti pellentesque vel tortor. Varius integer facilisi vestibulum ante scelerisque adipiscing at turpis ultricies. Ullamcorper dui in in ultricies sodales in sapien. Elit lectus tincidunt tempus platea praesent. Mi dignissim faucibus fringilla egestas.
+                            &lt;/p&gt;
+                            &lt;div class&#x3D;&quot;user-info d-flex align-items-center&quot;&gt;
+                                &lt;div&gt;
+                                    &lt;img src&#x3D;&quot;images/users/user1.jpg&quot; alt&#x3D;&quot;user-image&quot;&gt;
+                                &lt;/div&gt;
+                                &lt;div&gt;
+                                    &lt;span class&#x3D;&quot;d-block&quot;&gt;
+                                        Mark Stjohn
+                                    &lt;/span&gt;
+                                &lt;/div&gt;
+                            &lt;/div&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                    &lt;div class&#x3D;&quot;col-md-6&quot;&gt;
+                        &lt;div class&#x3D;&quot;review-item mb-25 border-radius&quot;&gt;
+                            &lt;div class&#x3D;&quot;ratings d-flex align-items-center&quot;&gt;
+                                &lt;i class&#x3D;&quot;ri-star-fill&quot;&gt;&lt;/i&gt;
+                                &lt;i class&#x3D;&quot;ri-star-fill&quot;&gt;&lt;/i&gt;
+                                &lt;i class&#x3D;&quot;ri-star-fill&quot;&gt;&lt;/i&gt;
+                                &lt;i class&#x3D;&quot;ri-star-fill&quot;&gt;&lt;/i&gt;
+                                &lt;i class&#x3D;&quot;ri-star-half-line&quot;&gt;&lt;/i&gt;
+                                &lt;span class&#x3D;&quot;text-body position-relative&quot;&gt;(4.5)&lt;/span&gt;
+                            &lt;/div&gt;
+                            &lt;p&gt;
+                                Risus nulla amet facilisis eu metus nulla. Nisi interdum nec in lectus amet dis. Pulvinar ut vulputate odio venenatis id urna. Nullam elementum id egestas aliquet leo potenti pellentesque vel tortor. Varius integer facilisi vestibulum ante scelerisque adipiscing at turpis ultricies. Ullamcorper dui in in ultricies sodales in sapien. Elit lectus tincidunt tempus platea praesent. Mi dignissim faucibus fringilla egestas.
+                            &lt;/p&gt;
+                            &lt;div class&#x3D;&quot;user-info d-flex align-items-center&quot;&gt;
+                                &lt;div&gt;
+                                    &lt;img src&#x3D;&quot;images/users/user2.jpg&quot; alt&#x3D;&quot;user-image&quot;&gt;
+                                &lt;/div&gt;
+                                &lt;div&gt;
+                                    &lt;span class&#x3D;&quot;d-block&quot;&gt;
+                                        Joan Stanley
+                                    &lt;/span&gt;
+                                &lt;/div&gt;
+                            &lt;/div&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class&#x3D;&quot;your-ratings&quot;&gt;
+                    &lt;h5&gt;
+                        Your Ratings
+                    &lt;/h5&gt;
+                    &lt;app-star-rating [(rating)]&#x3D;&quot;selectedRating&quot; /&gt;
+                    &lt;form&gt;
+                        &lt;mat-form-field class&#x3D;&quot;textarea&quot;&gt;
+                            &lt;mat-label&gt;
+                                Write comment here...
+                            &lt;/mat-label&gt;
+                            &lt;textarea matInput placeholder&#x3D;&quot;E.g. It makes me feel...&quot;&gt;&lt;/textarea&gt;
+                        &lt;/mat-form-field&gt;
+                        &lt;button mat-button&gt;
+                            Submit
+                        &lt;/button&gt;
+                    &lt;/form&gt;
+                &lt;/div&gt;
+            &lt;/mat-tab&gt;
+        &lt;/mat-tab-group&gt;
+    &lt;/mat-card-content&gt;
+&lt;/mat-card&gt;</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./e-product-details.component.scss</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">.mat-mdc-card {
+    &amp;.daxa-card {
+        &amp;.product-details-card {
+            .mat-mdc-card-content {
+                .product-details-image {
+                    padding-right: 20px;
+
+                    img {
+                        width: auto;
+                        display: inline-block;
+                    }
+                    a {
+                        cursor: pointer;
+                    }
+                    .product-gallery__featured {
+                        margin-bottom: 5px;
+                    }
+                }
+                .product-details-content {
+                    h3 {
+                        margin-bottom: 15px;
+                    }
+                    .price {
+                        margin-bottom: 15px;
+
+                        span {
+                            &amp;:nth-child(1) {
+                                font-size: 18px;
+                                margin-right: 4px;
+                            }
+                            &amp;:nth-child(2) {
+                                font-size: 14px;
+                                margin-left: 4px;
+                                text-decoration: line-through;
+                            }
+                        }
+                    }
+                    .ratings {
+                        margin-bottom: 15px;
+
+                        i {
+                            color: var(--warningColor);
+                            font-size: var(--fontSize);
+                            margin-right: 2px;
+                        }
+                        span {
+                            top: 1px;
+                            font-size: 14px;
+                            margin-left: 1px;
+                        }
+                    }
+                    .sub-title {
+                        margin-bottom: 15px;
+                    }
+                    .add-to-cart {
+                        margin: {
+                            bottom: 25px;
+                            top: 25px;
+                        };
+                        .quantity-counter {
+                            width: 100px;
+                            position: relative;
+                        
+                            input {
+                                border: 0;
+                                outline: 0;
+                                width: 100%;
+                                height: 44px;
+                                display: block;
+                                border-radius: 3px;
+                                text-align: center;
+                                background: #f4f6fc;
+                                color: var(--blackColor);
+                        
+                                &amp;[type&#x3D;number]::-webkit-inner-spin-button, &amp;[type&#x3D;number]::-webkit-outer-spin-button {
+                                    display: none;
+                                }
+                            }
+                            button {
+                                top: 50%;
+                                border: 0;
+                                left: 15px;
+                                padding: 0;
+                                cursor: pointer;
+                                margin-top: -1px;
+                                position: absolute;
+                                color: var(--bodyColor);
+                                transform: translateY(-50%);
+                                background-color: transparent;
+                                transition: var(--transition);
+                                font: {
+                                    size: 20px !important;
+                                };
+                                &amp;:last-child {
+                                    left: auto;
+                                    right: 15px;
+                                }
+                                &amp;:hover {
+                                    color: var(--daxaColor);
+                                }
+                            }
+                        }
+                        .mat-mdc-button {
+                            border: 0;
+                            height: auto;
+                            min-width: auto;
+                            min-height: auto;
+                            margin-left: 10px;
+                            padding: 12px 35px;
+                            color: var(--whiteColor);
+                            background-color: var(--daxaColor);
+                        }
+                    }
+                    .info {
+                        li {
+                            margin-bottom: 14px;
+
+                            &amp;:last-child {
+                                margin-bottom: 0;
+                            }
+                        }
+                    }
+                }
+            }
+            &amp;.component-dark-theme {
+                .mat-mdc-card-content {
+                    .product-details-content {
+                        .add-to-cart {
+                            .quantity-counter {
+                                input {
+                                    background: var(--blackColor);
+                                    color: var(--whiteColor);
+                                }
+                                button {
+                                    color: rgba(255, 255, 255, .50);
+                                    
+                                    &amp;:hover {
+                                        color: var(--daxaColor);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            &amp;.rtl-enabled {
+                .mat-mdc-card-content {
+                    .product-details-image {
+                        padding: {
+                            right: 0;
+                            left: 20px;
+                        };
+                    }
+                    .product-details-content {
+                        .price {
+                            span {
+                                &amp;:nth-child(1) {
+                                    margin: {
+                                        right: 0;
+                                        left: 4px;
+                                    };
+                                }
+                                &amp;:nth-child(2) {
+                                    margin: {
+                                        left: 0;
+                                        right: 4px;
+                                    };
+                                }
+                            }
+                        }
+                        .ratings {
+                            i {
+                                margin: {
+                                    right: 0;
+                                    left: 2px;
+                                };
+                            }
+                            span {
+                                margin: {
+                                    left: 0;
+                                    right: 1px;
+                                };
+                            }
+                        }
+                        .add-to-cart {
+                            .quantity-counter {
+                                button {
+                                    left: auto;
+                                    right: 15px;
+                                    
+                                    &amp;:last-child {
+                                        left: 15px;
+                                        right: auto;
+                                    }
+                                }
+                            }
+                            .mat-mdc-button {
+                                margin: {
+                                    left: 0;
+                                    right: 10px;
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+::ng-deep {
+    .mat-mdc-card {
+        &amp;.daxa-card {
+            &amp;.product-details-card {
+                .mat-mdc-card-content {
+                    .product-details-image {
+                        border-radius: 10px;
+                        
+                        .owl-item, .owl-stage, .owl-stage-outer {
+                            border-radius: 10px;
+                        }
+                    }
+                    .mat-mdc-tab-group {
+                        display: block;
+                        max-width: unset;
+                        margin: {
+                            top: 50px;
+                            left: -20px;
+                            right: -20px;
+                        };
+                        .mat-mdc-tab-header {
+                            display: block;
+                            margin-bottom: 0;
+                            
+                            .mat-mdc-tab-header-pagination {
+                                display: none;
+                            }
+                        }
+                        .mat-mdc-tab-label-container {
+                            background: #e7effd;
+                            margin-bottom: 30px;
+                            display: block;
+                            border: 0;
+                            padding: {
+                                left: 80px;
+                                right: 80px;
+                            };
+                            .mat-mdc-tab-labels {
+                                display: block;
+                                font: {
+                                    weight: 500;
+                                    size: 18px;
+                                };
+                                .mat-mdc-tab {
+                                    display: inline-block;
+                                    margin-right: 35px;
+                                    padding: 16px 0;
+                                    height: auto;
+
+                                    .mdc-tab__text-label {
+                                        color: var(--blackColor);
+                                        display: block;
+                                    }
+                                    &amp;.mdc-tab--active {
+                                        .mdc-tab__text-label {
+                                            color: var(--daxaColor);
+                                        }
+                                    }
+                                    &amp;:last-child {
+                                        margin-right: 0;
+                                    }
+                                }
+                            }
+                        }
+                        .mat-mdc-tab-body-wrapper {
+                            padding: {
+                                left: 80px;
+                                right: 80px;
+                                bottom: 15px;
+                            };
+                            .features-list {
+                                li {
+                                    margin-bottom: 15px;
+                                    padding-left: 15px;
+
+                                    &amp;::before {
+                                        left: 0;
+                                        top: 50%;
+                                        width: 6px;
+                                        height: 6px;
+                                        content: &#x27;&#x27;;
+                                        position: absolute;
+                                        border-radius: 50%;
+                                        background: var(--infoColor);
+                                        transform: translateY(-50%);
+                                    }
+                                    &amp;:last-child {
+                                        margin-bottom: 0;
+                                    }
+                                }
+                            }
+                            .overall-ratings {
+                                margin-bottom: 45px;
+
+                                h5 {
+                                    margin-bottom: 20px;
+                                }
+                                h3 {
+                                    margin-bottom: 3px;
+                                }
+                                .all-ratings {
+                                    margin-top: 9px;
+            
+                                    i {
+                                        color: var(--warningColor);
+                                        font-size: var(--fontSize);
+                                        margin-right: 2px;
+                                    }
+                                    span {
+                                        top: 1px;
+                                        font-size: 14px;
+                                        margin-left: 1px;
+                                    }
+                                }
+                                .rating-item {
+                                    margin-bottom: 25px;
+                                    padding: {
+                                        left: 153px;
+                                        right: 41px;
+                                    };
+                                    .ratings {
+                                        left: 0;
+                                        top: 50%;
+                                        position: absolute;
+                                        transform: translateY(-50%);
+
+                                        i {
+                                            font-size: 15px;
+                                            margin-right: 2px;
+                                            color: var(--warningColor);
+                                        }
+                                        span {
+                                            top: 1px;
+                                            font-size: 14px;
+                                            margin-left: 1px;
+                                        }
+                                    }
+                                    .number {
+                                        right: 0;
+                                        top: 50%;
+                                        font-size: 14px;
+                                        position: absolute;
+                                        transform: translateY(-50%);
+                                    }
+                                    &amp;:last-child {
+                                        margin-bottom: 0;
+                                    }
+                                }
+                            }
+                            .review-item {
+                                background-color: #f4f6fc;
+                                padding: 30px;
+
+                                .ratings {
+                                    margin-bottom: 12px;
+            
+                                    i {
+                                        color: var(--warningColor);
+                                        font-size: var(--fontSize);
+                                        margin-right: 2px;
+                                    }
+                                    span {
+                                        top: 1px;
+                                        font-size: 14px;
+                                        margin-left: 1px;
+                                    }
+                                }
+                                .user-info {
+                                    margin-top: 18px;
+
+                                    img {
+                                        width: 50px;
+                                        border-radius: 50%;
+                                    }
+                                    span {
+                                        font-size: 18px;
+                                        margin-left: 15px;
+                                    }
+                                }
+                            }
+                            .your-ratings {
+                                margin-top: 20px;
+
+                                h5 {
+                                    margin-bottom: 15px;
+                                }
+                                form {
+                                    margin-top: 22px;
+
+                                    .mat-mdc-button {
+                                        border: 0;
+                                        height: auto;
+                                        min-width: auto;
+                                        min-height: auto;
+                                        margin-top: 20px;
+                                        padding: 13px 40px;
+                                        font-weight: normal;
+                                        color: var(--whiteColor);
+                                        background-color: var(--daxaColor);
+                                    }
+                                }
+                            }
+                            .mat-mdc-tab-body-content {
+                                height: auto;
+                                overflow: hidden;
+                            }
+                            .mat-mdc-tab-body {
+                                &amp;.mat-mdc-tab-body-active {
+                                    overflow-y: hidden;
+                                }
+                            }
+                        }
+                    }
+                }
+                &amp;.component-dark-theme {
+                    .mat-mdc-card-content {
+                        .mat-mdc-tab-group {
+                            .mat-mdc-tab-label-container {
+                                background: #131920;
+                                
+                                .mat-mdc-tab-labels {
+                                    .mat-mdc-tab {
+                                        .mdc-tab__text-label {
+                                            color: var(--whiteColor);
+                                        }
+                                        &amp;.mdc-tab--active {
+                                            .mdc-tab__text-label {
+                                                color: var(--daxaColor);
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                            .mat-mdc-tab-body-wrapper {
+                                .review-item {
+                                    background-color: #131920;
+                                }
+                            }
+                        }
+                    }
+                }
+                &amp;.rtl-enabled {
+                    .mat-mdc-card-content {
+                        .mat-mdc-tab-group {
+                            .mat-mdc-tab-label-container {
+                                .mat-mdc-tab-labels {
+                                    .mat-mdc-tab {
+                                        margin: {
+                                            right: 0;
+                                            left: 35px;
+                                        };
+                                        &amp;:last-child {
+                                            margin-left: 0;
+                                        }
+                                    }
+                                }
+                            }
+                            .mat-mdc-tab-body-wrapper {
+                                .features-list {
+                                    padding-right: 0;
+
+                                    li {
+                                        padding: {
+                                            left: 0;
+                                            right: 15px;
+                                        };
+                                        &amp;::before {
+                                            left: auto;
+                                            right: 0;
+                                        }
+                                    }
+                                }
+                                .overall-ratings {
+                                    .all-ratings {
+                                        i {
+                                            margin: {
+                                                right: 0;
+                                                left: 2px;
+                                            };
+                                        }
+                                        span {
+                                            margin: {
+                                                left: 0;
+                                                right: 1px;
+                                            };
+                                        }
+                                    }
+                                    .rating-item {
+                                        padding: {
+                                            left: 41px;
+                                            right: 153px;
+                                        };
+                                        .ratings {
+                                            left: auto;
+                                            right: 0;
+    
+                                            i {
+                                                margin: {
+                                                    left: 2px;
+                                                    right: 0;
+                                                };
+                                            }
+                                            span {
+                                                margin: {
+                                                    left: 0;
+                                                    right: 1px;
+                                                };
+                                            }
+                                        }
+                                        .number {
+                                            right: auto;
+                                            left: 0;
+                                        }
+                                    }
+                                }
+                                .review-item {
+                                    .ratings {
+                                        i {
+                                            margin: {
+                                                right: 0;
+                                                left: 2px;
+                                            };
+                                        }
+                                        span {
+                                            margin: {
+                                                left: 0;
+                                                right: 1px;
+                                            };
+                                        }
+                                    }
+                                    .user-info {
+                                        span {
+                                            margin: {
+                                                left: 0;
+                                                right: 15px;
+                                            };
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* Max width 767px */
+@media only screen and (max-width : 767px) {
+
+    .mat-mdc-card {
+        &amp;.daxa-card {
+            &amp;.product-details-card {
+                .mat-mdc-card-content {
+                    .product-details-image {
+                        padding-right: 0;
+                        margin-bottom: 15px;
+                    }
+                    .product-details-content {
+                        h3 {
+                            margin-bottom: 12px;
+                        }
+                        .ratings {
+                            margin-bottom: 12px;
+                        }
+                        .price {
+                            span {
+                                &amp;:nth-child(1) {
+                                    font-size: 16px;
+                                }
+                            }
+                        }
+                        .ratings {
+                            i {
+                                font-size: 14px;
+                            }
+                        }
+                        .sub-title {
+                            margin-bottom: 15px;
+                        }
+                        .add-to-cart {
+                            margin: {
+                                bottom: 20px;
+                                top: 20px;
+                            };
+                            .quantity-counter {
+                                input {
+                                    height: 42px;
+                                }
+                            }
+                        }
+                    }
+                }
+                &amp;.rtl-enabled {
+                    .mat-mdc-card-content {
+                        .product-details-image {
+                            padding-left: 0;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    ::ng-deep {
+        .mat-mdc-card {
+            &amp;.daxa-card {
+                &amp;.product-details-card {
+                    .mat-mdc-card-content {
+                        .mat-mdc-tab-group {
+                            margin: {
+                                top: 25px;
+                                left: -15px;
+                                right: -15px;
+                            };
+                            .mat-mdc-tab-label-container {
+                                margin-bottom: 20px;
+                                padding: {
+                                    left: 15px;
+                                    right: 15px;
+                                };
+                                .mat-mdc-tab-labels {
+                                    font-size: 15px;
+
+                                    .mat-mdc-tab {
+                                        margin-right: 18px;
+                                        padding: 13px 0;
+                                    }
+                                }
+                            }
+                            .mat-mdc-tab-body-wrapper {
+                                padding: {
+                                    bottom: 0;
+                                    left: 15px;
+                                    right: 15px;
+                                };
+                                .overall-ratings {
+                                    margin-bottom: 25px;
+    
+                                    h5 {
+                                        margin-bottom: 7px;
+                                    }
+                                    h3 {
+                                        margin-bottom: 4px;
+                                    }
+                                    .all-ratings {
+                                        margin-bottom: 22px;
+
+                                        i {
+                                            font-size: 14px;
+                                        }
+                                    }
+                                    .rating-item {
+                                        padding: {
+                                            left: 125px;
+                                            right: 35px;
+                                        };
+                                        .ratings {
+                                            i {
+                                                font-size: 14px;
+                                            }
+                                        }
+                                        .number {
+                                            font-size: 13px;
+                                        }
+                                    }
+                                }
+                                .review-item {
+                                    padding: 20px;
+    
+                                    .ratings {
+                                        margin-bottom: 10px;
+                
+                                        i {
+                                            font-size: 14px;
+                                        }
+                                    }
+                                    .user-info {
+                                        margin-top: 15px;
+    
+                                        span {
+                                            font-size: 16px;
+                                        }
+                                    }
+                                }
+                                .your-ratings {
+                                    margin-top: 5px;
+    
+                                    h5 {
+                                        margin-bottom: 15px;
+                                    }
+                                    form {
+                                        margin-top: 20px;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    &amp;.rtl-enabled {
+                        .mat-mdc-card-content {
+                            .mat-mdc-tab-group {
+                                .mat-mdc-tab-label-container {
+                                    .mat-mdc-tab-labels {
+                                        .mat-mdc-tab {
+                                            margin: {
+                                                right: 0;
+                                                left: 18px;
+                                            };
+                                        }
+                                    }
+                                }
+                                .mat-mdc-tab-body-wrapper {
+                                    .overall-ratings {
+                                        .rating-item {
+                                            padding: {
+                                                left: 35px;
+                                                right: 125px;
+                                            };
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+}
+
+/* Min width 576px to Max width 767px */
+@media only screen and (min-width : 576px) and (max-width : 767px) {}
+
+/* Min width 768px to Max width 991px */
+@media only screen and (min-width : 768px) and (max-width : 991px) {
+
+    .mat-mdc-card {
+        &amp;.daxa-card {
+            &amp;.product-details-card {
+                .mat-mdc-card-content {
+                    .product-details-image {
+                        padding-right: 0;
+                        margin-bottom: 15px;
+                    }
+                }
+                &amp;.rtl-enabled {
+                    .mat-mdc-card-content {
+                        .product-details-image {
+                            padding-left: 0;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    ::ng-deep {
+        .mat-mdc-card {
+            &amp;.daxa-card {
+                &amp;.product-details-card {
+                    .mat-mdc-card-content {
+                        .mat-mdc-tab-group {
+                            margin-top: 35px;
+
+                            .mat-mdc-tab-label-container {
+                                margin-bottom: 25px;
+                                padding: {
+                                    left: 20px;
+                                    right: 20px;
+                                };
+                                .mat-mdc-tab-labels {
+                                    font-size: 16px;
+
+                                    .mat-mdc-tab {
+                                        margin-right: 25px;
+                                        padding: 15px 0;
+                                    }
+                                }
+                            }
+                            .mat-mdc-tab-body-wrapper {
+                                padding: {
+                                    bottom: 0;
+                                    left: 20px;
+                                    right: 20px;
+                                };
+                                .overall-ratings {
+                                    margin-bottom: 35px;
+    
+                                    h5 {
+                                        margin-bottom: 10px;
+                                    }
+                                    .rating-item {
+                                        padding-left: 140px;
+                                    }
+                                }
+                                .review-item {
+                                    padding: 20px;
+    
+                                    .ratings {
+                                        margin-bottom: 10px;
+                                    }
+                                    .user-info {
+                                        margin-top: 15px;
+                                    }
+                                }
+                                .your-ratings {
+                                    margin-top: 10px;
+                                }
+                            }
+                        }
+                    }
+                    &amp;.rtl-enabled {
+                        .mat-mdc-card-content {
+                            .mat-mdc-tab-group {
+                                .mat-mdc-tab-label-container {
+                                    .mat-mdc-tab-labels {
+                                        .mat-mdc-tab {
+                                            margin: {
+                                                left: 25px;
+                                                right: 0;
+                                            };
+                                        }
+                                    }
+                                }
+                                .mat-mdc-tab-body-wrapper {
+                                    .overall-ratings {
+                                        .rating-item {
+                                            padding: {
+                                                left: 0;
+                                                right: 140px;
+                                            };
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+}
+
+/* Min width 992px to Max width 1199px */
+@media only screen and (min-width : 992px) and (max-width : 1199px) {
+
+    .mat-mdc-card {
+        &amp;.daxa-card {
+            &amp;.product-details-card {
+                .mat-mdc-card-content {
+                    .product-details-image {
+                        padding-right: 0;
+                    }
+                }
+                &amp;.rtl-enabled {
+                    .mat-mdc-card-content {
+                        .product-details-image {
+                            padding-left: 0;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    ::ng-deep {
+        .mat-mdc-card {
+            &amp;.daxa-card {
+                &amp;.product-details-card {
+                    .mat-mdc-card-content {
+                        .mat-mdc-tab-group {
+                            .mat-mdc-tab-label-container {
+                                padding: {
+                                    left: 40px;
+                                    right: 40px;
+                                };
+                            }
+                            .mat-mdc-tab-body-wrapper {
+                                padding: {
+                                    left: 40px;
+                                    right: 40px;
+                                };
+                                .overall-ratings {
+                                    margin-bottom: 35px;
+                                }
+                                .review-item {
+                                    padding: 25px;
+                                }
+                                .your-ratings {
+                                    margin-top: 15px;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+}
+
+/* Min width 1200px to Max width 1399px */
+@media only screen and (min-width: 1200px) and (max-width: 1399px) {
+
+    .mat-mdc-card {
+        &amp;.daxa-card {
+            &amp;.product-details-card {
+                .mat-mdc-card-content {
+                    .product-details-image {
+                        padding-right: 0;
+                    }
+                }
+                &amp;.rtl-enabled {
+                    .mat-mdc-card-content {
+                        .product-details-image {
+                            padding-left: 0;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    ::ng-deep {
+        .mat-mdc-card {
+            &amp;.daxa-card {
+                &amp;.product-details-card {
+                    .mat-mdc-card-content {
+                        .mat-mdc-tab-group {
+                            .mat-mdc-tab-label-container {
+                                padding: {
+                                    left: 40px;
+                                    right: 40px;
+                                };
+                            }
+                            .mat-mdc-tab-body-wrapper {
+                                padding: {
+                                    left: 40px;
+                                    right: 40px;
+                                };
+                                .review-item {
+                                    padding: 25px;
+                                }
+                                .your-ratings {
+                                    margin-top: 15px;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+}
+
+/* Min width 1600px */
+@media only screen and (min-width: 1600px) {
+
+    .mat-mdc-card {
+        &amp;.daxa-card {
+            &amp;.product-details-card {
+                .mat-mdc-card-content {
+                    .product-details-image {
+                        padding-right: 60px;
+                    }
+                    .product-details-content {
+                        padding-right: 80px;
+                    }
+                }
+                &amp;.rtl-enabled {
+                    .mat-mdc-card-content {
+                        .product-details-image {
+                            padding: {
+                                left: 60px;
+                                right: 0;
+                            };
+                        }
+                        .product-details-content {
+                            padding: {
+                                right: 0;
+                                left: 80px;
+                            };
+                        }
+                    }
+                }
+            }
+        }
+    }
+    ::ng-deep {
+        .mat-mdc-card {
+            &amp;.daxa-card {
+                &amp;.product-details-card {
+                    .mat-mdc-card-content {
+                        .mat-mdc-tab-group {
+                            margin: {
+                                top: 50px;
+                                left: -20px;
+                                right: -20px;
+                            };
+                            .mat-mdc-tab-label-container {
+                                padding: {
+                                    left: 135px;
+                                    right: 135px;
+                                };
+                            }
+                            .mat-mdc-tab-body-wrapper {
+                                padding: {
+                                    left: 135px;
+                                    right: 135px;
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><!-- Breadcrumb --><div class="breadcrumb-card mb-25 d-md-flex align-items-center justify-content-between">    <h5 class="mb-0">        Products Details    </h5>    <ol class="breadcrumb list-unstyled mt-0 mb-0 pl-0">        <li class="breadcrumb-item position-relative">            <a routerLink="/" class="d-inline-block position-relative">                <i class="ri-home-8-line"></i>                Dashboard            </a>        </li>        <li class="breadcrumb-item position-relative">            E-Commerce        </li>        <li class="breadcrumb-item position-relative">            Products        </li>        <li class="breadcrumb-item position-relative">            Product Details        </li>    </ol></div><!-- Product Details --><mat-card    class="daxa-card product-details-card mb-25 border-radius bg-white border-none d-block"    [class.component-dark-theme]="themeService.isDark()"    [class.rtl-enabled]="themeService.isRTLEnabled()">    <mat-card-content>        <div class="row align-items-center">            <div class="col-lg-6 col-md-12">                <div class="product-details-image">                    <div class="product-gallery__featured">                        <owl-carousel-o [options]="{items: 1, dots: false, animateIn: \'fadeIn\', animateOut: \'fadeOut\'}" #owlCar>                            <ng-container *ngFor="let image of productImages">                                <ng-template carouselSlide [id]="image.url">                                    <img [src]="image.url" [alt]="image.url" class="border-radius">                                </ng-template>                            </ng-container>                        </owl-carousel-o>                    </div>                    <div class="product-gallery__carousel">                        <owl-carousel-o [options]="{items: 3, dots: false, margin: 10, autoWidth: true}">                            <ng-container *ngFor="let image of productImages; let i = index">                                <ng-template carouselSlide [id]="image.url+i"  [width]="100">                                    <a (click)="owlCar.to(image.url); changeimage(image.url+i)" class="border-radius">                                        <img [src]="image.url" [alt]="image.url" class="border-radius">                                    </a>                                </ng-template>                            </ng-container>                        </owl-carousel-o>                    </div>                </div>            </div>            <div class="col-lg-6 col-md-12">                <div class="product-details-content">                    <h3>                        Luxury Rendering                    </h3>                    <div class="price d-flex align-items-center lh-1">                        <span class="text-black fw-medium d-block">                            $75.00                        </span>                        <span class="text-body d-block">                            $90.00                        </span>                    </div>                    <div class="ratings lh-1 d-flex align-items-center text-body">                        <i class="ri-star-fill"></i>                        <i class="ri-star-fill"></i>                        <i class="ri-star-fill"></i>                        <i class="ri-star-fill"></i>                        <i class="ri-star-half-line"></i>                        <span class="d-inline-block position-relative">                            (4.5)                        </span>                    </div>                    <p>                        Auctor in nam malesuada auctor ultrices proin condimentum leo cras. Ultrices a quam massa tincidunt dictum luctus cursus. Est eleifend nam hendrerit ultricies elit montes. Molestie blandit orci viverra arcu vitae integer pharetra.                    </p>                    <span class="sub-title d-block text-body">                        100% Original Products                    </span>                    <span class="sub-title d-block text-body">                        Easy 15 days returns and exchanges                    </span>                    <div class="add-to-cart d-flex align-items-center">                        <div class="quantity-counter">                            <button (click)="decrement()">                                -                            </button>                            <input type="number" [(ngModel)]="value" />                            <button (click)="increment()">                                +                            </button>                        </div>                        <button mat-button>                            Add To Cart                        </button>                    </div>                    <ul class="info mb-0 mt-0 pl-0 list-unstyled">                        <li class="text-body">                            <span class="text-black">Category:</span>                            Jewellery                        </li>                        <li class="text-body">                            <span class="text-black">                                SKU:                            </span>                            APR 517                        </li>                        <li class="text-body">                            <span class="text-black">                                Vendor:                            </span>                            Michael Shelton                        </li>                        <li class="text-success">                            <span class="text-black">                                Availability:                            </span>                            In stock 20 items                        </li>                    </ul>                </div>            </div>        </div>        <mat-tab-group animationDuration="0ms">            <mat-tab label="Description">                <p>                    Nam dui tempor mi id. Risus nulla amet facilisis eu metus nulla. Nisi interdum nec in lectus amet dis. Pulvinar ut vulputate odio venenatis id urna. Nullam elementum id egestas aliquet leo potenti pellentesque vel tortor. Varius integer facilisi vestibulum ante scelerisque adipiscing at turpis ultricies. Ullamcorper dui in in ultricies sodales in sapien. Elit lectus tincidunt tempus platea praesent. Mi dignissim faucibus fringilla egestas.                </p>                <p>                    Nulla in consequat nisl quam. Arcu vulputate integer mauris adipiscing felis etiam. Leo morbi euismod egestas turpis velit. Mauris fames convallis aliquet augue semper tortor sem. Amet aliquam urna mus aenean. Eu quam tristique at scelerisque id posuere.                </p>                <ul class="features-list pl-0 list-unstyled mb-0 mt-0">                    <li class="position-relative text-body">                        Consequat imperdiet dolor a pretium.                    </li>                    <li class="position-relative text-body">                        In pulvinar amet sagittis etiam imperdiet non pretium integer.                    </li>                    <li class="position-relative text-body">                        Aenean ut facilisis tristique ut nam nam turpis facilisi vel.                    </li>                    <li class="position-relative text-body">                        Vulputate dui phasellus vitae velit odio habitant                    </li>                    <li class="position-relative text-body">                        Amet porta egestas augue purus tellus orci diam.                    </li>                </ul>            </mat-tab>            <mat-tab label="Ratings & Reviews">                <div class="overall-ratings">                    <h5>                        Ratings                    </h5>                    <div class="row align-items-center">                        <div class="col-md-4 col-lg-3 col-xxxl-2">                            <h3>                                4.9                            </h3>                            <span class="d-block text-body">                                Overall Rating                             </span>                            <div class="all-ratings d-flex align-items-center">                                <i class="ri-star-fill"></i>                                <i class="ri-star-fill"></i>                                <i class="ri-star-fill"></i>                                <i class="ri-star-fill"></i>                                <i class="ri-star-fill"></i>                                <span class="text-body position-relative">(158 Reviews)</span>                            </div>                        </div>                        <div class="col-md-8 col-lg-9 col-xxxl-10">                            <div class="rating-item position-relative">                                <div class="ratings d-flex align-items-center">                                    <i class="ri-star-fill"></i>                                    <i class="ri-star-fill"></i>                                    <i class="ri-star-fill"></i>                                    <i class="ri-star-fill"></i>                                    <i class="ri-star-fill"></i>                                    <span class="text-body position-relative">(5.00)</span>                                </div>                                <mat-progress-bar mode="determinate" value="80"></mat-progress-bar>                                <span class="number text-body d-block">                                    (120)                                </span>                            </div>                            <div class="rating-item position-relative">                                <div class="ratings d-flex align-items-center">                                    <i class="ri-star-fill"></i>                                    <i class="ri-star-fill"></i>                                    <i class="ri-star-fill"></i>                                    <i class="ri-star-fill"></i>                                    <i class="ri-star-line"></i>                                    <span class="text-body position-relative">(4.00)</span>                                </div>                                <mat-progress-bar mode="determinate" value="40"></mat-progress-bar>                                <span class="number text-body d-block">                                    (25)                                </span>                            </div>                            <div class="rating-item position-relative">                                <div class="ratings d-flex align-items-center">                                    <i class="ri-star-fill"></i>                                    <i class="ri-star-fill"></i>                                    <i class="ri-star-fill"></i>                                    <i class="ri-star-line"></i>                                    <i class="ri-star-line"></i>                                    <span class="text-body position-relative">(3.00)</span>                                </div>                                <mat-progress-bar mode="determinate" value="20"></mat-progress-bar>                                <span class="number text-body d-block">                                    (9)                                </span>                            </div>                            <div class="rating-item position-relative">                                <div class="ratings d-flex align-items-center">                                    <i class="ri-star-fill"></i>                                    <i class="ri-star-fill"></i>                                    <i class="ri-star-line"></i>                                    <i class="ri-star-line"></i>                                    <i class="ri-star-line"></i>                                    <span class="text-body position-relative">(2.00)</span>                                </div>                                <mat-progress-bar mode="determinate" value="8"></mat-progress-bar>                                <span class="number text-body d-block">                                    (3)                                </span>                            </div>                            <div class="rating-item position-relative">                                <div class="ratings d-flex align-items-center">                                    <i class="ri-star-fill"></i>                                    <i class="ri-star-line"></i>                                    <i class="ri-star-line"></i>                                    <i class="ri-star-line"></i>                                    <i class="ri-star-line"></i>                                    <span class="text-body position-relative">(1.00)</span>                                </div>                                <mat-progress-bar mode="determinate" value="2"></mat-progress-bar>                                <span class="number text-body d-block">                                    (1)                                </span>                            </div>                        </div>                    </div>                </div>                <div class="row">                    <div class="col-md-6">                        <div class="review-item mb-25 border-radius">                            <div class="ratings d-flex align-items-center">                                <i class="ri-star-fill"></i>                                <i class="ri-star-fill"></i>                                <i class="ri-star-fill"></i>                                <i class="ri-star-fill"></i>                                <i class="ri-star-fill"></i>                                <span class="text-body position-relative">(5)</span>                            </div>                            <p>                                Risus nulla amet facilisis eu metus nulla. Nisi interdum nec in lectus amet dis. Pulvinar ut vulputate odio venenatis id urna. Nullam elementum id egestas aliquet leo potenti pellentesque vel tortor. Varius integer facilisi vestibulum ante scelerisque adipiscing at turpis ultricies. Ullamcorper dui in in ultricies sodales in sapien. Elit lectus tincidunt tempus platea praesent. Mi dignissim faucibus fringilla egestas.                            </p>                            <div class="user-info d-flex align-items-center">                                <div>                                    <img src="images/users/user1.jpg" alt="user-image">                                </div>                                <div>                                    <span class="d-block">                                        Mark Stjohn                                    </span>                                </div>                            </div>                        </div>                    </div>                    <div class="col-md-6">                        <div class="review-item mb-25 border-radius">                            <div class="ratings d-flex align-items-center">                                <i class="ri-star-fill"></i>                                <i class="ri-star-fill"></i>                                <i class="ri-star-fill"></i>                                <i class="ri-star-fill"></i>                                <i class="ri-star-half-line"></i>                                <span class="text-body position-relative">(4.5)</span>                            </div>                            <p>                                Risus nulla amet facilisis eu metus nulla. Nisi interdum nec in lectus amet dis. Pulvinar ut vulputate odio venenatis id urna. Nullam elementum id egestas aliquet leo potenti pellentesque vel tortor. Varius integer facilisi vestibulum ante scelerisque adipiscing at turpis ultricies. Ullamcorper dui in in ultricies sodales in sapien. Elit lectus tincidunt tempus platea praesent. Mi dignissim faucibus fringilla egestas.                            </p>                            <div class="user-info d-flex align-items-center">                                <div>                                    <img src="images/users/user2.jpg" alt="user-image">                                </div>                                <div>                                    <span class="d-block">                                        Joan Stanley                                    </span>                                </div>                            </div>                        </div>                    </div>                </div>                <div class="your-ratings">                    <h5>                        Your Ratings                    </h5>                    <app-star-rating [(rating)]="selectedRating" />                    <form>                        <mat-form-field class="textarea">                            <mat-label>                                Write comment here...                            </mat-label>                            <textarea matInput placeholder="E.g. It makes me feel..."></textarea>                        </mat-form-field>                        <button mat-button>                            Submit                        </button>                    </form>                </div>            </mat-tab>        </mat-tab-group>    </mat-card-content></mat-card></div>'
+    var COMPONENTS = [{'name': 'AboutComponent', 'selector': 'app-about'},{'name': 'AccordionComponent', 'selector': 'app-accordion'},{'name': 'AccordionExpandCollapseTogglesComponent', 'selector': 'app-accordion-expand-collapse-toggles'},{'name': 'AccountSettingsComponent', 'selector': 'app-account-settings'},{'name': 'AccruedVacationComponent', 'selector': 'app-accrued-vacation'},{'name': 'ActiveCoursesComponent', 'selector': 'app-active-courses'},{'name': 'ActiveLeadsComponent', 'selector': 'app-active-leads'},{'name': 'ActiveProjectComponent', 'selector': 'app-active-project'},{'name': 'ActiveProjectsComponent', 'selector': 'app-active-projects'},{'name': 'ActiveStudentsComponent', 'selector': 'app-active-students'},{'name': 'ActiveUsersComponent', 'selector': 'app-active-users'},{'name': 'ActivityComponent', 'selector': 'app-activity'},{'name': 'AddingRemovingDataWuaabDatasourceComponent', 'selector': 'app-adding-removing-data-wuaab-datasource'},{'name': 'AdditionalInformationComponent', 'selector': 'app-additional-information'},{'name': 'AddNonConformityProductDialogComponent', 'selector': 'app-add-non-conformity-product-dialog'},{'name': 'AddObjectiveDialogComponent', 'selector': 'app-add-objective-dialog'},{'name': 'AddObjectiveGoalDetailDialogComponent', 'selector': 'app-add-objective-goal-detail-dialog'},{'name': 'AddUserComponent', 'selector': 'app-add-user'},{'name': 'AdvanceAccordionComponent', 'selector': 'app-advance-accordion'},{'name': 'AdvanceComponent', 'selector': 'app-advance'},{'name': 'AdvancedElementsComponent', 'selector': 'app-advanced-elements'},{'name': 'AdvancedFormComponent', 'selector': 'app-advanced-form'},{'name': 'AdvanceExpansionComponent', 'selector': 'app-advance-expansion'},{'name': 'AgentInfoComponent', 'selector': 'app-agent-info'},{'name': 'AlertsComponent', 'selector': 'app-alerts'},{'name': 'AllCoursesComponent', 'selector': 'app-all-courses'},{'name': 'AllCoursesComponent', 'selector': 'app-all-courses:not(p)'},{'name': 'AllProjectsComponent', 'selector': 'app-all-projects'},{'name': 'AllProjectsComponent', 'selector': 'app-all-projects:not(pp)'},{'name': 'AllProjectsComponent', 'selector': 'app-all-projects:not(p)'},{'name': 'AllPruchaseRequisitionComponent', 'selector': 'app-all-pruchase-requisition'},{'name': 'ApexchartsComponent', 'selector': 'app-apexcharts'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'ApplicationsComponent', 'selector': 'app-applications'},{'name': 'AppsComponent', 'selector': 'app-apps'},{'name': 'ArDataWuaObservableBasedDatasourceComponent', 'selector': 'app-ar-data-wua-observable-based-datasource'},{'name': 'AreaChartsComponent', 'selector': 'app-area-charts'},{'name': 'AssetsComponent', 'selector': 'app-assets'},{'name': 'AuthenticationComponent', 'selector': 'app-authentication'},{'name': 'AutocompleteComponent', 'selector': 'app-autocomplete'},{'name': 'AutosizeSidenavComponent', 'selector': 'app-autosize-sidenav'},{'name': 'AvatarsComponent', 'selector': 'app-avatars'},{'name': 'AverageDailySalesComponent', 'selector': 'app-average-daily-sales'},{'name': 'AverageEnrollmentRateComponent', 'selector': 'app-average-enrollment-rate'},{'name': 'AveResolutionTimeComponent', 'selector': 'app-ave-resolution-time'},{'name': 'BadgesComponent', 'selector': 'app-badges'},{'name': 'BasicAccordionComponent', 'selector': 'app-basic-accordion'},{'name': 'BasicAreaChartComponent', 'selector': 'app-basic-area-chart'},{'name': 'BasicBoxplotChartComponent', 'selector': 'app-basic-boxplot-chart'},{'name': 'BasicBubbleChartComponent', 'selector': 'app-basic-bubble-chart'},{'name': 'BasicCandlestickChartComponent', 'selector': 'app-basic-candlestick-chart'},{'name': 'BasicColumnChartComponent', 'selector': 'app-basic-column-chart'},{'name': 'BasicComponent', 'selector': 'app-basic'},{'name': 'BasicDatepickerComponent', 'selector': 'app-basic-datepicker'},{'name': 'BasicDialogComponent', 'selector': 'app-basic-dialog'},{'name': 'BasicDrawerComponent', 'selector': 'app-basic-drawer'},{'name': 'BasicElementsComponent', 'selector': 'app-basic-elements'},{'name': 'BasicExpansionComponent', 'selector': 'app-basic-expansion'},{'name': 'BasicExpansionComponent', 'selector': 'app-basic-expansion'},{'name': 'BasicFormComponent', 'selector': 'app-basic-form'},{'name': 'BasicGridListComponent', 'selector': 'app-basic-grid-list'},{'name': 'BasicHeatmapChartComponent', 'selector': 'app-basic-heatmap-chart'},{'name': 'BasicLineChartComponent', 'selector': 'app-basic-line-chart'},{'name': 'BasicMenuComponent', 'selector': 'app-basic-menu'},{'name': 'BasicPieChartComponent', 'selector': 'app-basic-pie-chart'},{'name': 'BasicPolarChartComponent', 'selector': 'app-basic-polar-chart'},{'name': 'BasicRadarChartComponent', 'selector': 'app-basic-radar-chart'},{'name': 'BasicRadialbarChartComponent', 'selector': 'app-basic-radialbar-chart'},{'name': 'BasicRangeAreaChartComponent', 'selector': 'app-basic-range-area-chart'},{'name': 'BasicScatterChartComponent', 'selector': 'app-basic-scatter-chart'},{'name': 'BasicSelectComponent', 'selector': 'app-basic-select'},{'name': 'BasicSnackbarComponent', 'selector': 'app-basic-snackbar'},{'name': 'BasicTableComponent', 'selector': 'app-basic-table'},{'name': 'BasicTableComponent', 'selector': 'app-basic-table'},{'name': 'BasicTimelineChartComponent', 'selector': 'app-basic-timeline-chart'},{'name': 'BasicTreemapChartComponent', 'selector': 'app-basic-treemap-chart'},{'name': 'BestSellerCoursesComponent', 'selector': 'app-best-seller-courses'},{'name': 'BestSellerCoursesComponent', 'selector': 'app-best-seller-courses:not(p)'},{'name': 'BestSellerOfTheMonthComponent', 'selector': 'app-best-seller-of-the-month'},{'name': 'BlankPageComponent', 'selector': 'app-blank-page'},{'name': 'BottomSheetComponent', 'selector': 'app-bottom-sheet'},{'name': 'BottomSheetOverviewExampleSheet', 'selector': './bottom-sheet-overview'},{'name': 'BreadcrumbComponent', 'selector': 'app-breadcrumb'},{'name': 'BrushLineChartComponent', 'selector': 'app-brush-line-chart'},{'name': 'ButtonsComponent', 'selector': 'app-buttons'},{'name': 'ButtonToggleComponent', 'selector': 'app-button-toggle'},{'name': 'CalendarComponent', 'selector': 'app-calendar'},{'name': 'CardsComponent', 'selector': 'app-cards'},{'name': 'CarouselsComponent', 'selector': 'app-carousels'},{'name': 'CContactsComponent', 'selector': 'app-c-contacts'},{'name': 'CCreateContactComponent', 'selector': 'app-c-create-contact'},{'name': 'CCreateDealComponent', 'selector': 'app-c-create-deal'},{'name': 'CCreateLeadComponent', 'selector': 'app-c-create-lead'},{'name': 'CCustomersComponent', 'selector': 'app-c-customers'},{'name': 'CDealsComponent', 'selector': 'app-c-deals'},{'name': 'CEditContactComponent', 'selector': 'app-c-edit-contact'},{'name': 'CEditLeadComponent', 'selector': 'app-c-edit-lead'},{'name': 'ChangePasswordComponent', 'selector': 'app-change-password'},{'name': 'ChatComponent', 'selector': 'app-chat'},{'name': 'ChatProjectsUserComponent', 'selector': 'app-chat-projects-user'},{'name': 'CheckboxComponent', 'selector': 'app-checkbox'},{'name': 'ChipsAutocompleteComponent', 'selector': 'app-chips-autocomplete'},{'name': 'ChipsComponent', 'selector': 'app-chips'},{'name': 'ChipsDragDropComponent', 'selector': 'app-chips-drag-drop'},{'name': 'ChipsWithFormControlComponent', 'selector': 'app-chips-with-form-control'},{'name': 'ChipsWithInputComponent', 'selector': 'app-chips-with-input'},{'name': 'CLeadsComponent', 'selector': 'app-c-leads'},{'name': 'ClientPaymentStatusComponent', 'selector': 'app-client-payment-status'},{'name': 'ClipboardComponent', 'selector': 'app-clipboard'},{'name': 'ClockinsReportComponent', 'selector': 'app-clockins-report'},{'name': 'ColorPickerComponent', 'selector': 'app-color-picker'},{'name': 'ColumnChartsComponent', 'selector': 'app-column-charts'},{'name': 'ComingSoonPageComponent', 'selector': 'app-coming-soon-page'},{'name': 'ComplaintsComponent', 'selector': 'app-complaints'},{'name': 'CompletedProjectsComponent', 'selector': 'app-completed-projects'},{'name': 'CompletionStatusComponent', 'selector': 'app-completion-status'},{'name': 'ComposeComponent', 'selector': 'app-compose'},{'name': 'ConfirmDialogComponent', 'selector': 'app-confirm-dialog'},{'name': 'ConfirmEmailComponent', 'selector': 'app-confirm-email'},{'name': 'ConnectionsComponent', 'selector': 'app-connections'},{'name': 'ContactsComponent', 'selector': 'app-contacts'},{'name': 'ConversionRateComponent', 'selector': 'app-conversion-rate'},{'name': 'CountryStatsComponent', 'selector': 'app-country-stats'},{'name': 'CountryStatsComponent', 'selector': 'app-country-stats:not(p)'},{'name': 'CourseContentComponent', 'selector': 'app-course-content'},{'name': 'CourseInstructorComponent', 'selector': 'app-course-instructor'},{'name': 'CourseRatingsComponent', 'selector': 'app-course-ratings'},{'name': 'CourseSalesComponent', 'selector': 'app-course-sales'},{'name': 'CoursesCategoriesComponent', 'selector': 'app-courses-categories'},{'name': 'CoursesCategoriesComponent', 'selector': 'app-courses-categories:not(p)'},{'name': 'CoursesComponent', 'selector': 'app-courses'},{'name': 'CoursesComponent', 'selector': 'app-courses'},{'name': 'CourseVideosComponent', 'selector': 'app-course-videos'},{'name': 'CreateAnEventComponent', 'selector': 'app-create-an-event'},{'name': 'CrmComponent', 'selector': 'app-crm'},{'name': 'CrmPageComponent', 'selector': 'app-crm-page'},{'name': 'CustomAngleCircleRadialbarChartComponent', 'selector': 'app-custom-angle-circle-radialbar-chart'},{'name': 'CustomErrorstatematcherComponent', 'selector': 'app-custom-errorstatematcher'},{'name': 'CustomerSatisfactionComponent', 'selector': 'app-customer-satisfaction'},{'name': 'CustomizerSettingsComponent', 'selector': 'app-customizer-settings'},{'name': 'CustomSnackbarComponent', 'selector': 'app-custom-snackbar'},{'name': 'DashboardGanttComponent', 'selector': 'app-dashboard-gantt'},{'name': 'DashboardTiemposComponent', 'selector': 'app-dashboard-tiempos'},{'name': 'DashedLineChartComponent', 'selector': 'app-dashed-line-chart'},{'name': 'DataLabelsColumnChartComponent', 'selector': 'app-data-labels-column-chart'},{'name': 'DataTableComponent', 'selector': 'app-data-table'},{'name': 'DatepickerActionButtonsComponent', 'selector': 'app-datepicker-action-buttons'},{'name': 'DatepickerComponent', 'selector': 'app-datepicker'},{'name': 'DatepickerOpenMethodComponent', 'selector': 'app-datepicker-open-method'},{'name': 'DdConnectedSortingComponent', 'selector': 'app-dd-connected-sorting'},{'name': 'DdConnectedSortingGroupComponent', 'selector': 'app-dd-connected-sorting-group'},{'name': 'DdCustomPlaceholderComponent', 'selector': 'app-dd-custom-placeholder'},{'name': 'DdCustomPreviewComponent', 'selector': 'app-dd-custom-preview'},{'name': 'DdDisabledSortingComponent', 'selector': 'app-dd-disabled-sorting'},{'name': 'DdEnterPredicateComponent', 'selector': 'app-dd-enter-predicate'},{'name': 'DdHorizontalSortingComponent', 'selector': 'app-dd-horizontal-sorting'},{'name': 'DdOpenDraggableDialogComponent', 'selector': 'app-dd-open-draggable-dialog'},{'name': 'DdSortingComponent', 'selector': 'app-dd-sorting'},{'name': 'DialogAnimationsComponent', 'selector': 'app-dialog-animations'},{'name': 'DialogAnimationsExampleDialog', 'selector': 'dialog-animations-example-dialog'},{'name': 'DialogComponent', 'selector': 'app-dialog'},{'name': 'DialogContentExampleDialog', 'selector': 'dialog-content-example-dialog'},{'name': 'DialogFromMenuExampleDialog', 'selector': 'dialog-from-menu-dialog'},{'name': 'DialogLaunchedFromMenuComponent', 'selector': 'app-dialog-launched-from-menu'},{'name': 'DialogOverviewExampleDialog', 'selector': 'dialog-overview-example-dialog'},{'name': 'DialogScrollableContentComponent', 'selector': 'app-dialog-scrollable-content'},{'name': 'DigitalEmployeeRecordsComponent', 'selector': 'app-digital-employee-records'},{'name': 'DisabledDatepickerComponent', 'selector': 'app-disabled-datepicker'},{'name': 'DisabledSelectComponent', 'selector': 'app-disabled-select'},{'name': 'DisplayValueComponent', 'selector': 'app-display-value'},{'name': 'DistributedColumnChartComponent', 'selector': 'app-distributed-column-chart'},{'name': 'DividerComponent', 'selector': 'app-divider'},{'name': 'DocumentsComponent', 'selector': 'app-documents'},{'name': 'DpeaYearMonthPickerComponent', 'selector': 'app-dpea-year-month-picker'},{'name': 'DpInlineCalendarComponent', 'selector': 'app-dp-inline-calendar'},{'name': 'DpPaletterColorsComponent', 'selector': 'app-dp-paletter-colors'},{'name': 'DpSelectedValueComponent', 'selector': 'app-dp-selected-value'},{'name': 'DpStartDateComponent', 'selector': 'app-dp-start-date'},{'name': 'DpTouchUiComponent', 'selector': 'app-dp-touch-ui'},{'name': 'DptuMomentJsDatesComponent', 'selector': 'app-dptu-moment-js-dates'},{'name': 'DpwCustomDateClassesComponent', 'selector': 'app-dpw-custom-date-classes'},{'name': 'DpwCustomFormatsComponent', 'selector': 'app-dpw-custom-formats'},{'name': 'DpwCustomIconComponent', 'selector': 'app-dpw-custom-icon'},{'name': 'DpwDifferentLocaleComponent', 'selector': 'app-dpw-different-locale'},{'name': 'DpwFilterValidationComponent', 'selector': 'app-dpw-filter-validation'},{'name': 'DpwMinMaxValidationComponent', 'selector': 'app-dpw-min-max-validation'},{'name': 'DragDropComponent', 'selector': 'app-drag-drop'},{'name': 'DrpComparisonRangesComponent', 'selector': 'app-drp-comparison-ranges'},{'name': 'DrpFormsIntegrationComponent', 'selector': 'app-drp-forms-integration'},{'name': 'DrpwcaSelectionStrategyComponent', 'selector': 'app-drpwca-selection-strategy'},{'name': 'DtwSortingPaginationFilteringComponent', 'selector': 'app-dtw-sorting-pagination-filtering'},{'name': 'DweBackdropSettingComponent', 'selector': 'app-dwe-backdrop-setting'},{'name': 'DynamicallyChangingColumnsDisplayedComponent', 'selector': 'app-dynamically-changing-columns-displayed'},{'name': 'DynamicGridListComponent', 'selector': 'app-dynamic-grid-list'},{'name': 'EarningReportsComponent', 'selector': 'app-earning-reports'},{'name': 'ECartComponent', 'selector': 'app-e-cart'},{'name': 'ECategoriesComponent', 'selector': 'app-e-categories'},{'name': 'ECheckoutComponent', 'selector': 'app-e-checkout'},{'name': 'EcommerceComponent', 'selector': 'app-ecommerce'},{'name': 'EcommercePageComponent', 'selector': 'app-ecommerce-page'},{'name': 'ECreateCategoryComponent', 'selector': 'app-e-create-category'},{'name': 'ECreateOrderComponent', 'selector': 'app-e-create-order'},{'name': 'ECreateProductComponent', 'selector': 'app-e-create-product'},{'name': 'ECreateSellerComponent', 'selector': 'app-e-create-seller'},{'name': 'ECustomerDetailsComponent', 'selector': 'app-e-customer-details'},{'name': 'ECustomersComponent', 'selector': 'app-e-customers'},{'name': 'EditAnEventComponent', 'selector': 'app-edit-an-event'},{'name': 'EditorsComponent', 'selector': 'app-editors'},{'name': 'EEditCategoryComponent', 'selector': 'app-e-edit-category'},{'name': 'EEditProductComponent', 'selector': 'app-e-edit-product'},{'name': 'EmailComponent', 'selector': 'app-email'},{'name': 'EnrolledStudentsComponent', 'selector': 'app-enrolled-students'},{'name': 'EnrolledStudentsComponent', 'selector': 'app-enrolled-students'},{'name': 'EOrderDetailsComponent', 'selector': 'app-e-order-details'},{'name': 'EOrdersComponent', 'selector': 'app-e-orders'},{'name': 'EOrderTrackingComponent', 'selector': 'app-e-order-tracking'},{'name': 'EProductDetailsComponent', 'selector': 'app-e-product-details'},{'name': 'EProductsGridComponent', 'selector': 'app-e-products-grid'},{'name': 'EProductsListComponent', 'selector': 'app-e-products-list'},{'name': 'ERefundsComponent', 'selector': 'app-e-refunds'},{'name': 'EReviewsComponent', 'selector': 'app-e-reviews'},{'name': 'ESellerDetailsComponent', 'selector': 'app-e-seller-details'},{'name': 'ESellersComponent', 'selector': 'app-e-sellers'},{'name': 'EventDetailsComponent', 'selector': 'app-event-details'},{'name': 'EventsListComponent', 'selector': 'app-events-list'},{'name': 'EventsPageComponent', 'selector': 'app-events-page'},{'name': 'ExonerateComponent', 'selector': 'app-exonerate'},{'name': 'ExpansionAsAccordionComponent', 'selector': 'app-expansion-as-accordion'},{'name': 'ExpansionComponent', 'selector': 'app-expansion'},{'name': 'ExternalHistoryItemComponent', 'selector': 'app-external-history-item'},{'name': 'FaqPageComponent', 'selector': 'app-faq-page'},{'name': 'FfThemingComponent', 'selector': 'app-ff-theming'},{'name': 'FfwErrorMessagesComponent', 'selector': 'app-ffw-error-messages'},{'name': 'FfWithHintsComponent', 'selector': 'app-ff-with-hints'},{'name': 'FfWithLabelComponent', 'selector': 'app-ff-with-label'},{'name': 'FfwPrefixSuffixComponent', 'selector': 'app-ffw-prefix-suffix'},{'name': 'FileDropComponent', 'selector': 'app-file-drop'},{'name': 'FileManagerComponent', 'selector': 'app-file-manager'},{'name': 'FileUploadComponent', 'selector': 'app-file-upload'},{'name': 'FileUploaderComponent', 'selector': 'app-file-uploader'},{'name': 'FilterOptionsComponent', 'selector': 'app-filter-options'},{'name': 'FirstResponseTimeComponent', 'selector': 'app-first-response-time'},{'name': 'FooterComponent', 'selector': 'app-footer'},{'name': 'FooterRowTableComponent', 'selector': 'app-footer-row-table'},{'name': 'ForgotPasswordComponent', 'selector': 'app-forgot-password'},{'name': 'FormFieldAppearanceVariantsComponent', 'selector': 'app-form-field-appearance-variants'},{'name': 'FormFieldComponent', 'selector': 'app-form-field'},{'name': 'FormsComponent', 'selector': 'app-forms'},{'name': 'FreeCoursesComponent', 'selector': 'app-free-courses'},{'name': 'FreeCoursesComponent', 'selector': 'app-free-courses:not(p)'},{'name': 'FuelConsumptionComponent', 'selector': 'app-fuel-consumption'},{'name': 'FuelControlComponent', 'selector': 'app-fuel-control'},{'name': 'GalleryPageComponent', 'selector': 'app-gallery-page'},{'name': 'GithubStyleAreaChartComponent', 'selector': 'app-github-style-area-chart'},{'name': 'GradientLineChartComponent', 'selector': 'app-gradient-line-chart'},{'name': 'GradientRadialbarChartComponent', 'selector': 'app-gradient-radialbar-chart'},{'name': 'GridListComponent', 'selector': 'app-grid-list'},{'name': 'HdAgentsComponent', 'selector': 'app-hd-agents'},{'name': 'HdReportsComponent', 'selector': 'app-hd-reports'},{'name': 'HdTicketDetailsComponent', 'selector': 'app-hd-ticket-details'},{'name': 'HdTicketsComponent', 'selector': 'app-hd-tickets'},{'name': 'HeaderComponent', 'selector': 'app-header'},{'name': 'HelpDeskComponent', 'selector': 'app-help-desk'},{'name': 'HelpDeskPageComponent', 'selector': 'app-help-desk-page'},{'name': 'HighlightFirstOptionComponent', 'selector': 'app-highlight-first-option'},{'name': 'HorizontalComponent', 'selector': 'app-horizontal'},{'name': 'HorizontalListboxComponent', 'selector': 'app-horizontal-listbox'},{'name': 'IconComponent', 'selector': 'app-icon'},{'name': 'IconsComponent', 'selector': 'app-icons'},{'name': 'InboxComponent', 'selector': 'app-inbox'},{'name': 'IndirectCostsComponent', 'selector': 'app-indirect-costs'},{'name': 'IndirectCostsFormComponent', 'selector': 'app-indirect-costs-form'},{'name': 'InputComponent', 'selector': 'app-input'},{'name': 'InternalErrorComponent', 'selector': 'app-internal-error'},{'name': 'InvoiceDetailsComponent', 'selector': 'app-invoice-details'},{'name': 'InvoicesComponent', 'selector': 'app-invoices'},{'name': 'InvoicesPageComponent', 'selector': 'app-invoices-page'},{'name': 'KanbanBoardComponent', 'selector': 'app-kanban-board'},{'name': 'LbwComplexObjectAsValuesComponent', 'selector': 'app-lbw-complex-object-as-values'},{'name': 'LbwDisabledOptionsComponent', 'selector': 'app-lbw-disabled-options'},{'name': 'LbwFormsValidationComponent', 'selector': 'app-lbw-forms-validation'},{'name': 'LbwReactiveFormsComponent', 'selector': 'app-lbw-reactive-forms'},{'name': 'LCourseDetailsComponent', 'selector': 'app-l-course-details'},{'name': 'LCoursesComponent', 'selector': 'app-l-courses'},{'name': 'LCreateCourseComponent', 'selector': 'app-l-create-course'},{'name': 'LeadConversationComponent', 'selector': 'app-lead-conversation'},{'name': 'LeadConversionComponent', 'selector': 'app-lead-conversion'},{'name': 'LEditCourseComponent', 'selector': 'app-l-edit-course'},{'name': 'LineAreaChartComponent', 'selector': 'app-line-area-chart'},{'name': 'LineChartsComponent', 'selector': 'app-line-charts'},{'name': 'LineColumnAreaChartComponent', 'selector': 'app-line-column-area-chart'},{'name': 'LineColumnChartComponent', 'selector': 'app-line-column-chart'},{'name': 'LInstructorsComponent', 'selector': 'app-l-instructors'},{'name': 'ListboxComponent', 'selector': 'app-listbox'},{'name': 'ListComponent', 'selector': 'app-list'},{'name': 'ListWithSectionsComponent', 'selector': 'app-list-with-sections'},{'name': 'ListWithSelectionComponent', 'selector': 'app-list-with-selection'},{'name': 'ListWithSingleSelectionComponent', 'selector': 'app-list-with-single-selection'},{'name': 'LmsComponent', 'selector': 'app-lms'},{'name': 'LmsPageComponent', 'selector': 'app-lms-page'},{'name': 'LockScreenComponent', 'selector': 'app-lock-screen'},{'name': 'LogoutComponent', 'selector': 'app-logout'},{'name': 'ManufacturingOrderComponent', 'selector': 'app-manufacturing-order'},{'name': 'ManufacturingOrderDialogComponent', 'selector': 'app-manufacturing-order-dialog'},{'name': 'ManufacturingOrdermktComponent', 'selector': 'app-manufacturingmkt-order'},{'name': 'ManufacturingOrderUploadAttachmentComponent', 'selector': 'app-manufacturing-order-uploadattachment'},{'name': 'MapsPageComponent', 'selector': 'app-maps-page'},{'name': 'MaterialSymbolsComponent', 'selector': 'app-material-symbols'},{'name': 'MediaComponent', 'selector': 'app-media'},{'name': 'MembersPageComponent', 'selector': 'app-members-page'},{'name': 'MenusComponent', 'selector': 'app-menus'},{'name': 'MissingNullValuesAreaChartComponent', 'selector': 'app-missing-null-values-area-chart'},{'name': 'MixedChartsComponent', 'selector': 'app-mixed-charts'},{'name': 'MonochromePolarChartComponent', 'selector': 'app-monochrome-polar-chart'},{'name': 'MoreChartsComponent', 'selector': 'app-more-charts'},{'name': 'MostLeadsComponent', 'selector': 'app-most-leads'},{'name': 'MultipleFuComponent', 'selector': 'app-multiple-fu'},{'name': 'MultipleHeaderFooterRowsComponent', 'selector': 'app-multiple-header-footer-rows'},{'name': 'MultipleRadarChartComponent', 'selector': 'app-multiple-radar-chart'},{'name': 'MultipleRadialbarChartComponent', 'selector': 'app-multiple-radialbar-chart'},{'name': 'MultipleYaxisChartComponent', 'selector': 'app-multiple-yaxis-chart'},{'name': 'MyDriveComponent', 'selector': 'app-my-drive'},{'name': 'MyProfileComponent', 'selector': 'app-my-profile'},{'name': 'NegativeValuesAreaChartComponent', 'selector': 'app-negative-values-area-chart'},{'name': 'NewCustomersThisMonthComponent', 'selector': 'app-new-customers-this-month'},{'name': 'NewLeadsComponent', 'selector': 'app-new-leads'},{'name': 'NewTicketsCreatedComponent', 'selector': 'app-new-tickets-created'},{'name': 'NewUsersComponent', 'selector': 'app-new-users'},{'name': 'NonConformityProductComponent', 'selector': 'app-non-conformity-product'},{'name': 'NonConformityProductDetailComponent', 'selector': 'app-non-conformity-product-detail'},{'name': 'NotFoundComponent', 'selector': 'app-not-found'},{'name': 'NotificationsPageComponent', 'selector': 'app-notifications-page'},{'name': 'ObjectiveGoalComponent', 'selector': 'app-objective-goal'},{'name': 'ObjectivesComponent', 'selector': 'app-objectives'},{'name': 'OptionGroupsComponent', 'selector': 'app-option-groups'},{'name': 'OrderSummaryComponent', 'selector': 'app-order-summary'},{'name': 'OverviewComponent', 'selector': 'app-overview'},{'name': 'OverviewComponent', 'selector': 'app-overview'},{'name': 'PaginationComponent', 'selector': 'app-pagination'},{'name': 'PaidCoursesComponent', 'selector': 'app-paid-courses'},{'name': 'PaidCoursesComponent', 'selector': 'app-paid-courses:not(p)'},{'name': 'PerformanceOfAgentsComponent', 'selector': 'app-performance-of-agents'},{'name': 'PerformanceOfAgentsComponent', 'selector': 'app-performance-of-agents:not(p)'},{'name': 'PersonalComponent', 'selector': 'app-personal'},{'name': 'PieChartsComponent', 'selector': 'app-pie-charts'},{'name': 'PieDonutChartComponent', 'selector': 'app-pie-donut-chart'},{'name': 'PieMonochromeChartComponent', 'selector': 'app-pie-monochrome-chart'},{'name': 'PizzaPartyAnnotatedComponent', 'selector': 'snack-bar-annotated-component-example-snack'},{'name': 'PizzaPartyComponent', 'selector': 'snack-bar-component-example-snack'},{'name': 'PlainInputComponent', 'selector': 'app-plain-input'},{'name': 'planAddDetailDialogComponent', 'selector': 'app-plan-adddetaildialog'},{'name': 'PlanListComponent', 'selector': 'app-plan-list'},{'name': 'PmClientsComponent', 'selector': 'app-pm-clients'},{'name': 'PmCreateProjectComponent', 'selector': 'app-pm-create-project'},{'name': 'PmCreateUserComponent', 'selector': 'app-pm-create-user'},{'name': 'PmEditUserComponent', 'selector': 'app-pm-edit-user'},{'name': 'PmKanbanBoardComponent', 'selector': 'app-pm-kanban-board'},{'name': 'PmProjectOverviewComponent', 'selector': 'app-pm-project-overview'},{'name': 'PmProjectsListComponent', 'selector': 'app-pm-projects-list'},{'name': 'PmTeamsComponent', 'selector': 'app-pm-teams'},{'name': 'PmUsersComponent', 'selector': 'app-pm-users'},{'name': 'PolarChartsComponent', 'selector': 'app-polar-charts'},{'name': 'PolygonRadarChartComponent', 'selector': 'app-polygon-radar-chart'},{'name': 'PProjectsComponent', 'selector': 'app-p-projects'},{'name': 'PricingPageComponent', 'selector': 'app-pricing-page'},{'name': 'PrivacyPolicyComponent', 'selector': 'app-privacy-policy'},{'name': 'ProductDevelopmentComponent', 'selector': 'app-product-development'},{'name': 'ProductsComponent', 'selector': 'app-products'},{'name': 'ProfileComponent', 'selector': 'app-profile'},{'name': 'ProfileInformationComponent', 'selector': 'app-profile-information'},{'name': 'ProfileIntroComponent', 'selector': 'app-profile-intro'},{'name': 'ProfilePageComponent', 'selector': 'app-profile-page'},{'name': 'ProfileSettingsComponent', 'selector': 'app-profile-settings'},{'name': 'ProfitComponent', 'selector': 'app-profit'},{'name': 'ProgressBarComponent', 'selector': 'app-progress-bar'},{'name': 'ProjectDiscussionComponent', 'selector': 'app-project-discussion'},{'name': 'ProjectManagementComponent', 'selector': 'app-project-management'},{'name': 'ProjectManagementPageComponent', 'selector': 'app-project-management-page'},{'name': 'ProjectsAnalysisComponent', 'selector': 'app-projects-analysis'},{'name': 'ProjectsComponent', 'selector': 'app-projects'},{'name': 'ProjectsOverviewComponent', 'selector': 'app-projects-overview'},{'name': 'ProjectsProgressComponent', 'selector': 'app-projects-progress:not(p)'},{'name': 'ProjectsProgressComponent', 'selector': 'app-projects-progress'},{'name': 'ProjectsRoadmapComponent', 'selector': 'app-projects-roadmap:not(p)'},{'name': 'ProjectsRoadmapComponent', 'selector': 'app-projects-roadmap'},{'name': 'PurchaseRequisitionComponent', 'selector': 'app-purchase-requisition'},{'name': 'PurchaseRequisitionFormComponent', 'selector': 'app-purchase-requisition-form'},{'name': 'QuantityCounterComponent', 'selector': 'app-quantity-counter'},{'name': 'RadarChartsComponent', 'selector': 'app-radar-charts'},{'name': 'RadialBarChartsComponent', 'selector': 'app-radial-bar-charts'},{'name': 'RadioComponent', 'selector': 'app-radio'},{'name': 'RadiosWithNgmodelComponent', 'selector': 'app-radios-with-ngmodel'},{'name': 'RangeColumnChartComponent', 'selector': 'app-range-column-chart'},{'name': 'RatioComponent', 'selector': 'app-ratio'},{'name': 'ReadComponent', 'selector': 'app-read'},{'name': 'RecentActivityComponent', 'selector': 'app-recent-activity:not(p)'},{'name': 'RecentActivityComponent', 'selector': 'app-recent-activity'},{'name': 'RecentCustomerRatingComponent', 'selector': 'app-recent-customer-rating'},{'name': 'RecentCustomerRatingComponent', 'selector': 'app-recent-customer-rating:not(p)'},{'name': 'RecentLeadsComponent', 'selector': 'app-recent-leads'},{'name': 'RecentLeadsComponent', 'selector': 'app-recent-leads:not(p)'},{'name': 'RecentOrdersComponent', 'selector': 'app-recent-orders'},{'name': 'RecentOrdersComponent', 'selector': 'app-recent-orders:not(p)'},{'name': 'RemixiconComponent', 'selector': 'app-remixicon'},{'name': 'RequireOptionSelectedComponent', 'selector': 'app-require-option-selected'},{'name': 'ResetPasswordComponent', 'selector': 'app-reset-password'},{'name': 'RevenueComponent', 'selector': 'app-revenue'},{'name': 'RevenueComponent', 'selector': 'app-revenue:not(0)'},{'name': 'RevenueGrowthComponent', 'selector': 'app-revenue-growth'},{'name': 'RevenueGrowthComponent', 'selector': 'app-revenue-growth:not(p)'},{'name': 'RotatedLabelsColumnChartComponent', 'selector': 'app-rotated-labels-column-chart'},{'name': 'RunningProjectsComponent', 'selector': 'app-running-projects'},{'name': 'SalesOverviewComponent', 'selector': 'app-sales-overview'},{'name': 'SbwaAnnotatedCustomComponentComponent', 'selector': 'app-sbwa-annotated-custom-component'},{'name': 'SbwaCustomComponentComponent', 'selector': 'app-sbwa-custom-component'},{'name': 'SbwConfigurablePositionComponent', 'selector': 'app-sbw-configurable-position'},{'name': 'SearchPageComponent', 'selector': 'app-search-page'},{'name': 'SelectComponent', 'selector': 'app-select'},{'name': 'SelectCustomTriggerTextComponent', 'selector': 'app-select-custom-trigger-text'},{'name': 'SelectMultipleSelectionComponent', 'selector': 'app-select-multiple-selection'},{'name': 'SemiCircularGaugeRadialbarChartComponent', 'selector': 'app-semi-circular-gauge-radialbar-chart'},{'name': 'SettingsComponent', 'selector': 'app-settings'},{'name': 'SidebarComponent', 'selector': 'app-sidebar'},{'name': 'SidebarComponent', 'selector': 'app-sidebar'},{'name': 'SidebarComponent', 'selector': 'app-sidebar'},{'name': 'SidenavComponent', 'selector': 'app-sidenav'},{'name': 'SignInComponent', 'selector': 'app-sign-in'},{'name': 'SignUpComponent', 'selector': 'app-sign-up'},{'name': 'SimpleAutocompleteComponent', 'selector': 'app-simple-autocomplete'},{'name': 'SimpleFormFieldComponent', 'selector': 'app-simple-form-field'},{'name': 'SimpleFuComponent', 'selector': 'app-simple-fu'},{'name': 'SlaMonitoringComponent', 'selector': 'app-sla-monitoring'},{'name': 'SlaMonitoringComponent', 'selector': 'app-sla-monitoring:not(p)'},{'name': 'SliderComponent', 'selector': 'app-slider'},{'name': 'SlideToggleComponent', 'selector': 'app-slide-toggle'},{'name': 'SnackbarComponent', 'selector': 'app-snackbar'},{'name': 'SocialPageComponent', 'selector': 'app-social-page'},{'name': 'SplineAreaChartComponent', 'selector': 'app-spline-area-chart'},{'name': 'SqlViewerComponent', 'selector': 'app-sql-viewer'},{'name': 'StackedAreaChartComponent', 'selector': 'app-stacked-area-chart'},{'name': 'StackedChipsComponent', 'selector': 'app-stacked-chips'},{'name': 'StackedColumnChartComponent', 'selector': 'app-stacked-column-chart'},{'name': 'StarRatingComponent', 'selector': 'app-star-rating'},{'name': 'StarterComponent', 'selector': 'app-starter'},{'name': 'StatsComponent', 'selector': 'app-stats'},{'name': 'StDisplaysErrorsItStepsComponent', 'selector': 'app-st-displays-errors-it-steps'},{'name': 'SteplineLineChartComponent', 'selector': 'app-stepline-line-chart'},{'name': 'StepperAnimationsComponent', 'selector': 'app-stepper-animations'},{'name': 'StepperComponent', 'selector': 'app-stepper'},{'name': 'StepperHeaderPositionComponent', 'selector': 'app-stepper-header-position'},{'name': 'StepperLabelBottomPositionComponent', 'selector': 'app-stepper-label-bottom-position'},{'name': 'StepperLazyContentRenderingComponent', 'selector': 'app-stepper-lazy-content-rendering'},{'name': 'StepperOverviewComponent', 'selector': 'app-stepper-overview'},{'name': 'StrockedCircularGaugeRadialbarChartComponent', 'selector': 'app-strocked-circular-gauge-radialbar-chart'},{'name': 'StudentsProgressComponent', 'selector': 'app-students-progress'},{'name': 'StudentsProgressComponent', 'selector': 'app-students-progress:not(p)'},{'name': 'StWithFormsComponent', 'selector': 'app-st-with-forms'},{'name': 'StylingColumnsUtagColumnNamesComponent', 'selector': 'app-styling-columns-utag-column-names'},{'name': 'SwacErrorstatematcherComponent', 'selector': 'app-swac-errorstatematcher'},{'name': 'SwOptionGroupsComponent', 'selector': 'app-sw-option-groups'},{'name': 'SwRequiredStepsComponent', 'selector': 'app-sw-required-steps'},{'name': 'SwResetOptionComponent', 'selector': 'app-sw-reset-option'},{'name': 'TableComponent', 'selector': 'app-table'},{'name': 'TablesComponent', 'selector': 'app-tables'},{'name': 'TableWithFilteringComponent', 'selector': 'app-table-with-filtering'},{'name': 'TableWithPaginationComponent', 'selector': 'app-table-with-pagination'},{'name': 'TableWithSelectionComponent', 'selector': 'app-table-with-selection'},{'name': 'TableWithSortingComponent', 'selector': 'app-table-with-sorting'},{'name': 'TableWithStickyColumnsComponent', 'selector': 'app-table-with-sticky-columns'},{'name': 'TableWithStickyFooterComponent', 'selector': 'app-table-with-sticky-footer'},{'name': 'TableWithStickyHeaderComponent', 'selector': 'app-table-with-sticky-header'},{'name': 'TabsComponent', 'selector': 'app-tabs'},{'name': 'TasksStatsComponent', 'selector': 'app-tasks-stats'},{'name': 'TeamMembersComponent', 'selector': 'app-team-members:not(p)'},{'name': 'TeamMembersComponent', 'selector': 'app-team-members'},{'name': 'TeamMembersComponent', 'selector': 'app-team-members:not(p)'},{'name': 'TeamMembersComponent', 'selector': 'app-team-members'},{'name': 'TeamsComponent', 'selector': 'app-teams'},{'name': 'TermsConditionsComponent', 'selector': 'app-terms-conditions'},{'name': 'TestimonialsPageComponent', 'selector': 'app-testimonials-page'},{'name': 'TgwAsynchronouslyLoadingTcComponent', 'selector': 'app-tgw-asynchronously-loading-tc'},{'name': 'TicketsByChannelComponent', 'selector': 'app-tickets-by-channel'},{'name': 'TicketsByTypeComponent', 'selector': 'app-tickets-by-type'},{'name': 'TicketsClosedComponent', 'selector': 'app-tickets-closed'},{'name': 'TicketsInProgressComponent', 'selector': 'app-tickets-in-progress'},{'name': 'TicketsOpenComponent', 'selector': 'app-tickets-open'},{'name': 'TicketsResolvedComponent', 'selector': 'app-tickets-resolved'},{'name': 'TicketsSolvedAndCreatedComponent', 'selector': 'app-tickets-solved-and-created'},{'name': 'TimelineComponent', 'selector': 'app-timeline'},{'name': 'TimelinePageComponent', 'selector': 'app-timeline-page'},{'name': 'TimeSpendingsComponent', 'selector': 'app-time-spendings'},{'name': 'TmpArtaccountComponent', 'selector': 'app-tmp_art_account'},{'name': 'TmpItemBudgetComponent', 'selector': 'app-tmp_item_budget'},{'name': 'TodaysCourseComponent', 'selector': 'app-todays-course'},{'name': 'ToDoListComponent', 'selector': 'app-to-do-list'},{'name': 'ToDoListComponent', 'selector': 'app-to-do-list:not(pp)'},{'name': 'ToDoListComponent', 'selector': 'app-to-do-list:not(p)'},{'name': 'ToDoListComponent', 'selector': 'app-to-do-list:not(p)'},{'name': 'ToDoListComponent', 'selector': 'app-to-do-list'},{'name': 'ToDoListComponent', 'selector': 'app-to-do-list'},{'name': 'ToolbarComponent', 'selector': 'app-toolbar'},{'name': 'TooltipComponent', 'selector': 'app-tooltip'},{'name': 'TopCustomersComponent', 'selector': 'app-top-customers'},{'name': 'TopCustomersComponent', 'selector': 'app-top-customers:not(p)'},{'name': 'TopInstructorsComponent', 'selector': 'app-top-instructors'},{'name': 'TopInstructorsComponent', 'selector': 'app-top-instructors:not(p)'},{'name': 'TopRatedCoursesComponent', 'selector': 'app-top-rated-courses'},{'name': 'TopRatedCoursesComponent', 'selector': 'app-top-rated-courses:not(p)'},{'name': 'TopSalesLocationsComponent', 'selector': 'app-top-sales-locations'},{'name': 'TopSellersComponent', 'selector': 'app-top-sellers'},{'name': 'TopSellersComponent', 'selector': 'app-top-sellers:not(p)'},{'name': 'TopSellingProductsComponent', 'selector': 'app-top-selling-products'},{'name': 'TopSellingProductsComponent', 'selector': 'app-top-selling-products:not(p)'},{'name': 'TotalCoursesSalesComponent', 'selector': 'app-total-courses-sales'},{'name': 'TotalCustomersComponent', 'selector': 'app-total-customers'},{'name': 'TotalEarningsComponent', 'selector': 'app-total-earnings'},{'name': 'TotalInstructorsComponent', 'selector': 'app-total-instructors'},{'name': 'TotalLeadsComponent', 'selector': 'app-total-leads'},{'name': 'TotalMembersComponent', 'selector': 'app-total-members'},{'name': 'TotalOrdersComponent', 'selector': 'app-total-orders'},{'name': 'TotalOrdersComponent', 'selector': 'app-total-orders'},{'name': 'TotalOrdersComponent', 'selector': 'app-total-orders'},{'name': 'TotalProjectsComponent', 'selector': 'app-total-projects'},{'name': 'TotalProjectsComponent', 'selector': 'app-total-projects'},{'name': 'TotalRefundsComponent', 'selector': 'app-total-refunds'},{'name': 'TotalRevenueComponent', 'selector': 'app-total-revenue'},{'name': 'TotalRevenueComponent', 'selector': 'app-total-revenue'},{'name': 'TotalSalesComponent', 'selector': 'app-total-sales'},{'name': 'TransactionsHistoryComponent', 'selector': 'app-transactions-history'},{'name': 'TransactionsHistoryComponent', 'selector': 'app-transactions-history:not(p)'},{'name': 'TreeComponent', 'selector': 'app-tree'},{'name': 'TwaShowHideDelayComponent', 'selector': 'app-twa-show-hide-delay'},{'name': 'TwDynamicDataComponent', 'selector': 'app-tw-dynamic-data'},{'name': 'TwExpandableRowsComponent', 'selector': 'app-tw-expandable-rows'},{'name': 'TwFlatNodesComponent', 'selector': 'app-tw-flat-nodes'},{'name': 'TwMaterialDesignRipplesComponent', 'selector': 'app-tw-material-design-ripples'},{'name': 'TwNestedNodesComponent', 'selector': 'app-tw-nested-nodes'},{'name': 'TwPartiallyLoadedDataComponent', 'selector': 'app-tw-partially-loaded-data'},{'name': 'TwReOrderableColumnsComponent', 'selector': 'app-tw-re-orderable-columns'},{'name': 'TypographyComponent', 'selector': 'app-typography'},{'name': 'UiElementsComponent', 'selector': 'app-ui-elements'},{'name': 'UploadPlanDialogComponent', 'selector': 'app-upload-plan-dialog'},{'name': 'UserProfileComponent', 'selector': 'app-user-profile'},{'name': 'UsersComponent', 'selector': 'app-users'},{'name': 'UsersListComponent', 'selector': 'app-users-list'},{'name': 'UsersPageComponent', 'selector': 'app-users-page'},{'name': 'UtilitiesComponent', 'selector': 'app-utilities'},{'name': 'UtwaCustomLabelTemplateComponent', 'selector': 'app-utwa-custom-label-template'},{'name': 'VacationAssociatesComponent', 'selector': 'app-vaction-associates'},{'name': 'VacationEditDialogComponent', 'selector': 'app-vacation-edit-dialog'},{'name': 'VacationReportComponent', 'selector': 'app-vacation-report'},{'name': 'VacationReportPayComponent', 'selector': 'app-vacation-report-pay'},{'name': 'VacationRequestComponent', 'selector': 'app-vacation-request'},{'name': 'VacationRequestDialogComponent', 'selector': 'app-vacation-request-dialog'},{'name': 'VacationSupervisorComponent', 'selector': 'app-vaction-supervisor'},{'name': 'VerticalComponent', 'selector': 'app-vertical'},{'name': 'VideoCoursesComponent', 'selector': 'app-video-courses'},{'name': 'VideosComponent', 'selector': 'app-videos'},{'name': 'WelcomeComponent', 'selector': 'app-welcome:not(p)'},{'name': 'WelcomeComponent', 'selector': 'app-welcome'},{'name': 'WelcomeComponent', 'selector': 'app-welcome'},{'name': 'WidgetsComponent', 'selector': 'app-widgets'},{'name': 'WizardComponent', 'selector': 'app-wizard'},{'name': 'WorkCardComponent', 'selector': 'app-work-card'},{'name': 'WorkingScheduleComponent', 'selector': 'app-working-schedule:not(p)'},{'name': 'WorkingScheduleComponent', 'selector': 'app-working-schedule'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'EProductDetailsComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'EProductDetailsComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

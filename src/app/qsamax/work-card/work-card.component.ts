@@ -24,7 +24,7 @@ import { environment } from '../../../environments/environment';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { DigitalEmployeeRecordsComponent } from './employee/digital-employee-records.component';
-
+import { firstValueFrom } from 'rxjs';
 
 
 @Component({
@@ -62,6 +62,7 @@ export class WorkCardComponent implements OnInit {
     'nombre',
     'posicion',
     'puesto',
+    'planilla',
     'fechaingreso',
     'dni',
     'acciones'
@@ -72,19 +73,50 @@ export class WorkCardComponent implements OnInit {
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
 
+  planillas: string[] = [];
+planillaSeleccionada = '';
+textoBusqueda = '';
+
+
   constructor(private workCardService: WorkCardService
     , private dialog: MatDialog, private http: HttpClient
     , private snackBar: MatSnackBar
   ) {}
 
-  ngOnInit(): void {
+  ngOnInitb(): void {
     this.loadRequests();
   }
 
+  ngOnInit(): void {
+  // El filtro combina planilla + texto
+  this.dataSource.filterPredicate = (row: any, filtro: string) => {
+    const f = JSON.parse(filtro);
+    const coincidePlanilla = !f.planilla || row.planilla === f.planilla;
+    const texto = Object.values(row).join(' ').toLowerCase();
+    return coincidePlanilla && texto.includes(f.texto);
+  };
+  this.loadRequests();
+}
+
+
 
 // En work-card.component.ts
-
 loadRequests(): void {
+  this.isLoading = true;
+  this.workCardService.getRegisteredRequests().subscribe({
+    next: (data) => {
+      this.dataSource.data = data;
+      // lista única de planillas para el selector
+      this.planillas = [...new Set(data.map((e: any) => e.planilla).filter(Boolean))].sort() as string[];
+      this.isLoading = false;
+      setTimeout(() => { if (this.paginator) this.dataSource.paginator = this.paginator; });
+    },
+    error: () => { this.isLoading = false; },
+  });
+}
+
+
+loadRequestsb(): void {
   this.isLoading = true; // Inicia el estado de carga
   this.workCardService.getRegisteredRequests().subscribe({
     next: (data) => {
@@ -109,7 +141,7 @@ loadRequests(): void {
 
 
 // Mejora el filtro para que reinicie la paginación al buscar
-applyFilter(event: Event): void {
+applyFilterb(event: Event): void {
   const filterValue = (event.target as HTMLInputElement).value;
   this.dataSource.filter = filterValue.trim().toLowerCase();
 
@@ -118,6 +150,16 @@ applyFilter(event: Event): void {
     this.dataSource.paginator.firstPage();
   }
 }
+
+applyFilter(event?: Event): void {
+  if (event) this.textoBusqueda = (event.target as HTMLInputElement).value.trim().toLowerCase();
+  this.dataSource.filter = JSON.stringify({
+    planilla: this.planillaSeleccionada,
+    texto: this.textoBusqueda,
+  });
+  this.dataSource.paginator?.firstPage();
+}
+
 
 
   exportToExcel(): void {
@@ -129,9 +171,79 @@ applyFilter(event: Event): void {
 
 
 
-    // lista-empleados.component.ts
+  async descargarTodos() {
+  const codigos = this.dataSource.filteredData.map((e: any) => e.codigo);
+  if (!codigos.length) return;
+
+  const TAM = 50;
+  const nombre = (this.planillaSeleccionada || 'todos').replace(/\s+/g, '_');
+  this.isLoading = true;
+
+  try {
+    for (let i = 0; i < codigos.length; i += TAM) {
+      const lote = codigos.slice(i, i + TAM);
+      const blob = await firstValueFrom(this.workCardService.getCarnetsLote(lote));
+
+      const url = URL.createObjectURL(new Blob([blob], { type: 'application/zip' }));
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `carnets_${nombre}_${i / TAM + 1}.zip`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    }
+    this.snackBar.open(`${codigos.length} carnets generados`, 'Cerrar', { duration: 4000 });
+  } catch {
+    this.snackBar.open('No se pudo generar el lote.', 'Cerrar', { duration: 5000 });
+  } finally {
+    this.isLoading = false;
+  }
+}
+
 
 generarCarnet(codigo: string) {
+  this.loadingId = codigo;
+
+  this.workCardService.getCarnetEmpleado(codigo).subscribe({
+    next: (res) => {
+      const url = URL.createObjectURL(new Blob([res], { type: 'application/pdf' }));
+
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `carnet_${codigo}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+
+      setTimeout(() => URL.revokeObjectURL(url), 60_000); // no revocar de inmediato
+
+      this.snackBar.open('Carnet generado con éxito', 'Cerrar', {
+        duration: 3000, horizontalPosition: 'center', verticalPosition: 'top',
+      });
+      this.loadingId = null;
+    },
+    error: (err) => {
+      console.error('Error al generar el carnet:', err);
+      this.snackBar.open('No se pudo generar el carnet. Intente de nuevo.', 'Cerrar', { duration: 5000 });
+      this.loadingId = null; // antes no se reiniciaba y el botón quedaba cargando
+    },
+  });
+}
+
+
+verCarnet(codigo: string) {
+  this.loadingId = codigo;
+  this.workCardService.getCarnetEmpleado(codigo).subscribe({
+    next: (res) => {
+      const url = URL.createObjectURL(new Blob([res], { type: 'application/pdf' }));
+      window.open(url, '_blank');
+      this.loadingId = null;
+    },
+    error: () => { this.loadingId = null; },
+  });
+}
+    // lista-empleados.component.ts
+
+generarCarnetb(codigo: string) {
 
     this.loadingId = codigo;
 
@@ -165,6 +277,8 @@ generarCarnet(codigo: string) {
     }
   });
 }
+
+
 
   openDigitalRecords(row: any): void {
     this.dialog.open(DigitalEmployeeRecordsComponent, {

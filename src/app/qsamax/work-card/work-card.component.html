@@ -17,6 +17,19 @@
   <mat-card-header>
     <mat-card-title>
 
+      <mat-form-field appearance="outline" class="me-2">
+  <mat-label>Planilla</mat-label>
+  <mat-select [(ngModel)]="planillaSeleccionada" name="planilla" (selectionChange)="applyFilter()">
+    <mat-option value="">Todas</mat-option>
+    <mat-option *ngFor="let p of planillas" [value]="p">{{ p }}</mat-option>
+  </mat-select>
+</mat-form-field>
+
+<button mat-raised-button color="primary" (click)="descargarTodos()"
+        [disabled]="isLoading || !dataSource.filteredData.length">
+  <mat-icon>download</mat-icon>
+  Descargar carnets ({{ dataSource.filteredData.length }})
+</button>
   
 
       <button mat-stroked-button color="primary" (click)="exportToExcel()">
@@ -72,6 +85,11 @@
           <th mat-header-cell *matHeaderCellDef> dni </th>
           <td mat-cell *matCellDef="let row">{{ row.dni }}</td>
         </ng-container>
+
+        <ng-container matColumnDef="planilla">
+  <th mat-header-cell *matHeaderCellDef> Planilla </th>
+  <td mat-cell *matCellDef="let row">{{ row.planilla }}</td>
+</ng-container>
 
        
        

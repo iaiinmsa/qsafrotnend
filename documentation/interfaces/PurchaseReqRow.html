@@ -1,0 +1,875 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>daxa documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">daxa documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  PurchaseReqRow</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/qsamax/OPL/purchase-requisition/reports/all-pruchase-requisition/all-pruchase-requisition.component.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" 
+                class="nav-link"
+                
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+
+
+            </div>
+
+    <div class="tab-pane fade " id="api"><section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+            <tr>
+                <td class="col-md-3">
+                    <h6><b>Properties</b></h6>
+                </td>
+                <td class="col-md-9">
+                    <ul class="index-list">
+                        <li>
+                                <a href="#comentario" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">comentario</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#detalles" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">detalles</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#estado" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">estado</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#fecha" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">fecha</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#items" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">items</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#numero" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">numero</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#usoEspecifico" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">usoEspecifico</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#usuario" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">usuario</span>
+                                </a>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+
+
+    <section data-compodoc="block-properties">
+        <h3 id="inputs">Properties</h3>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="comentario"></a>
+                                <span class="name "><b>comentario</b>
+                                    <a href="#comentario">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>comentario:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/reports/all-pruchase-requisition/all-pruchase-requisition.component.ts:31</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="detalles"></a>
+                                <span class="name "><b>detalles</b>
+                                    <a href="#detalles">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>detalles:     <code>any[]</code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>    <code>any[]</code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/reports/all-pruchase-requisition/all-pruchase-requisition.component.ts:34</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="estado"></a>
+                                <span class="name "><b>estado</b>
+                                    <a href="#estado">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>estado:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="28" class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/reports/all-pruchase-requisition/all-pruchase-requisition.component.ts:28</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="fecha"></a>
+                                <span class="name "><b>fecha</b>
+                                    <a href="#fecha">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>fecha:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="30" class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/reports/all-pruchase-requisition/all-pruchase-requisition.component.ts:30</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="items"></a>
+                                <span class="name "><b>items</b>
+                                    <a href="#items">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>items:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/reports/all-pruchase-requisition/all-pruchase-requisition.component.ts:33</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="numero"></a>
+                                <span class="name "><b>numero</b>
+                                    <a href="#numero">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>numero:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="27" class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/reports/all-pruchase-requisition/all-pruchase-requisition.component.ts:27</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="usoEspecifico"></a>
+                                <span class="name "><b>usoEspecifico</b>
+                                    <a href="#usoEspecifico">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>usoEspecifico:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/reports/all-pruchase-requisition/all-pruchase-requisition.component.ts:32</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="usuario"></a>
+                                <span class="name "><b>usuario</b>
+                                    <a href="#usuario">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>usuario:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/app/qsamax/OPL/purchase-requisition/reports/all-pruchase-requisition/all-pruchase-requisition.component.ts:29</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+    </section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnInit, ViewChild, AfterViewInit } from &#x27;@angular/core&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule } from &#x27;@angular/forms&#x27;;
+import { MatTableDataSource } from &#x27;@angular/material/table&#x27;;
+import { MatPaginator } from &#x27;@angular/material/paginator&#x27;;
+import { MatCardModule } from &#x27;@angular/material/card&#x27;;
+import { MatButtonModule } from &#x27;@angular/material/button&#x27;;
+import { MatIconModule } from &#x27;@angular/material/icon&#x27;;
+import { MatSelectModule } from &#x27;@angular/material/select&#x27;;
+import { MatInputModule } from &#x27;@angular/material/input&#x27;;
+import { MatSlideToggleModule } from &#x27;@angular/material/slide-toggle&#x27;;
+import { MatTableModule } from &#x27;@angular/material/table&#x27;;
+import { MatPaginatorModule } from &#x27;@angular/material/paginator&#x27;;
+import { MatProgressSpinnerModule } from &#x27;@angular/material/progress-spinner&#x27;;
+import { MatSnackBar, MatSnackBarModule } from &#x27;@angular/material/snack-bar&#x27;;
+import { RouterModule } from &#x27;@angular/router&#x27;;
+
+
+import { lastValueFrom, map, Observable, startWith } from &#x27;rxjs&#x27;;
+import { PurchaseRequisitionService } from &#x27;../../purchase-requisition.service&#x27;;
+import { User } from &#x27;../../../../../models/auth.interfaces&#x27;;
+import { MatAutocompleteModule, MatAutocompleteSelectedEvent } from &#x27;@angular/material/autocomplete&#x27;;
+
+// Interfaz para la fila de la tabla
+interface PurchaseReqRow {
+  numero: number;
+  estado: string;
+  usuario: string;
+  fecha: string;
+  comentario: string;
+  usoEspecifico: string;
+  items: number; // cantidad de artículos
+  detalles: any[]; // guardamos detalles para exportación o vista
+}
+
+@Component({
+  selector: &#x27;app-all-pruchase-requisition&#x27;,
+  standalone: true,
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    RouterModule,
+    MatCardModule,
+    MatButtonModule,
+    MatIconModule,
+    MatSelectModule,
+    MatInputModule,
+    MatSlideToggleModule,
+    MatTableModule,
+    MatPaginatorModule,
+    MatProgressSpinnerModule,
+    MatSnackBarModule,
+    MatAutocompleteModule
+  ],
+  templateUrl: &#x27;./all-pruchase-requisition.component.html&#x27;,
+  styleUrls: [&#x27;./all-pruchase-requisition.component.scss&#x27;],
+})
+export class AllPruchaseRequisitionComponent implements OnInit, AfterViewInit {
+  displayedColumns: string[] &#x3D; [
+    &#x27;numero&#x27;,
+    &#x27;estado&#x27;,
+    &#x27;usuario&#x27;,
+    &#x27;fecha&#x27;,
+    &#x27;comentario&#x27;,
+    &#x27;usoEspecifico&#x27;,
+    &#x27;items&#x27;,
+    &#x27;acciones&#x27;,
+  ];
+
+  dataSource &#x3D; new MatTableDataSource&lt;PurchaseReqRow&gt;([]);
+  @ViewChild(MatPaginator) paginator!: MatPaginator;
+
+  form: FormGroup;
+  isLoading &#x3D; false;
+
+   userSearchControl &#x3D; new FormControl(&#x27;&#x27;);
+  // Lista completa de usuarios
+  allUsers: User[] &#x3D; [];
+  // Observable con los usuarios filtrados
+  filteredUsers$!: Observable&lt;User[]&gt;;
+
+  // Opciones para el select de tipo de vista
+  tiposVista &#x3D; [
+    { value: &#x27;pendientes_revisar_jefe&#x27;, label: &#x27;Pendientes revisar (Jefe)&#x27; },
+    { value: &#x27;pendientes_autorizar&#x27;, label: &#x27;Pendientes autorizar&#x27; },
+    { value: &#x27;pendientes_aprobar&#x27;, label: &#x27;Pendientes aprobar&#x27; },
+    { value: &#x27;mis_solicitudes&#x27;, label: &#x27;Mis solicitudes&#x27; },
+    { value: &#x27;uso_especifico&#x27;, label: &#x27;Uso específico&#x27; },
+    { value: &#x27;pendientes_finalizar&#x27;, label: &#x27;Pendientes finalizar&#x27; },
+  ];
+
+  constructor(
+    private fb: FormBuilder,
+    private reportesService: PurchaseRequisitionService ,
+    private snackBar: MatSnackBar
+  ) {
+    this.form &#x3D; this.fb.group({
+      tipoVista: [&#x27;pendientes_revisar_jefe&#x27;],
+      usuarioParam: [&#x27;&#x27;],
+      isHistorial: [false],
+    });
+  }
+
+  ngOnInit(): void {
+   // this.cargarDatos();
+   this.cargarUsuarios(); // carga inicial de usuarios
+    this.inicializarFiltroUsuarios();
+  }
+
+  ngAfterViewInit(): void {
+    this.dataSource.paginator &#x3D; this.paginator;
+  }
+
+  async cargarUsuarios(): Promise&lt;void&gt; {
+    try {
+      const users &#x3D; await lastValueFrom(this.reportesService.getcargarUsuarios());
+      this.allUsers &#x3D; users;
+    } catch (error) {
+      this.snackBar.open(&#x27;Error al cargar los usuarios&#x27;, &#x27;Cerrar&#x27;, { duration: 3000 });
+    }
+  }
+
+
+
+  async cargarDatos(): Promise&lt;void&gt; {
+    this.isLoading &#x3D; true;
+    const { tipoVista, usuarioParam, isHistorial } &#x3D; this.form.value;
+
+    console.log(&#x27;Cargando datos con:&#x27;, { tipoVista, usuarioParam, isHistorial });
+
+    
+
+    try {
+     const data &#x3D; await lastValueFrom(
+      this.reportesService.getBandejaTareas(
+        tipoVista,
+        usuarioParam ,
+        usuarioParam || &#x27;&#x27;,   // string (vacío si no se proporciona)
+        isHistorial           // boolean
+      )
+    );
+    
+
+
+
+
+      // Transformamos la respuesta agrupada a filas planas
+      this.dataSource.data &#x3D; data.map((solicitud: any) &#x3D;&gt; ({
+        numero: solicitud.numero,
+        estado: solicitud.estado,
+        usuario: solicitud.usuario,
+        fecha: solicitud.fecha,
+        comentario: solicitud.comentario || &#x27;&#x27;,
+        usoEspecifico: solicitud.usoEspecifico || &#x27;&#x27;,
+        items: solicitud.detalles?.length || 0,
+        detalles: solicitud.detalles || [],
+      }));
+
+      if (this.paginator) {
+        this.paginator.firstPage();
+      }
+    } catch (error) {
+      this.snackBar.open(&#x27;Error al cargar los datos&#x27;, &#x27;Cerrar&#x27;, { duration: 3000 });
+      this.dataSource.data &#x3D; [];
+    } finally {
+      this.isLoading &#x3D; false;
+    }
+  }
+
+
+
+
+  private inicializarFiltroUsuarios(): void {
+    this.filteredUsers$ &#x3D; this.userSearchControl.valueChanges.pipe(
+      startWith(&#x27;&#x27;),
+      map(value &#x3D;&gt; this._filter(value || &#x27;&#x27;))
+    );
+  }
+
+
+    private _filter(value: string): User[] {
+    const filterValue &#x3D; value.toLowerCase();
+    return this.allUsers.filter(user &#x3D;&gt;
+      user.name.toLowerCase().includes(filterValue) ||
+      user.email.toLowerCase().includes(filterValue)
+    );
+  }
+
+
+ onUserSelected(event: MatAutocompleteSelectedEvent): void {
+  const email &#x3D; event.option.value as string;
+  console.log(&#x27;Usuario seleccionado:&#x27;, email);
+  this.form.get(&#x27;usuarioParam&#x27;)?.setValue(email);
+  this.userSearchControl.setValue(email, { emitEvent: false });
+}
+
+
+
+  limpiarUsuario(): void {
+    this.userSearchControl.setValue(&#x27;&#x27;, { emitEvent: false });
+    this.form.get(&#x27;usuarioParam&#x27;)?.setValue(&#x27;&#x27;);
+    // Vuelve a mostrar todos los usuarios
+    this.filteredUsers$ &#x3D; this.userSearchControl.valueChanges.pipe(
+      startWith(&#x27;&#x27;),
+      map(value &#x3D;&gt; this._filter(value || &#x27;&#x27;))
+    );
+  }
+
+
+
+    
+  
+
+  exportToExcel(): void {
+    // Implementa aquí la exportación (usa una librería como xlsx o un servicio)
+    // Ejemplo simple: generar CSV
+    const rows &#x3D; this.dataSource.data;
+    if (rows.length &#x3D;&#x3D;&#x3D; 0) {
+      this.snackBar.open(&#x27;No hay datos para exportar&#x27;, &#x27;Cerrar&#x27;, { duration: 2000 });
+      return;
+    }
+
+    // Crear contenido CSV
+    const headers &#x3D; this.displayedColumns.filter(c &#x3D;&gt; c !&#x3D;&#x3D; &#x27;acciones&#x27;).join(&#x27;;&#x27;);
+    const csvRows &#x3D; rows.map(row &#x3D;&gt;
+      [row.numero, row.estado, row.usuario, row.fecha, row.comentario, row.usoEspecifico, row.items].join(&#x27;;&#x27;)
+    );
+    const csvContent &#x3D; [headers, ...csvRows].join(&#x27;\n&#x27;);
+    const blob &#x3D; new Blob([csvContent], { type: &#x27;text/csv;charset&#x3D;utf-8;&#x27; });
+    const link &#x3D; document.createElement(&#x27;a&#x27;);
+    link.href &#x3D; URL.createObjectURL(blob);
+    link.download &#x3D; &#x60;reporte_solicitudes_${new Date().toISOString().slice(0,10)}.csv&#x60;;
+    link.click();
+    this.snackBar.open(&#x27;Archivo exportado&#x27;, &#x27;Cerrar&#x27;, { duration: 2000 });
+  }
+
+
+}</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'PurchaseReqRow.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

@@ -1,26 +1,49 @@
-/* Agrega esto en tu archivo de estilos CSS/SCSS */
+/* ===== Detalle expandible ===== */
 .objective-detail-container {
   overflow: hidden;
 }
 
-/* Opcional: Para asegurar que el botón no se vea raro al animar */
 .detail-td {
   padding: 0 !important;
 }
 
-
+/* ===== Panel de tarjetas ===== */
 .counters-panel {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 12px;
 }
 
 .counter-card {
-background-color: var(--mat-card-background-color, #fff);
-  color: var(--mat-card-color, #333);
+  border: none;
+  border-left: 4px solid var(--etapa-color, transparent);
   border-radius: 10px;
   padding: 14px;
   text-align: center;
+  font: inherit;
+  cursor: pointer;
+  background-color: var(--mat-card-background-color, #fff);
+  color: var(--mat-card-color, #333);
+  transition: transform .15s, box-shadow .15s, background-color .15s;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--etapa-color, #3f51b5);
+    outline-offset: 2px;
+  }
+
+  &.active {
+    background-color: color-mix(in srgb, var(--etapa-color, #3f51b5) 10%, var(--mat-card-background-color, #fff));
+    box-shadow: 0 0 0 2px var(--etapa-color, #3f51b5);
+
+    .counter-value {
+      color: var(--etapa-color, #3f51b5);
+    }
+  }
 }
 
 .counter-value {
@@ -36,11 +59,43 @@ background-color: var(--mat-card-background-color, #fff);
   text-transform: uppercase;
 }
 
+/* ===== Indicador de filtro activo ===== */
+.filtro-activo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  background-color: var(--mat-card-background-color, #fff);
+  color: var(--mat-card-color, #333);
+}
 
-.tarjeta-estadistica {
-    /* Elimina esto: background-color: #ffffff; */
-    
-    /* Usa las variables de tu tema */
-    background-color: var(--color-fondo-panel); 
-    color: var(--color-texto-principal);
+.filtro-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ===== Ordenamiento ===== */
+.mat-sort-header-container {
+  white-space: nowrap;
+}
+
+/* ===== Badges de estado ===== */
+:host ::ng-deep {
+  .estado-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .estado-badge.badge-emitida    { background: #eceff1 !important; color: #546e7a !important; }
+  .estado-badge.badge-revision   { background: #fff3e0 !important; color: #e65100 !important; }
+  .estado-badge.badge-autorizada { background: #e3f2fd !important; color: #1565c0 !important; }
+  .estado-badge.badge-aceptada   { background: #e8f5e9 !important; color: #2e7d32 !important; }
+  .estado-badge.badge-detenida   { background: #ffebee !important; color: #c62828 !important; }
 }

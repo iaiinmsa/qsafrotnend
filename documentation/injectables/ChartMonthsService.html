@@ -1,0 +1,2286 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>daxa documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">daxa documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content injectable">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Injectables</li>
+  <li class="breadcrumb-item" >ChartMonthsService</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/apexcharts/area-charts/github-style-area-chart/chart-months.service.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" 
+                class="nav-link"
+                
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+
+
+        <section data-compodoc="block-metadata">
+            <h3>Metadata</h3>
+            <table class="table table-sm table-hover metadata">
+                <tbody>
+                    <tr>
+                        <td class="col-md-3">providedIn</td>
+                        <td class="col-md-9"><code>root</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+
+            </div>
+
+    <div class="tab-pane fade " id="api">
+            <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#isBrowser" >isBrowser</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#loadChart" >loadChart</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+
+</section>
+
+            <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(platformId: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="9" class="link-to-prism">src/app/apexcharts/area-charts/github-style-area-chart/chart-months.service.ts:9</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>platformId</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+            <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadChart"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>loadChart</b></span>
+                        <a href="#loadChart"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>loadChart()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="15"
+                                    class="link-to-prism">src/app/apexcharts/area-charts/github-style-area-chart/chart-months.service.ts:15</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Promise&lt;void&gt;</code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+            <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isBrowser"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>isBrowser</b></span>
+                        <a href="#isBrowser"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="9" class="link-to-prism">src/app/apexcharts/area-charts/github-style-area-chart/chart-months.service.ts:9</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Injectable, Inject, PLATFORM_ID } from &#x27;@angular/core&#x27;;
+import { isPlatformBrowser } from &#x27;@angular/common&#x27;;
+
+@Injectable({
+    providedIn: &#x27;root&#x27;
+})
+export class ChartMonthsService {
+
+    private isBrowser: boolean;
+
+    constructor(@Inject(PLATFORM_ID) private platformId: any) {
+        this.isBrowser &#x3D; isPlatformBrowser(this.platformId);
+    }
+
+    async loadChart(): Promise&lt;void&gt; {
+        if (this.isBrowser) {
+            try {
+                // Dynamically import ApexCharts
+                const ApexCharts &#x3D; (await import(&#x27;apexcharts&#x27;)).default;
+
+                // Define chart options
+                const options &#x3D; {
+                    series: [
+                        {
+                            name: &quot;commits&quot;,
+                            data: [
+                                {
+                                    x: 1352592000000,
+                                    a: 306,
+                                    d: 33,
+                                    y: 13
+                                },
+                                {
+                                    x: 1353196800000,
+                                    a: 77,
+                                    d: 41,
+                                    y: 11
+                                },
+                                {
+                                    x: 1353801600000,
+                                    a: 97,
+                                    d: 52,
+                                    y: 13
+                                },
+                                {
+                                    x: 1354406400000,
+                                    a: 349,
+                                    d: 231,
+                                    y: 27
+                                },
+                                {
+                                    x: 1355011200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1355616000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1356220800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1356825600000,
+                                    a: 93,
+                                    d: 16,
+                                    y: 12
+                                },
+                                {
+                                    x: 1357430400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1358035200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1358640000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1359244800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1359849600000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1360454400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1361059200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1361664000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1362268800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1362873600000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1363478400000,
+                                    a: 47,
+                                    d: 20,
+                                    y: 6
+                                },
+                                {
+                                    x: 1364083200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1364688000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1365292800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1365897600000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1366502400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1367107200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1367712000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1368316800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1368921600000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1369526400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1370131200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1370736000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1371340800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1371945600000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1372550400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1373155200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1373760000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1374364800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1374969600000,
+                                    a: 22,
+                                    d: 16,
+                                    y: 9
+                                },
+                                {
+                                    x: 1375574400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1376179200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1376784000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1377388800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1377993600000,
+                                    a: 104,
+                                    d: 79,
+                                    y: 12
+                                },
+                                {
+                                    x: 1378598400000,
+                                    a: 60,
+                                    d: 17,
+                                    y: 9
+                                },
+                                {
+                                    x: 1379203200000,
+                                    a: 27,
+                                    d: 36,
+                                    y: 3
+                                },
+                                {
+                                    x: 1379808000000,
+                                    a: 283,
+                                    d: 199,
+                                    y: 20
+                                },
+                                {
+                                    x: 1380412800000,
+                                    a: 1,
+                                    d: 1,
+                                    y: 1
+                                },
+                                {
+                                    x: 1381017600000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1381622400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1382227200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1382832000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1383436800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1384041600000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1384646400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1385251200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1385856000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1386460800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1387065600000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1387670400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1388275200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1388880000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1389484800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1390089600000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1390694400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1391299200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1391904000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1392508800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1393113600000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1393718400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1394323200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1394928000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1395532800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1396137600000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1396742400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1397347200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1397952000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1398556800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1399161600000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1399766400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1400371200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1400976000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1401580800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1402185600000,
+                                    a: 115,
+                                    d: 38,
+                                    y: 11
+                                },
+                                {
+                                    x: 1402790400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1403395200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1404000000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1404604800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1405209600000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1405814400000,
+                                    a: 598,
+                                    d: 209,
+                                    y: 34
+                                },
+                                {
+                                    x: 1406419200000,
+                                    a: 195,
+                                    d: 119,
+                                    y: 18
+                                },
+                                {
+                                    x: 1407024000000,
+                                    a: 174,
+                                    d: 54,
+                                    y: 13
+                                },
+                                {
+                                    x: 1407628800000,
+                                    a: 1,
+                                    d: 1,
+                                    y: 1
+                                },
+                                {
+                                    x: 1408233600000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1408838400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1409443200000,
+                                    a: 2,
+                                    d: 2,
+                                    y: 1
+                                },
+                                {
+                                    x: 1410048000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1410652800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1411257600000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1411862400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1412467200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1413072000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1413676800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1414281600000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1414886400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1415491200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1416096000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1416700800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1417305600000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1417910400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1418515200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1419120000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1419724800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1420329600000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1420934400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1421539200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1422144000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1422748800000,
+                                    a: 46,
+                                    d: 43,
+                                    y: 8
+                                },
+                                {
+                                    x: 1423353600000,
+                                    a: 20,
+                                    d: 4,
+                                    y: 1
+                                },
+                                {
+                                    x: 1423958400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1424563200000,
+                                    a: 18,
+                                    d: 11,
+                                    y: 4
+                                },
+                                {
+                                    x: 1425168000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1425772800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1426377600000,
+                                    a: 54,
+                                    d: 63,
+                                    y: 4
+                                },
+                                {
+                                    x: 1426982400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1427587200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1428192000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1428796800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1429401600000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1430006400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1430611200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1431216000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1431820800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1432425600000,
+                                    a: 10,
+                                    d: 11,
+                                    y: 1
+                                },
+                                {
+                                    x: 1433030400000,
+                                    a: 296,
+                                    d: 172,
+                                    y: 18
+                                },
+                                {
+                                    x: 1433635200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1434240000000,
+                                    a: 10,
+                                    d: 13,
+                                    y: 2
+                                },
+                                {
+                                    x: 1434844800000,
+                                    a: 20,
+                                    d: 16,
+                                    y: 3
+                                },
+                                {
+                                    x: 1435449600000,
+                                    a: 24,
+                                    d: 10,
+                                    y: 3
+                                },
+                                {
+                                    x: 1436054400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1436659200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1437264000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1437868800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1438473600000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1439078400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1439683200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1440288000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1440892800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1441497600000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1442102400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1442707200000,
+                                    a: 275,
+                                    d: 129,
+                                    y: 12
+                                },
+                                {
+                                    x: 1443312000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1443916800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1444521600000,
+                                    a: 1213,
+                                    d: 837,
+                                    y: 5
+                                },
+                                {
+                                    x: 1445126400000,
+                                    a: 299,
+                                    d: 54,
+                                    y: 3
+                                },
+                                {
+                                    x: 1445731200000,
+                                    a: 30,
+                                    d: 33,
+                                    y: 1
+                                },
+                                {
+                                    x: 1446336000000,
+                                    a: 202,
+                                    d: 185,
+                                    y: 18
+                                },
+                                {
+                                    x: 1446940800000,
+                                    a: 554,
+                                    d: 292,
+                                    y: 39
+                                },
+                                {
+                                    x: 1447545600000,
+                                    a: 9030,
+                                    d: 44,
+                                    y: 7
+                                },
+                                {
+                                    x: 1448150400000,
+                                    a: 8,
+                                    d: 1,
+                                    y: 1
+                                },
+                                {
+                                    x: 1448755200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1449360000000,
+                                    a: 18,
+                                    d: 12,
+                                    y: 5
+                                },
+                                {
+                                    x: 1449964800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1450569600000,
+                                    a: 4,
+                                    d: 3,
+                                    y: 2
+                                },
+                                {
+                                    x: 1451174400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1451779200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1452384000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1452988800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1453593600000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1454198400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1454803200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1455408000000,
+                                    a: 2,
+                                    d: 2,
+                                    y: 1
+                                },
+                                {
+                                    x: 1456012800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1456617600000,
+                                    a: 32,
+                                    d: 43,
+                                    y: 1
+                                },
+                                {
+                                    x: 1457222400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1457827200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1458432000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1459036800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1459641600000,
+                                    a: 23,
+                                    d: 13,
+                                    y: 3
+                                },
+                                {
+                                    x: 1460246400000,
+                                    a: 421,
+                                    d: 335,
+                                    y: 9
+                                },
+                                {
+                                    x: 1460851200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1461456000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1462060800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1462665600000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1463270400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1463875200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1464480000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1465084800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1465689600000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1466294400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1466899200000,
+                                    a: 6,
+                                    d: 1,
+                                    y: 1
+                                },
+                                {
+                                    x: 1467504000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1468108800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1468713600000,
+                                    a: 886,
+                                    d: 49,
+                                    y: 15
+                                },
+                                {
+                                    x: 1469318400000,
+                                    a: 38,
+                                    d: 26,
+                                    y: 4
+                                },
+                                {
+                                    x: 1469923200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1470528000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1471132800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1471737600000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1472342400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1472947200000,
+                                    a: 2,
+                                    d: 2,
+                                    y: 1
+                                },
+                                {
+                                    x: 1473552000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1474156800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1474761600000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1475366400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1475971200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1476576000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1477180800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1477785600000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1478390400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1478995200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1479600000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1480204800000,
+                                    a: 8,
+                                    d: 0,
+                                    y: 1
+                                },
+                                {
+                                    x: 1480809600000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1481414400000,
+                                    a: 1,
+                                    d: 1,
+                                    y: 1
+                                },
+                                {
+                                    x: 1482019200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1482624000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1483228800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1483833600000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1484438400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1485043200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1485648000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1486252800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1486857600000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1487462400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1488067200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1488672000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1489276800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1489881600000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1490486400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1491091200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1491696000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1492300800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1492905600000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1493510400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1494115200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1494720000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1495324800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1495929600000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1496534400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1497139200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1497744000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1498348800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1498953600000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1499558400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1500163200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1500768000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1501372800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1501977600000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1502582400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1503187200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1503792000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1504396800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1505001600000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1505606400000,
+                                    a: 2,
+                                    d: 2,
+                                    y: 2
+                                },
+                                {
+                                    x: 1506211200000,
+                                    a: 49,
+                                    d: 10,
+                                    y: 4
+                                },
+                                {
+                                    x: 1506816000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1507420800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1508025600000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1508630400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1509235200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1509840000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1510444800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1511049600000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1511654400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1512259200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1512864000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1513468800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1514073600000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1514678400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1515283200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1515888000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1516492800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1517097600000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1517702400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1518307200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1518912000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1519516800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1520121600000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1520726400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1521331200000,
+                                    a: 768,
+                                    d: 2125,
+                                    y: 12
+                                },
+                                {
+                                    x: 1521936000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1522540800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1523145600000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1523750400000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1524355200000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1524960000000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1525564800000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1526169600000,
+                                    a: 0,
+                                    d: 0,
+                                    y: 0
+                                },
+                                {
+                                    x: 1526774400000,
+                                    a: 1,
+                                    d: 0,
+                                    y: 1
+                                }
+                            ]
+                        }
+                    ],
+                    chart: {
+                        id: &quot;chartyear&quot;,
+                        type: &quot;area&quot;,
+                        height: 160,
+                        toolbar: {
+                            show: false,
+                            autoSelected: &quot;pan&quot;
+                        }
+                    },
+                    colors: [
+                        &quot;#0f79f3&quot;
+                    ],
+                    yaxis: {
+                        show: false,
+                        tickAmount: 3,
+                        labels: {
+                            show: true,
+                            style: {
+                                colors: &quot;#919aa3&quot;,
+                                fontSize: &quot;14px&quot;
+                            }
+                        },
+                        axisBorder: {
+                            show: false
+                        }
+                    },
+                    dataLabels: {
+                        enabled: false
+                    },
+                    fill: {
+                        opacity: 1,
+                        type: &quot;solid&quot;
+                    },
+                    xaxis: {
+                        type: &quot;datetime&quot;,
+                        axisBorder: {
+                            show: false,
+                            color: &#x27;#e0e0e0&#x27;
+                        },
+                        axisTicks: {
+                            show: true,
+                            color: &#x27;#e0e0e0&#x27;
+                        },
+                        labels: {
+                            show: true,
+                            style: {
+                                colors: &quot;#919aa3&quot;,
+                                fontSize: &quot;14px&quot;
+                            }
+                        }
+                    },
+                    stroke: {
+                        width: 0,
+                        curve: &quot;smooth&quot;
+                    },
+                    grid: {
+                        show: true,
+                        strokeDashArray: 5,
+                        borderColor: &quot;#e0e0e0&quot;
+                    }
+                };
+
+                // Initialize and render the chart
+                const chart &#x3D; new ApexCharts(document.querySelector(&#x27;#github_style_months_area_chart&#x27;), options);
+                chart.render();
+            } catch (error) {
+                console.error(&#x27;Error loading ApexCharts:&#x27;, error);
+            }
+        }
+    }
+
+}</code></pre>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'injectable';
+            var COMPODOC_CURRENT_PAGE_URL = 'ChartMonthsService.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

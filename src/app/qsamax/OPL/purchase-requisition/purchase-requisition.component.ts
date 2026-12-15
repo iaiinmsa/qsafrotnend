@@ -55,11 +55,23 @@ export class PurchaseRequisitionComponent implements OnInit, AfterViewInit {
   rolesUsuario: string[] = []; // Inicialmente vacío
   verHistorial: boolean = false;
   contadores: Record<string, number> = {};
+  etapaActiva: string | null = null;
+private textoBusqueda = '';
 
 
 
 
 @ViewChild(MatPaginator) paginator!: MatPaginator;
+
+
+readonly ETAPAS_FILTRO = [
+  { key: 'emitido',          label: 'Emitidas',        estadoIds: [0],          color: '#546e7a' },
+  { key: 'solicitadototal',  label: 'Solicitada',      estadoIds: [6, 7, 8],    color: '#e65100' },
+  { key: 'revisadoUsototal', label: 'Por Revisar USO', estadoIds: [6, 8],       color: '#e65100' },
+  { key: 'revisadoOpltotal', label: 'Por Revisar OPL', estadoIds: [6, 7],       color: '#e65100' },
+  { key: 'aceptado',         label: 'Crear OC',        estadoIds: [1],          color: '#2e7d32' },
+  { key: 'detenidas',        label: 'Detenidas',       estadoIds: [10, 11, 12], color: '#c62828' },
+];
 
 
 readonly VISTAS_CONFIG: VistaConfig[] = [
@@ -102,6 +114,19 @@ readonly VISTAS_CONFIG: VistaConfig[] = [
     this.vistaActual = vistaInicial.id;
 
 
+    this.dataSource.filterPredicate = (row: requestHeader) => {
+  const etapa = this.ETAPAS_FILTRO.find(e => e.key === this.etapaActiva);
+  const coincideEtapa = !etapa || etapa.estadoIds.includes(row.estadoId);
+
+  const coincideTexto = !this.textoBusqueda ||
+    `${row.numero} ${row.comentario ?? ''} ${row.usuario ?? ''}`
+      .toLowerCase()
+      .includes(this.textoBusqueda);
+
+  return coincideEtapa && coincideTexto;
+};
+
+
     this.cargarDatos();
   }
 
@@ -117,6 +142,7 @@ tieneRol(nombreRol: string): boolean {
     const vistaDestino = this.VISTAS_CONFIG.find(v => v.labelTab === event.tab.textLabel);
     if (vistaDestino) {
       this.vistaActual = vistaDestino.id;
+      this.etapaActiva = null;
       this.cargarDatos(); 
     }
    
@@ -130,6 +156,8 @@ tieneRol(nombreRol: string): boolean {
   // 3. EL METODO ADAPTADO PARA CONSUMIR TU ENDPOINT
   cargarDatos(): void {
     this.loading = true;
+    if (this.verHistorial) this.etapaActiva = null;
+    
 
     // Construimos los parámetros de la URL de forma segura
 const vistaActual =  this.vistaActual; // 'uso_especifico';
@@ -172,17 +200,35 @@ const vistaActual =  this.vistaActual; // 'uso_especifico';
   }
 
   // Utilidad para el buscador general
-  applyFilter(event: Event): void {
+  /*applyFilter(event: Event): void {
     const filterValue = (event.target as HTMLInputElement).value;
     this.dataSource.filter = filterValue.trim().toLowerCase();
   }
+*/
 
+
+  
   // Expandir / Contraer fila
   toggleDetail(row: requestHeader): void {
     this.selectedRequest = this.selectedRequest === row ? null : row;
   }
 
+applyFilter(event: Event): void {
+  this.textoBusqueda = (event.target as HTMLInputElement).value.trim().toLowerCase();
+  this.aplicarFiltros();
+}
 
+filtrarPorEtapa(key: string): void {
+  // Segundo clic en la misma tarjeta = quitar filtro
+  this.etapaActiva = this.etapaActiva === key ? null : key;
+  this.aplicarFiltros();
+}
+
+private aplicarFiltros(): void {
+  // Este string solo dispara el filtro; la lógica real está en filterPredicate
+  this.dataSource.filter = `${this.etapaActiva}|${this.textoBusqueda}`;
+  this.paginator?.firstPage();
+}
 
   /**
    * Lógica para aprobar o detener una solicitud
@@ -274,6 +320,13 @@ verSolicitud(row: requestHeader): void {
   }
 
 
+claseEstado(id: number): string {
+  if ([10, 11, 12, 13].includes(id)) return 'badge-detenida';
+  if (id === 1) return 'badge-aceptada';
+  if ([6, 7, 8].includes(id)) return 'badge-revision';
+  if (id === 9) return 'badge-autorizada';
+  return 'badge-emitida'; // 0 y otros
+}
 
 
   
